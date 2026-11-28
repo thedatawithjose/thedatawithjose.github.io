@@ -121,7 +121,7 @@ export default function Home() {
     <>
       
       <ToastProvider>
-        <div className="min-h-screen bg-[#050B14] text-[#E6EDF3]">
+        <div className="min-h-screen max-w-full overflow-x-clip bg-[#050B14] text-[#E6EDF3]">
           <Header />
 
           {/* Hero Section with Video Background */}

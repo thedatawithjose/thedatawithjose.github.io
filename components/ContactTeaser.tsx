@@ -12,7 +12,7 @@ export default function ContactTeaser({ className = '' }: ContactTeaserProps) {
     {
       icon: 'fas fa-calendar-check',
       label: 'Schedule Call',
-      description: 'Free 30-min consultation',
+      description: 'Free 30-min discovery call',
       href: 'https://calendly.com/ajtradingsystems/30min',
       color: 'from-[#00E5A0] to-[#42A5F5]'
     },
@@ -59,11 +59,11 @@ export default function ContactTeaser({ className = '' }: ContactTeaserProps) {
             <div className="flex flex-wrap justify-center items-center gap-6 text-sm text-gray-500 mb-10">
               <div className="flex items-center">
                 <i className="fas fa-clock mr-2 text-[#00E5A0]"></i>
-                <span>Usually responds within 24 hours</span>
+                <span>Direct professional contact</span>
               </div>
               <div className="flex items-center">
                 <i className="fas fa-shield-alt mr-2 text-[#42A5F5]"></i>
-                <span>Free initial consultation</span>
+                <span>Free discovery call</span>
               </div>
               <div className="flex items-center">
                 <i className="fas fa-chart-line mr-2 text-[#00E5A0]"></i>

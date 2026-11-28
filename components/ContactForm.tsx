@@ -104,6 +104,15 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
     mode: 'onChange', // Validación en tiempo real
   });
 
+  const registeredFields = {
+    name: register('name'),
+    email: register('email'),
+    subject: register('subject'),
+    budget: register('budget'),
+    timeline: register('timeline'),
+    message: register('message'),
+  };
+
   // Auto-save functionality
   const autoSave = useFormAutoSave({
     watch,
@@ -361,7 +370,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               <span className="text-xs text-gray-500 font-normal ml-1">(Required)</span>
             </label>
             <input
-              {...register('name')}
+              {...registeredFields.name}
               type="text"
               id="name"
               className={getInputClass('name')}
@@ -378,13 +387,15 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
                 formTracking.trackFieldInteraction('name', 'focus');
                 trackFieldInteraction('name', 'focus');
               }}
-              onBlur={() => {
+              onBlur={e => {
+                void registeredFields.name.onBlur(e);
                 setFocusedField(null);
                 handleInteraction();
                 formTracking.trackFieldInteraction('name', 'blur');
                 trackFieldInteraction('name', 'blur');
               }}
-              onChange={(e) => {
+              onChange={e => {
+                void registeredFields.name.onChange(e);
                 handleInteraction();
                 formTracking.trackFieldInteraction('name', 'change');
                 trackFieldInteraction('name', 'change');
@@ -405,7 +416,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               <span className="text-xs text-gray-500 font-normal ml-1">(Required)</span>
             </label>
             <input
-              {...register('email')}
+              {...registeredFields.email}
               type="email"
               id="email"
               className={getInputClass('email')}
@@ -419,12 +430,14 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
                 handleInteraction();
                 trackFieldInteraction('email', 'focus');
               }}
-              onBlur={() => {
+              onBlur={e => {
+                void registeredFields.email.onBlur(e);
                 setFocusedField(null);
                 handleInteraction();
                 trackFieldInteraction('email', 'blur');
               }}
-              onChange={() => {
+              onChange={e => {
+                void registeredFields.email.onChange(e);
                 handleInteraction();
                 trackFieldInteraction('email', 'change');
               }}
@@ -446,7 +459,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
             <span className="text-xs text-gray-500 font-normal ml-1">(Required)</span>
           </label>
           <input
-            {...register('subject')}
+            {...registeredFields.subject}
             type="text"
             id="subject"
             className={getInputClass('subject')}
@@ -458,8 +471,8 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               setFocusedField('subject');
               handleInteraction();
             }}
-            onBlur={() => setFocusedField(null)}
-            onChange={() => handleInteraction()}
+            onBlur={e => { void registeredFields.subject.onBlur(e); setFocusedField(null); }}
+            onChange={e => { void registeredFields.subject.onChange(e); handleInteraction(); }}
           />
           <SmartFieldHelper
             fieldName="subject"
@@ -478,12 +491,12 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               <span className="text-xs text-gray-500 font-normal ml-1">(Optional)</span>
             </label>
             <select
-              {...register('budget')}
+              {...registeredFields.budget}
               id="budget"
               className={getInputClass('budget')}
               aria-describedby="budget-help"
               onFocus={() => handleInteraction()}
-              onChange={() => handleInteraction()}
+              onChange={e => { void registeredFields.budget.onChange(e); handleInteraction(); }}
             >
               <option value="">Select a range</option>
               <option value="1000-5000">$1,000 - $5,000</option>
@@ -503,12 +516,12 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               <span className="text-xs text-gray-500 font-normal ml-1">(Optional)</span>
             </label>
             <select
-              {...register('timeline')}
+              {...registeredFields.timeline}
               id="timeline"
               className={getInputClass('timeline')}
               aria-describedby="timeline-help"
               onFocus={() => handleInteraction()}
-              onChange={() => handleInteraction()}
+              onChange={e => { void registeredFields.timeline.onChange(e); handleInteraction(); }}
             >
               <option value="">Select a timeline</option>
               <option value="urgent">Urgent (1-2 weeks)</option>
@@ -534,7 +547,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
             </span>
           </label>
           <textarea
-            {...register('message')}
+            {...registeredFields.message}
             id="message"
             rows={6}
             className={getInputClass('message')}
@@ -546,8 +559,8 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               setFocusedField('message');
               handleInteraction();
             }}
-            onBlur={() => setFocusedField(null)}
-            onChange={() => handleInteraction()}
+            onBlur={e => { void registeredFields.message.onBlur(e); setFocusedField(null); }}
+            onChange={e => { void registeredFields.message.onChange(e); handleInteraction(); }}
           />
           <SmartFieldHelper
             fieldName="message"
@@ -624,7 +637,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
         {/* Submit Help Text with Privacy Policy */}
         <p id="submit-help" className="text-xs text-gray-500 text-center mt-2">
           By submitting this form, you agree to be contacted about your project inquiry.
-          Your information is kept confidential and never shared with third parties.
+          Your message is processed by our email delivery provider as described in the Privacy Policy.
           {' '}
           <Link 
             href="/privacy-policy" 
