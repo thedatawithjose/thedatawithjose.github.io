@@ -41,13 +41,19 @@ vi.mock('framer-motion', () => {
 });
 
 // Mock IntersectionObserver
-global.IntersectionObserver = vi.fn(function () {
-  return { observe: vi.fn(), unobserve: vi.fn(), disconnect: vi.fn() };
+vi.stubGlobal('IntersectionObserver', class {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+  takeRecords = vi.fn(() => []);
 });
 
 // Mock ResizeObserver
-global.ResizeObserver = vi.fn(function () {
-  return { observe: vi.fn(), unobserve: vi.fn(), disconnect: vi.fn() };
+vi.stubGlobal('ResizeObserver', class {
+  observe = vi.fn();
+  unobserve = vi.fn();
+  disconnect = vi.fn();
+  takeRecords = vi.fn(() => []);
 });
 
 // Mock window.matchMedia
