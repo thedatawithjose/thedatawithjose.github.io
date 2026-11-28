@@ -41,9 +41,14 @@ jobs:
         run: |
           npm install --package-lock-only --ignore-scripts --save-exact next@16.4.6
           npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@16.4.6 @next/bundle-analyzer@16.4.6
-          npm audit fix --package-lock-only --ignore-scripts || true
+          npm install --package-lock-only --ignore-scripts '@sentry/nextjs@^10.76.2' 'zod@^4.6.6'
+          npm install --package-lock-only --ignore-scripts --save-dev 'vitest@^4.1.11'
+          if ! npm audit fix --package-lock-only --ignore-scripts; then
+            echo "::warning::npm audit fix did not finish; inspect explicit audit reports."
+          fi
           npm audit --json > dependency-audit.json || true
           npm audit --omit=dev --json > dependency-audit-production.json || true
+          node -e 'for (const f of ["dependency-audit.json","dependency-audit-production.json"]) { const a=require("./"+f); console.log(f,JSON.stringify(a.metadata?.vulnerabilities)); for (const [name,v] of Object.entries(a.vulnerabilities||{})) if (["critical","high"].includes(v.severity)) console.log(name,v.severity,v.range,JSON.stringify(v.fixAvailable)); }'
           git diff --stat
       - name: Install candidate
         run: npm ci
@@ -67,6 +72,8 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+      - name: Install PDF inspection utilities
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
       - name: Inspect public CV documents
         run: |
           mkdir -p cv-audit

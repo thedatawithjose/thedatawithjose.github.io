@@ -160,26 +160,29 @@ export default function CookieConsent() {
             <div className="flex flex-col sm:flex-row gap-3">
               <button
                 type="button"
+                aria-label="Accept All"
                 onClick={acceptAll}
                 className="flex-1 bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-300 flex items-center justify-center"
               >
-                <i className="fas fa-check mr-2"></i>
+                <i aria-hidden="true" className="fas fa-check mr-2"></i>
                 Accept All
               </button>
               <button
                 type="button"
+                aria-label="Save Preferences"
                 onClick={acceptSelected}
                 className="flex-1 bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-lg font-semibold transition-colors duration-300 flex items-center justify-center"
               >
-                <i className="fas fa-cog mr-2"></i>
+                <i aria-hidden="true" className="fas fa-cog mr-2"></i>
                 Save Preferences
               </button>
               <button
                 type="button"
+                aria-label="Reject All"
                 onClick={rejectAll}
                 className="flex-1 border-2 border-gray-300 hover:border-gray-400 text-gray-700 hover:text-gray-900 px-6 py-3 rounded-lg font-semibold transition-colors duration-300 flex items-center justify-center"
               >
-                <i className="fas fa-times mr-2"></i>
+                <i aria-hidden="true" className="fas fa-times mr-2"></i>
                 Reject All
               </button>
             </div>

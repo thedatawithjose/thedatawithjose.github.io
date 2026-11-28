@@ -27,8 +27,8 @@ test.describe('Performance Audit - Complete Site', () => {
 
       // Medir Web Vitals usando Performance API
       const webVitals = await page.evaluate(() => {
-        return new Promise((resolve) => {
-          const vitals: any = {
+        return new Promise<{ FCP: number; LCP: number; CLS: number; FID: number; TTFB: number }>((resolve) => {
+          const vitals = {
             FCP: 0,
             LCP: 0,
             CLS: 0,
@@ -96,14 +96,14 @@ test.describe('Performance Audit - Complete Site', () => {
       // Capturar todas las requests
       page.on('response', (response) => {
         const request = response.request();
-        const timing = response.timing();
+        const timing = request.timing();
         
         resources.push({
           url: request.url(),
           type: request.resourceType(),
           status: response.status(),
           size: response.headers()['content-length'] || 0,
-          duration: timing ? timing.responseEnd : 0,
+          duration: timing.responseEnd >= 0 ? timing.responseEnd : 0,
         });
       });
 
