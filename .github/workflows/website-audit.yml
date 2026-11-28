@@ -37,6 +37,8 @@ jobs:
         with:
           node-version: '22'
           cache: npm
+      - name: Use npm 11 for dependency resolution
+        run: npm install --global --ignore-scripts --no-audit --no-fund npm@11.19.1
       - name: Resolve patched dependency candidate (no repository writes)
         run: |
           npm install --package-lock-only --ignore-scripts --save-exact next@16.4.6
