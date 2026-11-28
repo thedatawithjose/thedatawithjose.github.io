@@ -17,8 +17,8 @@ import FormProgressIndicator from './FormProgressIndicator';
 import SmartFieldHelper from './SmartFieldHelper';
 import FormSuccessAnimation from './FormSuccessAnimation';
 import { useFormAutoSave } from '../hooks/useFormAutoSave';
-import { useFormTracking, useBusinessTracking } from '../hooks/useAnalyticsTracking';
-import { useGoogleAnalytics } from './GoogleAnalytics';
+import { useFormTracking } from '../hooks/useAnalyticsTracking';
+import { submitContact } from '../lib/contact-transport';
 
 // Enhanced security schema with Zod
 const contactSchema = z.object({
@@ -74,9 +74,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [errorMessage, setErrorMessage] = useState('');
-  const [formStartTime] = useState(Date.now());
-  const [interactionCount, setInteractionCount] = useState(0);
-  const [csrfToken] = useState(() => SecurityValidator.generateCSRFToken());
+  const [, setInteractionCount] = useState(0);
   const [focusedField, setFocusedField] = useState<string | null>(null);
   const [showSuccessAnimation, setShowSuccessAnimation] = useState(false);
   const [showDraftPrompt, setShowDraftPrompt] = useState(false);
@@ -93,8 +91,6 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
   
   // Analytics tracking
   const formTracking = useFormTracking('ContactForm');
-  const businessTracking = useBusinessTracking();
-  const { trackEvent } = useGoogleAnalytics();
 
   const {
     register,
@@ -108,13 +104,22 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
     mode: 'onChange', // Validación en tiempo real
   });
 
+  const registeredFields = {
+    name: register('name'),
+    email: register('email'),
+    subject: register('subject'),
+    budget: register('budget'),
+    timeline: register('timeline'),
+    message: register('message'),
+  };
+
   // Auto-save functionality
   const autoSave = useFormAutoSave({
     watch,
     setValue,
     formId: 'contact-form',
     delay: 3000,
-    enabled: true
+    enabled: false
   });
 
   // Watch form values for security indicator
@@ -141,7 +146,6 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
       };
       
       // Advanced bot detection
-      const formFillTime = Date.now() - formStartTime;
       
       // Check honeypot fields
       if (!SecurityValidator.validateHoneypot(data.honeypot || '') ||
@@ -150,70 +154,16 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
         throw new Error('Bot detected: Honeypot field filled');
       }
       
-      // Check form fill time (too fast = bot)
-      if (formFillTime < 3000) { // Less than 3 seconds
-        throw new Error('Bot detected: Form filled too quickly');
-      }
-      
-      // Check interaction count (too few interactions = bot)
-      if (interactionCount < 5) {
-        throw new Error('Bot detected: Insufficient user interactions');
-      }
-      
-      // Validate CSRF token
-      if (!csrfToken || csrfToken.length < 10) {
-        throw new Error('Security validation failed');
-      }
-      
-      // Generate security token
-      const securityToken = SecurityValidator.generateCSRFToken();
-      
-      const formData = new FormData();
-      formData.append('name', sanitizedData.name);
-      formData.append('email', sanitizedData.email);
-      formData.append('subject', sanitizedData.subject);
-      formData.append('message', sanitizedData.message);
-      if (sanitizedData.budget) formData.append('budget', sanitizedData.budget);
-      if (sanitizedData.timeline) formData.append('timeline', sanitizedData.timeline);
-      formData.append('_captcha', 'false');
-      formData.append('_token', securityToken);
-      formData.append('_csrf', csrfToken);
-      formData.append('_form_time', formFillTime.toString());
-      formData.append('_interactions', interactionCount.toString());
+      await submitContact(sanitizedData);
 
-      const response = await fetch('https://formsubmit.co/datawithjose@outlook.com', {
-        method: 'POST',
-        body: formData,
-        headers: {
-          'Accept': 'application/json'
-        }
-      });
-
-      if (response.ok) {
+      {
         setSubmitStatus('success');
         
         // Enhanced analytics tracking
         formTracking.trackFormSubmit(true);
         trackFormSubmit(true); // Track successful submission
         
-        // Google Analytics tracking
-        trackEvent('form_submit', {
-          form_name: 'contact_form',
-          success: true,
-          has_budget: !!sanitizedData.budget,
-          has_timeline: !!sanitizedData.timeline,
-          message_length: sanitizedData.message.length,
-          form_fill_time: formFillTime
-        });
         
-        // Track lead quality
-        businessTracking.trackLeadQuality('contact_form', {
-          hasEmail: !!sanitizedData.email,
-          hasPhone: false, // No phone field in current form
-          hasBudget: !!sanitizedData.budget,
-          hasTimeline: !!sanitizedData.timeline,
-          messageLength: sanitizedData.message.length
-        });
         
         // Show success animation instead of toast
         setShowSuccessAnimation(true);
@@ -228,13 +178,11 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
           setSubmitStatus('idle');
           setShowSuccessAnimation(false);
         }, 8000);
-      } else {
-        throw new Error('Error sending form');
       }
     } catch (error) {
       console.error('Error submitting form:', error);
       setSubmitStatus('error');
-      const errorMsg = 'There was an error sending the message. Please try again.';
+      const errorMsg = 'The message could not be confirmed. Please try again or use the email or booking link on the contact page.';
       setErrorMessage(errorMsg);
       
       // Show error toast
@@ -248,12 +196,6 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
       formTracking.trackFormSubmit(false, errorMessage);
       trackFormSubmit(false, errorMessage); // Track failed submission
       
-      // Google Analytics error tracking
-      trackEvent('form_submit', {
-        form_name: 'contact_form',
-        success: false,
-        error_message: errorMessage
-      });
     } finally {
       setIsSubmitting(false);
     }
@@ -263,6 +205,8 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
   const handleInteraction = () => {
     setInteractionCount(prev => prev + 1);
   };
+
+  useEffect(() => { try { localStorage.removeItem('form_draft_contact-form'); } catch {} }, []);
 
   // Check for draft on mount
   useEffect(() => {
@@ -426,7 +370,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               <span className="text-xs text-gray-500 font-normal ml-1">(Required)</span>
             </label>
             <input
-              {...register('name')}
+              {...registeredFields.name}
               type="text"
               id="name"
               className={getInputClass('name')}
@@ -443,13 +387,15 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
                 formTracking.trackFieldInteraction('name', 'focus');
                 trackFieldInteraction('name', 'focus');
               }}
-              onBlur={() => {
+              onBlur={e => {
+                void registeredFields.name.onBlur(e);
                 setFocusedField(null);
                 handleInteraction();
                 formTracking.trackFieldInteraction('name', 'blur');
                 trackFieldInteraction('name', 'blur');
               }}
-              onChange={(e) => {
+              onChange={e => {
+                void registeredFields.name.onChange(e);
                 handleInteraction();
                 formTracking.trackFieldInteraction('name', 'change');
                 trackFieldInteraction('name', 'change');
@@ -470,7 +416,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               <span className="text-xs text-gray-500 font-normal ml-1">(Required)</span>
             </label>
             <input
-              {...register('email')}
+              {...registeredFields.email}
               type="email"
               id="email"
               className={getInputClass('email')}
@@ -484,12 +430,14 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
                 handleInteraction();
                 trackFieldInteraction('email', 'focus');
               }}
-              onBlur={() => {
+              onBlur={e => {
+                void registeredFields.email.onBlur(e);
                 setFocusedField(null);
                 handleInteraction();
                 trackFieldInteraction('email', 'blur');
               }}
-              onChange={() => {
+              onChange={e => {
+                void registeredFields.email.onChange(e);
                 handleInteraction();
                 trackFieldInteraction('email', 'change');
               }}
@@ -511,7 +459,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
             <span className="text-xs text-gray-500 font-normal ml-1">(Required)</span>
           </label>
           <input
-            {...register('subject')}
+            {...registeredFields.subject}
             type="text"
             id="subject"
             className={getInputClass('subject')}
@@ -523,8 +471,8 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               setFocusedField('subject');
               handleInteraction();
             }}
-            onBlur={() => setFocusedField(null)}
-            onChange={() => handleInteraction()}
+            onBlur={e => { void registeredFields.subject.onBlur(e); setFocusedField(null); }}
+            onChange={e => { void registeredFields.subject.onChange(e); handleInteraction(); }}
           />
           <SmartFieldHelper
             fieldName="subject"
@@ -543,12 +491,12 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               <span className="text-xs text-gray-500 font-normal ml-1">(Optional)</span>
             </label>
             <select
-              {...register('budget')}
+              {...registeredFields.budget}
               id="budget"
               className={getInputClass('budget')}
               aria-describedby="budget-help"
               onFocus={() => handleInteraction()}
-              onChange={() => handleInteraction()}
+              onChange={e => { void registeredFields.budget.onChange(e); handleInteraction(); }}
             >
               <option value="">Select a range</option>
               <option value="1000-5000">$1,000 - $5,000</option>
@@ -568,12 +516,12 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               <span className="text-xs text-gray-500 font-normal ml-1">(Optional)</span>
             </label>
             <select
-              {...register('timeline')}
+              {...registeredFields.timeline}
               id="timeline"
               className={getInputClass('timeline')}
               aria-describedby="timeline-help"
               onFocus={() => handleInteraction()}
-              onChange={() => handleInteraction()}
+              onChange={e => { void registeredFields.timeline.onChange(e); handleInteraction(); }}
             >
               <option value="">Select a timeline</option>
               <option value="urgent">Urgent (1-2 weeks)</option>
@@ -599,7 +547,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
             </span>
           </label>
           <textarea
-            {...register('message')}
+            {...registeredFields.message}
             id="message"
             rows={6}
             className={getInputClass('message')}
@@ -611,8 +559,8 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               setFocusedField('message');
               handleInteraction();
             }}
-            onBlur={() => setFocusedField(null)}
-            onChange={() => handleInteraction()}
+            onBlur={e => { void registeredFields.message.onBlur(e); setFocusedField(null); }}
+            onChange={e => { void registeredFields.message.onChange(e); handleInteraction(); }}
           />
           <SmartFieldHelper
             fieldName="message"
@@ -689,7 +637,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
         {/* Submit Help Text with Privacy Policy */}
         <p id="submit-help" className="text-xs text-gray-500 text-center mt-2">
           By submitting this form, you agree to be contacted about your project inquiry.
-          Your information is kept confidential and never shared with third parties.
+          Your message is processed by our email delivery provider as described in the Privacy Policy.
           {' '}
           <Link 
             href="/privacy-policy" 

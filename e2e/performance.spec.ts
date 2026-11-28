@@ -10,8 +10,8 @@ test.describe('Performance', () => {
     
     // Measure Core Web Vitals
     const webVitals = await page.evaluate(() => {
-      return new Promise((resolve) => {
-        const vitals: any = {};
+      return new Promise<{ lcp?: number; cls?: number; fcp?: number }>((resolve) => {
+        const vitals: { lcp?: number; cls?: number; fcp?: number } = {};
         
         // Measure LCP
         new PerformanceObserver((list) => {

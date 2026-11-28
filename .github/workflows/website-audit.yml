@@ -1,0 +1,91 @@
+name: Website acceptance audit
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  browser-audit:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test --config=playwright.audit.config.ts
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: browser-audit
+          path: |
+            audit-report/
+            test-results/
+          retention-days: 7
+
+  dependency-candidate:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - name: Resolve patched dependency candidate (no repository writes)
+        run: |
+          npm install --package-lock-only --ignore-scripts --save-exact next@16.4.6
+          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@16.4.6 @next/bundle-analyzer@16.4.6
+          npm install --package-lock-only --ignore-scripts '@sentry/nextjs@^10.76.2' 'zod@^4.6.6'
+          npm install --package-lock-only --ignore-scripts --save-dev 'vitest@^4.1.11'
+          if ! npm audit fix --package-lock-only --ignore-scripts; then
+            echo "::warning::npm audit fix did not finish; inspect explicit audit reports."
+          fi
+          npm audit --json > dependency-audit.json || true
+          npm audit --omit=dev --json > dependency-audit-production.json || true
+          node -e 'for (const f of ["dependency-audit.json","dependency-audit-production.json"]) { const a=require("./"+f); console.log(f,JSON.stringify(a.metadata?.vulnerabilities)); for (const [name,v] of Object.entries(a.vulnerabilities||{})) if (["critical","high"].includes(v.severity)) console.log(name,v.severity,v.range,JSON.stringify(v.fixAvailable)); }'
+          git diff --stat
+      - name: Install candidate
+        run: npm ci
+      - name: Test candidate
+        run: npm run test:run
+      - name: Build candidate
+        run: npm run build
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dependency-candidate
+          path: |
+            package.json
+            package-lock.json
+            dependency-audit.json
+            dependency-audit-production.json
+          retention-days: 7
+  cv-comparison:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install PDF inspection utilities
+        run: sudo apt-get update && sudo apt-get install -y poppler-utils
+      - name: Inspect public CV documents
+        run: |
+          mkdir -p cv-audit
+          for f in public/downloads/quant_cv.pdf public/Jose_Acosta_Resume.pdf; do
+            test -s "$f"
+            pdfinfo "$f"
+            pdftotext -layout "$f" "cv-audit/$(basename "$f" .pdf).txt"
+            pdftoppm -scale-to 1200 -png "$f" "cv-audit/$(basename "$f" .pdf)"
+          done
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cv-comparison
+          path: cv-audit/
+          retention-days: 7
