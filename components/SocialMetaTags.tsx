@@ -1,9 +1,9 @@
 import Head from 'next/head';
+import { socialImage } from '@/lib/seo';
 
 interface SocialMetaTagsProps {
   title: string;
   description: string;
-  image?: string;
   url?: string;
   type?: string;
   author?: string;
@@ -14,15 +14,12 @@ interface SocialMetaTagsProps {
 export default function SocialMetaTags({
   title,
   description,
-  image = '/images/profile-jose.png',
   url = 'https://ajtradingsystems.com',
   type = 'article',
   author = 'Jose Acosta',
   publishedTime,
   tags = []
 }: SocialMetaTagsProps) {
-  const fullImageUrl = image.startsWith('http') ? image : `https://ajtradingsystems.com${image}`;
-  
   return (
     <Head>
       {/* Open Graph / Facebook */}
@@ -30,9 +27,9 @@ export default function SocialMetaTags({
       <meta property="og:url" content={url} />
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
-      <meta property="og:image" content={fullImageUrl} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta property="og:image" content={socialImage.url} />
+      <meta property="og:image:width" content={String(socialImage.width)} />
+      <meta property="og:image:height" content={String(socialImage.height)} />
       <meta property="og:site_name" content="Jose Acosta - Quantitative Developer" />
       <meta property="og:locale" content="en_US" />
       
@@ -47,15 +44,16 @@ export default function SocialMetaTags({
       <meta name="twitter:url" content={url} />
       <meta name="twitter:title" content={title} />
       <meta name="twitter:description" content={description} />
-      <meta name="twitter:image" content={fullImageUrl} />
+      <meta name="twitter:image" content={socialImage.url} />
+      <meta name="twitter:image:alt" content={socialImage.alt} />
       <meta name="twitter:creator" content="@datawithjose" />
       <meta name="twitter:site" content="@datawithjose" />
 
       {/* LinkedIn */}
-      <meta property="og:image:alt" content={title} />
+      <meta property="og:image:alt" content={socialImage.alt} />
       
       {/* WhatsApp */}
-      <meta property="og:image:type" content="image/jpeg" />
+      <meta property="og:image:type" content={socialImage.type} />
       
       {/* General Meta */}
       <meta name="description" content={description} />

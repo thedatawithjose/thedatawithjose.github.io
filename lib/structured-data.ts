@@ -45,7 +45,7 @@ export function generateWebsiteSchema() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
-    logo: `${siteConfig.url}/images/logo_v2.svg`,
+    logo: `${siteConfig.url}/images/aj-trading-systems.png`,
     image: `${siteConfig.url}/images/profile-jose.png`,
     founder: {
       '@type': 'Person',
@@ -145,7 +145,7 @@ export function generateArticleSchema(article: {
       name: siteConfig.name,
       logo: {
         '@type': 'ImageObject',
-        url: `${siteConfig.url}/images/logo_v2.svg`
+        url: `${siteConfig.url}/images/aj-trading-systems.png`
       }
     },
     datePublished: article.datePublished,

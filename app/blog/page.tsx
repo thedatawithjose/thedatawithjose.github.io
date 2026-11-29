@@ -5,10 +5,11 @@ import Image from 'next/image';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import { Metadata } from 'next';
+import { socialImage } from '@/lib/seo';
 
 export const metadata: Metadata = {
   alternates: { canonical: 'https://ajtradingsystems.com/blog/' },
-  openGraph: { url: 'https://ajtradingsystems.com/blog/', title: 'Technical Blog | Jose Acosta - Quantitative Developer', description: 'Insights on algorithmic trading systems, backtesting and validation, and automated execution by Jose Acosta.' },
+  openGraph: { url: 'https://ajtradingsystems.com/blog/', title: 'Technical Blog | Jose Acosta - Quantitative Developer', description: 'Insights on algorithmic trading systems, backtesting and validation, and automated execution by Jose Acosta.', images: [socialImage] },
   title: 'Technical Blog | Jose Acosta - Quantitative Developer',
   description: 'Insights on algorithmic trading systems, backtesting and validation, and automated execution by Jose Acosta.',
 };
