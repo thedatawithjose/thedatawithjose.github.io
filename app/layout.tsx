@@ -84,7 +84,7 @@ export default function RootLayout({
 
         {/* Preload critical images */}
         <link rel="preload" href="/images/profile-jose.png" as="image" />
-        <link rel="preload" href="/images/logo_v2.svg" as="image" />
+        <link rel="preload" href="/images/aj-trading-systems.png" as="image" />
 
         {/* DNS Prefetch for external resources */}
         <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />

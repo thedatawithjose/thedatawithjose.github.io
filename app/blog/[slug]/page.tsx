@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Header from '../../../components/Header';
 import Footer from '../../../components/Footer';
 import SocialShareButtons from '../../../components/SocialShareButtons';
-import SocialMetaTags from '../../../components/SocialMetaTags';
+import { socialImage } from '@/lib/seo';
 import { Metadata } from 'next';
 import '../blog.css';
 
@@ -13,7 +13,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const articleData = await getArticleData(slug);
   const fullUrl = `https://ajtradingsystems.com/blog/${slug}/`;
-  const imageUrl = articleData.image?.startsWith('http') ? articleData.image : `https://ajtradingsystems.com${articleData.image}`;
   
   return {
     title: `${articleData.title} | Jose Acosta - Quantitative Developer`,
@@ -24,14 +23,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       description: articleData.excerpt,
       url: fullUrl,
       siteName: 'Jose Acosta - Quantitative Developer',
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: articleData.title,
-        },
-      ],
+      images: [socialImage],
       locale: 'en_US',
       type: 'article',
       publishedTime: articleData.date,
@@ -42,7 +34,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       card: 'summary_large_image',
       title: articleData.title,
       description: articleData.excerpt,
-      images: [imageUrl],
+      images: [socialImage],
       creator: '@datawithjose',
     },
   };

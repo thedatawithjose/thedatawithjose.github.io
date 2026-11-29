@@ -164,10 +164,10 @@ export default function Header() {
                 <div className="relative flex-shrink-0">
                   <div className="w-20 h-12 md:w-28 md:h-14 group-hover:scale-105 transition-transform duration-300 overflow-hidden">
                     <Image 
-                      src="/images/New-IMAGE.png"
-                      alt="Jose Acosta Quantitative Developer Logo"
-                      width={136}
-                      height={65}
+                      src="/images/aj-trading-systems.png"
+                      alt="AJ Trading Systems logo"
+                      width={256}
+                      height={256}
                       className="w-full h-full object-contain group-hover:brightness-110 transition-all duration-300"
                     />
                   </div>

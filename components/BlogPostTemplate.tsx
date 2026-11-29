@@ -32,7 +32,6 @@ export default function BlogPostTemplate({
       <SocialMetaTags
         title={title}
         description={excerpt}
-        image={image}
         url={url}
         publishedTime={publishDate}
         tags={tags}

@@ -16,10 +16,10 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: 'en-US',
     icons: [
       {
-        src: '/images/logo_v2.svg',
-        sizes: 'any',
-        type: 'image/svg+xml',
-        purpose: 'maskable',
+        src: '/images/aj-trading-systems.png',
+        sizes: '256x256',
+        type: 'image/png',
+        purpose: 'any',
       },
       {
         src: '/favicon.ico',

@@ -5,7 +5,6 @@ export interface SEOConfig {
   description: string;
   keywords?: string[];
   author?: string;
-  ogImage?: string;
   ogType?: 'website' | 'article' | 'profile';
   twitterCard?: 'summary' | 'summary_large_image';
   canonical?: string;
@@ -17,7 +16,6 @@ const siteConfig = {
   name: 'Jose Acosta - Quantitative Developer',
   description: 'Quantitative Developer building robust algorithmic trading systems — from research to execution. Python, backtesting infrastructure, live trading systems, and risk management with real-market experience.',
   url: 'https://ajtradingsystems.com',
-  ogImage: '/images/jose.png',
   author: 'Jose Acosta',
   keywords: [
     'Quantitative Developer',
@@ -44,13 +42,20 @@ const siteConfig = {
   }
 };
 
+export const socialImage = {
+  url: new URL('/images/social-preview.jpg', siteConfig.url).href,
+  width: 1200,
+  height: 630,
+  type: 'image/jpeg',
+  alt: 'AJ Trading Systems logo',
+};
+
 export function generateMetadata(config: SEOConfig): Metadata {
   const {
     title,
     description,
     keywords = [],
     author = siteConfig.author,
-    ogImage = siteConfig.ogImage,
     ogType = 'website',
     twitterCard = 'summary_large_image',
     canonical,
@@ -60,7 +65,6 @@ export function generateMetadata(config: SEOConfig): Metadata {
 
   const fullTitle = title === siteConfig.name ? title : `${title} | ${siteConfig.name}`;
   const canonicalUrl = canonical ? new URL(canonical, siteConfig.url).href : siteConfig.url;
-  const imageUrl = ogImage.startsWith('http') ? ogImage : `${siteConfig.url}${ogImage}`;
   const allKeywords = [...new Set([...siteConfig.keywords, ...keywords])];
 
   return {
@@ -72,14 +76,10 @@ export function generateMetadata(config: SEOConfig): Metadata {
     creator: author,
     publisher: author,
     
-    // Icons and Favicon - Optimized for jose.png
     icons: {
-      icon: [
-        { url: '/images/jose.png', sizes: '32x32', type: 'image/png' },
-        { url: '/images/jose.png', sizes: '16x16', type: 'image/png' }
-      ],
-      shortcut: '/images/jose.png',
-      apple: '/images/jose.png'
+      icon: { url: '/images/aj-trading-systems.png', sizes: '256x256', type: 'image/png' },
+      shortcut: '/favicon.ico',
+      apple: '/images/aj-trading-systems.png',
     },
     
     // Open Graph
@@ -88,14 +88,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
       description,
       url: canonicalUrl,
       siteName: siteConfig.name,
-      images: [
-        {
-          url: imageUrl,
-          width: 1200,
-          height: 630,
-          alt: title,
-        }
-      ],
+      images: [socialImage],
       locale: 'en_US',
       type: ogType,
     },
@@ -105,7 +98,7 @@ export function generateMetadata(config: SEOConfig): Metadata {
       card: twitterCard,
       title: fullTitle,
       description,
-      images: [imageUrl],
+      images: [socialImage],
       creator: '@datawithjose',
     },
 
