@@ -15,7 +15,7 @@ const granted = {
 };
 
 function consentUpdates(page: Page) {
-  return page.evaluate(() => window.dataLayer
+  return page.evaluate(() => (window.dataLayer ?? [])
     .map(entry => Array.from(entry as ArrayLike<unknown>))
     .filter(([command, action]) => command === 'consent' && action === 'update')
     .map(([, , choices]) => choices));
@@ -295,7 +295,7 @@ test('Services contacts Calendly only when the booking link opens the calendar',
 
   await page.goto('/services/');
   await cookieDialog(page).getByRole('button', { name: 'Reject All' }).click();
-  const booking = page.getByRole('link', { name: 'Book a Discovery Call', exact: true });
+  const booking = page.getByRole('link', { name: 'Schedule Free Call', exact: true });
   await expect(booking).toHaveAttribute('href', bookingUrl);
   await booking.scrollIntoViewIfNeeded();
   await expect(booking).toBeVisible();
