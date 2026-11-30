@@ -36,16 +36,27 @@ test('strategy assessment, reset and download', async ({page}) => {
   await page.getByRole('button', {name:'Reset', exact:true}).click();
   await expect(page.getByText('0 of 14 answered', {exact:false})).toBeVisible();
 });
-test('contact transport accepts provider success without sending real email', async ({page}) => {
+test('contact form exposes validation errors and accepts mocked provider success', async ({page}) => {
   await page.route('https://formsubmit.co/ajax/**', route => route.fulfill({status:200,contentType:'application/json',headers:{'access-control-allow-origin':'*','access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'content-type, accept'},body:JSON.stringify({success:true})}));
   await page.goto('/contact/');
   await declineOptionalCookies(page);
+  for (const [id, value, error] of [
+    ['name', 'T', 'Name must be at least 2 characters'],
+    ['email', 'invalid-email', 'Please enter a valid email address'],
+    ['subject', 'Hi', 'Subject must be at least 5 characters'],
+    ['message', 'Short', 'Message must be at least 10 characters'],
+  ]) {
+    const field = page.locator(`#${id}`);
+    await expect(field).not.toHaveAttribute('aria-describedby');
+    await field.fill(value);
+    await expect(field).toHaveAccessibleDescription(error);
+  }
   await page.locator('#name').fill('Test User');
   await page.locator('#email').fill('test@example.com');
   await page.locator('#subject').fill('Technical test inquiry');
   await page.locator('#message').fill('This is a mocked browser test of the contact transport.');
   await page.locator('form').filter({has:page.locator('#message')}).locator('button[type="submit"]').click();
-  await expect(page.getByText('Message sent successfully!', {exact:true})).toBeVisible();
+  await expect(page.getByText('Message accepted by the contact provider.', {exact:true})).toBeVisible();
 });
 test('CV and sitemap are served', async ({request}) => {
   const cv = await request.get('/downloads/quant_cv.pdf');

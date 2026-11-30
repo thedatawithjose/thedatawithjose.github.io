@@ -1,8 +1,6 @@
 'use client';
 
 import { m } from 'framer-motion';
-import { useEffect, useState } from 'react';
-import { trackEvent } from '../lib/analytics';
 
 interface CalendlyBookingProps {
   className?: string;
@@ -15,38 +13,12 @@ export default function CalendlyBooking({
   variant = 'inline',
   url = 'https://calendly.com/ajtradingsystems/30min' 
 }: CalendlyBookingProps) {
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  useEffect(() => {
-    // Load Calendly script
-    const script = document.createElement('script');
-    script.src = 'https://assets.calendly.com/assets/external/widget.js';
-    script.async = true;
-    script.onload = () => setIsLoaded(true);
-    document.head.appendChild(script);
-
-    return () => {
-      // Cleanup
-      const existingScript = document.querySelector('script[src="https://assets.calendly.com/assets/external/widget.js"]');
-      if (existingScript) {
-        document.head.removeChild(existingScript);
-      }
-    };
-  }, []);
-
-  const openCalendlyPopup = () => {
-    trackEvent('booking_click', { page_path: window.location.pathname });
-    if (typeof window !== 'undefined' && (window as any).Calendly) {
-      (window as any).Calendly.initPopupWidget({ url });
-    } else {
-      window.open(url, '_blank', 'noopener,noreferrer');
-    }
-  };
-
   if (variant === 'popup') {
     return (
-      <m.button
-        onClick={openCalendlyPopup}
+      <m.a
+        href={url}
+        target="_blank"
+        rel="noopener noreferrer"
         className={`group bg-gradient-to-r from-[#00BFA5] to-[#42A5F5] hover:from-[#00D4B4] hover:to-[#2196F3] text-white px-8 py-4 rounded-xl font-semibold transition-all duration-300 shadow-lg hover:shadow-xl flex items-center ${className}`}
         whileHover={{ scale: 1.05, y: -2 }}
         whileTap={{ scale: 0.95 }}
@@ -55,7 +27,7 @@ export default function CalendlyBooking({
         <i className="fas fa-calendar-alt mr-3"></i>
         Schedule a Discovery Call
         <i className="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform duration-300"></i>
-      </m.button>
+      </m.a>
     );
   }
 
@@ -104,8 +76,8 @@ export default function CalendlyBooking({
                 transition={{ delay: 0.4 }}
               >
                 <i className="fas fa-clock text-3xl text-[#005A9C] mb-4"></i>
-                <h3 className="font-bold mb-2">Quick Response</h3>
-                <p className="text-sm text-gray-300">Usually responds within 2 hours</p>
+                <h3 className="font-bold mb-2">Direct Contact</h3>
+                <p className="text-sm text-gray-300">Email José with questions before booking</p>
               </m.div>
             </div>
 
@@ -115,15 +87,16 @@ export default function CalendlyBooking({
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.5 }}
             >
-              <button
-                onClick={openCalendlyPopup}
-
-                className="group bg-gradient-to-r from-[#00BFA5] to-[#42A5F5] hover:from-[#00D4B4] hover:to-[#2196F3] text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-2xl flex items-center disabled:opacity-50"
+              <a
+                href={url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group bg-gradient-to-r from-[#00BFA5] to-[#42A5F5] hover:from-[#00D4B4] hover:to-[#2196F3] text-white px-8 py-4 rounded-xl font-bold text-lg transition-all duration-300 shadow-lg hover:shadow-2xl flex items-center"
               >
                 <i className="fas fa-calendar-alt mr-3"></i>
                 Book a Discovery Call
                 <i className="fas fa-arrow-right ml-3 group-hover:translate-x-1 transition-transform duration-300"></i>
-              </button>
+              </a>
 
               <a
                 href="mailto:datawithjose@outlook.com?subject=Quick%20Question%20About%20Quantitative%20Development%20Services&body=Hi%20Jose%2C%0D%0A%0D%0AI%20have%20a%20quick%20question%20about%20your%20quantitative%20development%20services%3A%0D%0A%0D%0A%5BYour%20question%20here%5D%0D%0A%0D%0ABest%20regards"
@@ -144,7 +117,7 @@ export default function CalendlyBooking({
               <h3 className="text-2xl font-bold mb-6">What to Expect in Our Call</h3>
               <div className="grid md:grid-cols-2 gap-8 text-left">
                 <div>
-                  <h4 className="font-semibold text-[#00BFA5] mb-3">We'll Discuss:</h4>
+                  <h4 className="font-semibold text-[#00BFA5] mb-3">We&apos;ll Discuss:</h4>
                   <ul className="space-y-2 text-gray-300">
                     <li className="flex items-start">
                       <i className="fas fa-check text-[#00BFA5] mr-2 mt-1 flex-shrink-0"></i>
@@ -165,7 +138,7 @@ export default function CalendlyBooking({
                   </ul>
                 </div>
                 <div>
-                  <h4 className="font-semibold text-[#42A5F5] mb-3">You'll Get:</h4>
+                  <h4 className="font-semibold text-[#42A5F5] mb-3">You&apos;ll Get:</h4>
                   <ul className="space-y-2 text-gray-300">
                     <li className="flex items-start">
                       <i className="fas fa-gift text-[#42A5F5] mr-2 mt-1 flex-shrink-0"></i>
@@ -205,21 +178,11 @@ export default function CalendlyBooking({
         <p className="text-blue-100">Pick a time that works for you</p>
       </div>
       
-      {isLoaded ? (
-        <div 
-          className="calendly-inline-widget" 
-          data-url={url}
-          style={{ minWidth: '320px', height: '630px' }}
-        ></div>
-      ) : (
-        <div className="h-96 flex items-center justify-center bg-gray-50">
-          <div className="text-center">
-            <div className="w-8 h-8 border-4 border-[#00BFA5] border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-gray-600">Loading calendar...</p>
-            <a href={url} target="_blank" rel="noopener noreferrer" className="underline text-gray-700">Open booking page</a>
-          </div>
-        </div>
-      )}
+      <div className="p-6 text-center">
+        <a href={url} target="_blank" rel="noopener noreferrer" className="underline text-gray-700">
+          Open booking page
+        </a>
+      </div>
     </m.div>
   );
 }

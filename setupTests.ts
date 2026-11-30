@@ -19,7 +19,7 @@ vi.mock('next/navigation', () => ({
 
 // Mock Next.js Image component
 vi.mock('next/image', () => ({
-  default: (props: any) => {
+  default: (props: React.ImgHTMLAttributes<HTMLImageElement>) => {
     const { src, alt, ...otherProps } = props;
     return React.createElement('img', { src, alt, ...otherProps });
   },
@@ -27,17 +27,18 @@ vi.mock('next/image', () => ({
 
 // Mock motion elements without leaking animation props into the DOM.
 vi.mock('framer-motion', () => {
-  const components = new Map<string, React.ComponentType<any>>();
+  type MotionProps = Record<string, unknown> & { children?: React.ReactNode };
+  const components = new Map<string, React.ComponentType<MotionProps>>();
   const motion = new Proxy({}, { get: (_, tag: string) => {
     if (!components.has(tag)) {
-      components.set(tag, React.forwardRef((props: any, ref: any) => {
+      components.set(tag, React.forwardRef<HTMLElement, MotionProps>(function MockMotion(props, ref) {
         const { children, initial, animate, exit, transition, whileHover, whileTap, whileInView, viewport, variants, layout, layoutId, ...rest } = props;
-        return React.createElement(tag, { ...rest, ref }, children);
+        return React.createElement(tag, { ...rest, ref }, children as React.ReactNode);
       }));
     }
     return components.get(tag);
   }});
-  return { m: motion, motion, AnimatePresence: ({children}: any) => children, LazyMotion: ({children}: any) => children, domAnimation: {} };
+  return { m: motion, motion, AnimatePresence: ({children}: { children?: React.ReactNode }) => children, LazyMotion: ({children}: { children?: React.ReactNode }) => children, domAnimation: {} };
 });
 
 // Mock IntersectionObserver

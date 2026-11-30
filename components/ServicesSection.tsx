@@ -17,7 +17,7 @@ export default function ServicesSection() {
                         What I Build
                     </h2>
                     <p className="text-lg md:text-xl font-semibold text-gray-300 max-w-3xl mx-auto leading-relaxed">
-                        Robust algorithmic trading systems — engineered from research to execution. Not just strategies: the full infrastructure that takes an idea from hypothesis to live trading with real capital.
+                        Python research, backtesting, and trading automation. Execution integration is offered as a separately scoped engagement with agreed tests.
                     </p>
                 </m.div>
 
@@ -76,13 +76,13 @@ export default function ServicesSection() {
                                                 <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#00C98C] rounded-lg flex items-center justify-center mt-0.5 mr-4 flex-shrink-0 shadow-md group-hover/item:shadow-lg group-hover/item:scale-110 transition-all duration-300">
                                                     <i className="fas fa-rocket text-[#050B14] text-xs"></i>
                                                 </div>
-                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Backtesting:</strong> Historical simulation with transaction-cost assumptions</p>
+                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Backtesting:</strong> Historical simulation of long and short trades</p>
                                             </div>
                                             <div className="flex items-start group/item hover:translate-x-2 transition-transform duration-300">
                                                 <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#00C98C] rounded-lg flex items-center justify-center mt-0.5 mr-4 flex-shrink-0 shadow-md group-hover/item:shadow-lg group-hover/item:scale-110 transition-all duration-300">
                                                     <i className="fas fa-shield-alt text-[#050B14] text-xs"></i>
                                                 </div>
-                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Execution & risk:</strong> Simulated position sizing and risk evaluation</p>
+                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Demo notebook:</strong> Tracks simulated trades and portfolio value</p>
                                             </div>
                                             <div className="flex items-start group/item hover:translate-x-2 transition-transform duration-300">
                                                 <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#00C98C] rounded-lg flex items-center justify-center mt-0.5 mr-4 flex-shrink-0 shadow-md group-hover/item:shadow-lg group-hover/item:scale-110 transition-all duration-300">
@@ -141,7 +141,7 @@ export default function ServicesSection() {
                                                     <div className="w-6 h-6 bg-gradient-to-br from-[#42A5F5] to-[#2196F3] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm">
                                                         <i className="fas fa-check text-[#050B14] text-xs"></i>
                                                     </div>
-                                                    <span className="text-sm text-gray-300 leading-relaxed font-medium">Simulated trades and position sizing</span>
+                                                    <span className="text-sm text-gray-300 leading-relaxed font-medium">Simulated long and short trades</span>
                                                 </div>
                                             </div>
 
@@ -153,8 +153,8 @@ export default function ServicesSection() {
                                                         <div className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Backtest</div>
                                                     </div>
                                                     <div className="text-center p-3 sm:p-4 bg-gradient-to-br from-[#42A5F5]/10 to-transparent rounded-2xl group-hover:scale-105 transition-transform duration-300">
-                                                        <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#42A5F5] to-[#2196F3] bg-clip-text text-transparent mb-2 font-mono">Costs</div>
-                                                        <div className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Modeled</div>
+                                                        <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#42A5F5] to-[#2196F3] bg-clip-text text-transparent mb-2 font-mono">Notebook</div>
+                                                        <div className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Public demo</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -221,7 +221,7 @@ export default function ServicesSection() {
                                             <div className="w-6 h-6 bg-gradient-to-br from-[#42A5F5] to-[#2196F3] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm group-hover/item:shadow-md group-hover/item:scale-110 transition-all duration-300">
                                                 <i className="fas fa-check text-white text-xs"></i>
                                             </div>
-                                            <span className="text-sm text-gray-300 font-medium">Python, PostgreSQL, Airflow</span>
+                                            <span className="text-sm text-gray-300 font-medium">Python, PostgreSQL, TimescaleDB</span>
                                         </div>
                                         <div className="flex items-start group/item hover:translate-x-1 transition-transform duration-300">
                                             <div className="w-6 h-6 bg-gradient-to-br from-[#42A5F5] to-[#2196F3] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm group-hover/item:shadow-md group-hover/item:scale-110 transition-all duration-300">
@@ -300,7 +300,7 @@ export default function ServicesSection() {
                                             <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#26C6DA] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm group-hover/item:shadow-md group-hover/item:scale-110 transition-all duration-300">
                                                 <i className="fas fa-check text-[#050B14] text-xs"></i>
                                             </div>
-                                            <span className="text-sm text-gray-300 font-medium">7- and 20-period moving averages</span>
+                                            <span className="text-sm text-gray-300 font-medium">9- and 21-period moving averages</span>
                                         </div>
                                         <div className="flex items-start group/item hover:translate-x-1 transition-transform duration-300">
                                             <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#26C6DA] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm group-hover/item:shadow-md group-hover/item:scale-110 transition-all duration-300">
@@ -362,7 +362,7 @@ export default function ServicesSection() {
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-white mb-2 text-lg">Validation-First Perspective</h4>
-                                    <p className="text-gray-400 font-medium">8 years of active market experience — with a focus on walk-forward, out-of-sample and sensitivity testing</p>
+                                    <p className="text-gray-400 font-medium">Trading experience since 2018, with an emphasis on defining validation and risk controls</p>
                                 </div>
                             </div>
                         </div>

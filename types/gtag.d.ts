@@ -6,7 +6,7 @@ declare global {
       config?: {
         analytics_storage?: 'granted' | 'denied';
         ad_storage?: 'granted' | 'denied';
-        [key: string]: any;
+        [key: string]: unknown;
       }
     ) => void;
   }

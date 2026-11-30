@@ -7,9 +7,10 @@ import { portfolioAnalytics, journeyAnalytics, trackEvent } from '../lib/analyti
 // Hook for automatic scroll depth tracking
 export const useScrollTracking = (page: string) => {
   const scrollDepthRef = useRef<Set<number>>(new Set());
-  const startTimeRef = useRef<number>(Date.now());
 
   useEffect(() => {
+    const startTime = Date.now();
+    scrollDepthRef.current.clear();
     const handleScroll = () => {
       const scrollPercent = Math.round(
         (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100
@@ -26,7 +27,7 @@ export const useScrollTracking = (page: string) => {
     };
 
     const handleBeforeUnload = () => {
-      const timeSpent = Math.round((Date.now() - startTimeRef.current) / 1000);
+      const timeSpent = Math.round((Date.now() - startTime) / 1000);
       if (timeSpent > 10) { // Only track if user spent more than 10 seconds
         portfolioAnalytics.trackTimeOnPage(timeSpent, page);
       }
@@ -45,7 +46,6 @@ export const useScrollTracking = (page: string) => {
 // Hook for tracking user journey through the site
 export const useJourneyTracking = () => {
   const pathname = usePathname().replace(/\/+$/, '') || '/';
-  const previousPageRef = useRef<string>('');
 
   useEffect(() => {
     // Determine funnel and step based on current page
@@ -72,14 +72,8 @@ export const useJourneyTracking = () => {
     // Track the journey step
     journeyAnalytics.trackUserJourney(step, funnel);
 
-    // Update previous page reference
-    previousPageRef.current = pathname;
   }, [pathname]);
 
-  return {
-    currentPage: pathname,
-    previousPage: previousPageRef.current
-  };
 };
 
 // Hook for tracking form interactions

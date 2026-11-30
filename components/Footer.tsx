@@ -30,11 +30,11 @@ export default function Footer() {
             transition={{ duration: 0.6 }}
           >
             <div className="mb-6">
-              <h4 className="text-xl sm:text-2xl font-bold mb-4 bg-gradient-to-r from-[#00E5A0] via-[#42A5F5] to-[#8B5CF6] bg-clip-text text-transparent">
+              <h2 className="text-xl sm:text-2xl font-bold mb-4 bg-gradient-to-r from-[#00E5A0] via-[#42A5F5] to-[#8B5CF6] bg-clip-text text-transparent">
                 Your Quant Development Partner
-              </h4>
+              </h2>
               <p className="text-gray-300 leading-relaxed text-sm sm:text-base">
-                Quantitative Developer building robust algorithmic trading systems — from research to execution. Backtesting infrastructure, live trading systems, and risk management backed by real-market experience.
+                José Acosta, Quantitative Developer at AJ Trading Systems. Python research, historical backtesting, market data, and trading automation.
               </p>
             </div>
             
@@ -87,9 +87,9 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.1 }}
           >
-            <h4 className="text-xl font-bold mb-6 bg-gradient-to-r from-[#00E5A0] to-[#42A5F5] bg-clip-text text-transparent">
+            <h2 className="text-xl font-bold mb-6 bg-gradient-to-r from-[#00E5A0] to-[#42A5F5] bg-clip-text text-transparent">
               Useful Links
-            </h4>
+            </h2>
             <ul className="menu-list space-y-3">
               <li>
                 <Link href="/portfolio" className="group flex items-center text-gray-300 hover:text-[#00E5A0] transition-all duration-300">
@@ -130,9 +130,9 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
           >
-            <h4 className="text-xl font-bold mb-6 bg-gradient-to-r from-[#42A5F5] to-[#8B5CF6] bg-clip-text text-transparent">
+            <h2 className="text-xl font-bold mb-6 bg-gradient-to-r from-[#42A5F5] to-[#8B5CF6] bg-clip-text text-transparent">
               Additional Pages
-            </h4>
+            </h2>
             <ul className="menu-list space-y-3">
               <li>
                 <Link href="/services" className="group flex items-center text-gray-300 hover:text-[#42A5F5] transition-all duration-300">
@@ -167,9 +167,9 @@ export default function Footer() {
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.3 }}
           >
-            <h4 className="text-xl font-bold mb-6 bg-gradient-to-r from-[#8B5CF6] to-[#00E5A0] bg-clip-text text-transparent text-center">
+            <h2 className="text-xl font-bold mb-6 bg-gradient-to-r from-[#8B5CF6] to-[#00E5A0] bg-clip-text text-transparent text-center">
               Contact
-            </h4>
+            </h2>
             <div className="relative">
               <div className="absolute -inset-1 bg-gradient-to-r from-[#00E5A0]/20 to-[#42A5F5]/20 rounded-2xl blur opacity-30"></div>
               <div className="relative bg-white/5 backdrop-blur-md rounded-2xl border border-white/10 p-1">

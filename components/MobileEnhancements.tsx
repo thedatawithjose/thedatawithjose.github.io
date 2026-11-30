@@ -13,7 +13,7 @@ export function useSwipeGesture(
 ) {
   const [isGestureActive, setIsGestureActive] = useState(false);
 
-  const handlePanEnd = (event: any, info: PanInfo) => {
+  const handlePanEnd = (_event: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
     const { offset, velocity } = info;
 
     // Determinar dirección del swipe basado en offset y velocidad
@@ -126,7 +126,7 @@ export function PullToRefresh({
   const opacity = useTransform(y, [0, threshold], [0, 1]);
   const scale = useTransform(y, [0, threshold], [0.8, 1]);
 
-  const handlePanEnd = async (event: any, info: PanInfo) => {
+  const handlePanEnd = async (_event: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
     if (info.offset.y > threshold && !isRefreshing) {
       setIsRefreshing(true);
       try {
@@ -142,7 +142,7 @@ export function PullToRefresh({
     }
   };
 
-  const handlePan = (event: any, info: PanInfo) => {
+  const handlePan = (_event: PointerEvent | MouseEvent | TouchEvent, info: PanInfo) => {
     if (info.offset.y > 0 && window.scrollY === 0) {
       const distance = Math.min(info.offset.y, threshold * 1.5);
       y.set(distance);

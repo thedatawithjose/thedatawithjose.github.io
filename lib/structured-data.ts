@@ -1,13 +1,16 @@
 import { siteConfig } from './seo';
 
+const personId = `${siteConfig.url}/#person`;
+
 // Esquema principal de la persona/profesional
 export function generatePersonSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: 'Jose Acosta',
+    '@id': personId,
+    name: siteConfig.author,
     jobTitle: 'Quantitative Developer',
-    description: 'Quantitative Developer building robust algorithmic trading systems — from research to execution. Backtesting infrastructure, live trading systems, and risk management backed by real-market experience.',
+    description: siteConfig.description,
     url: siteConfig.url,
     image: `${siteConfig.url}/images/profile-jose.png`,
     email: siteConfig.social.email,
@@ -16,23 +19,15 @@ export function generatePersonSchema() {
       siteConfig.social.github,
       siteConfig.social.instagram
     ],
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Independent Quantitative Development & Consulting'
-    },
     knowsAbout: [
       'Quantitative Development',
       'Algorithmic Trading Systems',
-      'Backtesting Infrastructure',
-      'Live Trading Execution',
-      'Trading Risk Management',
-      'Python Programming',
-      'Time-Series Analysis',
-      'Statistical Modeling',
-      'Market Data Pipelines',
-      'Real-time Data Processing',
-      'Financial Engineering',
-      'Systematic Trading'
+      'Trading Automation',
+      'Backtesting and Quantitative Validation',
+      'Python',
+      'Financial Market Data',
+      'Trading APIs',
+      'TradingView Pine Script'
     ],
   };
 }
@@ -42,15 +37,12 @@ export function generateWebsiteSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'ProfessionalService',
+    '@id': `${siteConfig.url}/#aj-trading-systems`,
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
     logo: `${siteConfig.url}/images/aj-trading-systems.png`,
     image: `${siteConfig.url}/images/profile-jose.png`,
-    founder: {
-      '@type': 'Person',
-      name: 'Jose Acosta'
-    },
     serviceType: 'Quantitative Development and Algorithmic Trading Systems',
     areaServed: 'Worldwide',
     hasOfferCatalog: {
@@ -60,22 +52,22 @@ export function generateWebsiteSchema() {
         {
           '@type': 'Offer',
           name: 'Algorithmic Trading System Development',
-          description: 'End-to-end design and implementation of robust algorithmic trading systems — from research and backtesting to live execution and monitoring.'
+          description: 'Python trading system development and automation, scoped to the project.'
         },
         {
           '@type': 'Offer',
           name: 'Backtesting Infrastructure',
-          description: 'High-performance backtesting frameworks with market data pipelines, quality gates, and reproducible research workflows.'
+          description: 'Historical backtesting, market data validation, and reproducible research workflows.'
         },
         {
           '@type': 'Offer',
-          name: 'Live Execution & Risk Systems',
-          description: 'Execution engineering, position management, risk controls and monitoring according to agreed requirements.'
+          name: 'Trading API Integrations',
+          description: 'Integration with trading APIs according to agreed execution and monitoring requirements.'
         },
         {
           '@type': 'Offer',
-          name: 'Quantitative Research Support',
-          description: 'Time-series analysis, signal research, and data-driven strategy development with rigorous validation.'
+          name: 'Strategy Implementation & Research Tooling',
+          description: 'Implementation of explicit trading rules and tooling for quantitative validation.'
         }
       ]
     },
@@ -96,25 +88,26 @@ export function generatePortfolioSchema() {
     name: 'Quantitative Development Portfolio',
     author: {
       '@type': 'Person',
-      name: 'Jose Acosta'
+      '@id': personId,
+      name: siteConfig.author
     },
-    description: 'Portfolio showcasing quantitative development work including algorithmic trading systems, backtesting infrastructure, and market data pipelines.',
+    description: 'Portfolio of quantitative development projects for historical backtesting and financial data ingestion.',
     url: `${siteConfig.url}/portfolio`,
     workExample: [
       {
         '@type': 'SoftwareApplication',
-        name: 'Algorithmic Trading System',
-        description: 'Historical strategy research and systematic signal evaluation.',
+        name: 'Mean Reversion OU Research',
+        url: `${siteConfig.url}/portfolio/mean-reversion-ou/`,
+        description: 'In-sample historical backtest and demo notebook for Ornstein–Uhlenbeck mean-reversion signals.',
         applicationCategory: 'Financial Technology',
-        operatingSystem: 'Linux',
         programmingLanguage: 'Python'
       },
       {
         '@type': 'SoftwareApplication',
-        name: 'Backtesting & Research Infrastructure',
-        description: 'Market data preparation and historical strategy evaluation using Python and financial data infrastructure.',
+        name: 'Financial Data Pipeline',
+        url: `${siteConfig.url}/portfolio/financial-data-pipeline/`,
+        description: 'Bybit spot data extraction, validation and optional PostgreSQL storage.',
         applicationCategory: 'Financial Technology',
-        operatingSystem: 'Cloud',
         programmingLanguage: ['Python', 'SQL']
       }
     ]
@@ -137,7 +130,8 @@ export function generateArticleSchema(article: {
     description: article.description,
     author: {
       '@type': 'Person',
-      name: 'Jose Acosta',
+      '@id': personId,
+      name: siteConfig.author,
       url: siteConfig.url
     },
     publisher: {
@@ -170,7 +164,7 @@ export function generateFAQSchema() {
         name: 'What quantitative development services do you offer?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'I offer end-to-end quantitative development services: algorithmic trading system design, backtesting infrastructure, live execution and risk systems, market data pipelines, and quantitative research support — from research to execution.'
+          text: 'I offer Python trading system development, trading automation, backtesting and quantitative validation, financial data workflows, and trading API integrations.'
         }
       },
       {
@@ -178,7 +172,7 @@ export function generateFAQSchema() {
         name: 'What technologies do you specialize in?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'I specialize in Python, NumPy, pandas, statistical time-series modeling, PostgreSQL/TimescaleDB, Redis, Docker, and real-time market data processing for building robust algorithmic trading systems.'
+          text: 'I work primarily with Python for backtesting, trading automation, and market data workflows. I also work with trading APIs and TradingView Pine Script.'
         }
       },
       {
@@ -186,7 +180,7 @@ export function generateFAQSchema() {
         name: 'Do you build complete trading systems, not just strategies?',
         acceptedAnswer: {
           '@type': 'Answer',
-          text: 'Yes. I build the full stack: research and backtesting infrastructure, live execution systems, risk controls, and monitoring. I have years of experience trading with real capital, so robustness is designed in from day one.'
+          text: 'Projects can include backtesting, broker integration, risk controls, and monitoring. Live deployment is scoped and verified separately.'
         }
       },
       {

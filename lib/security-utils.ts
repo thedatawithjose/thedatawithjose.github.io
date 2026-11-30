@@ -185,7 +185,7 @@ export class SecurityAudit {
     ip: string;
     userAgent?: string;
     endpoint?: string;
-    details?: any;
+    details?: unknown;
   }) {
     const logEntry = {
       timestamp: new Date().toISOString(),

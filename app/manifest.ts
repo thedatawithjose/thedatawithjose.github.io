@@ -4,8 +4,8 @@ export const dynamic = 'force-static'
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Jose Acosta - Quantitative Developer',
-    short_name: 'Jose Acosta',
+    name: 'AJ Trading Systems',
+    short_name: 'AJ Trading Systems',
     description: 'Quantitative Developer building robust algorithmic trading systems — from research to execution.',
     start_url: '/',
     display: 'standalone',

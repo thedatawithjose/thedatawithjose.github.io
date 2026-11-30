@@ -1,10 +1,9 @@
 'use client';
 
 import { m } from 'framer-motion';
-import { useEffect, useState } from 'react';
 
 interface FormProgressIndicatorProps {
-  formData: Record<string, any>;
+  formData: Record<string, unknown>;
   requiredFields: string[];
   className?: string;
 }
@@ -14,18 +13,11 @@ export default function FormProgressIndicator({
   requiredFields, 
   className = '' 
 }: FormProgressIndicatorProps) {
-  const [progress, setProgress] = useState(0);
-  const [completedFields, setCompletedFields] = useState<string[]>([]);
-
-  useEffect(() => {
-    const completed = requiredFields.filter(field => {
-      const value = formData[field];
-      return value && value.toString().trim().length > 0;
-    });
-    
-    setCompletedFields(completed);
-    setProgress((completed.length / requiredFields.length) * 100);
-  }, [formData, requiredFields]);
+  const completedFields = requiredFields.filter(field => {
+    const value = formData[field];
+    return typeof value === 'string' && value.trim().length > 0;
+  });
+  const progress = requiredFields.length ? (completedFields.length / requiredFields.length) * 100 : 0;
 
   const getProgressColor = () => {
     if (progress < 25) return 'from-red-400 to-red-500';
@@ -74,9 +66,9 @@ export default function FormProgressIndicator({
             )}
           </m.div>
           <div>
-            <h4 className="font-semibold text-gray-800 text-sm">
+            <h3 className="font-semibold text-gray-800 text-sm">
               Form Progress
-            </h4>
+            </h3>
             <p className="text-xs text-gray-600">
               {completedFields.length} of {requiredFields.length} required fields
             </p>

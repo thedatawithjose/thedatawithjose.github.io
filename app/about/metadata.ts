@@ -3,7 +3,7 @@ import { generateMetadata } from '../../lib/seo';
 
 export const metadata: Metadata = generateMetadata({
   title: "About Jose Acosta - Quantitative Developer",
-  description: "Learn about Jose Acosta, a Quantitative Developer with 8 years of active market experience building algorithmic trading systems — from research to execution. Systematic strategy development, backtesting workflows, and automated execution across futures, FX, crypto, and equities.",
+  description: "José Acosta, Quantitative Developer at AJ Trading Systems. Python, market data workflows, historical backtesting, and trading automation.",
   keywords: [
     "Jose Acosta",
     "Quantitative Developer Experience",

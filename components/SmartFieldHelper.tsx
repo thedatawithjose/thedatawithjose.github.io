@@ -1,7 +1,6 @@
 'use client';
 
 import { m, AnimatePresence } from 'framer-motion';
-import { useState, useEffect } from 'react';
 
 interface SmartFieldHelperProps {
   fieldName: string;
@@ -18,8 +17,6 @@ export default function SmartFieldHelper({
   isFocused,
   fieldType
 }: SmartFieldHelperProps) {
-  const [suggestions, setSuggestions] = useState<string[]>([]);
-  const [showHelper, setShowHelper] = useState(false);
 
   // Smart suggestions based on field type
   const getSmartSuggestions = (type: string, currentValue: string): string[] => {
@@ -109,11 +106,8 @@ export default function SmartFieldHelper({
     }
   };
 
-  useEffect(() => {
-    const newSuggestions = getSmartSuggestions(fieldType, value);
-    setSuggestions(newSuggestions);
-    setShowHelper(isFocused && (newSuggestions.length > 0 || !!error));
-  }, [fieldType, value, isFocused, error]);
+  const suggestions = getSmartSuggestions(fieldType, value);
+  const showHelper = isFocused && (suggestions.length > 0 || Boolean(error));
 
   const characterFeedback = getCharacterFeedback(fieldType, value.length);
 
@@ -137,7 +131,7 @@ export default function SmartFieldHelper({
               className="flex items-center p-3 bg-red-50 border border-red-200 rounded-lg mb-2"
             >
               <i className="fas fa-exclamation-triangle text-red-500 mr-2" />
-              <span className="text-sm text-red-700">{error}</span>
+              <span id={`${fieldName}-error`} className="text-sm text-red-700">{error}</span>
             </m.div>
           )}
 

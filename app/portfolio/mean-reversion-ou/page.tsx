@@ -2,30 +2,16 @@
 
 import { m } from 'framer-motion';
 import Link from 'next/link';
-import { useEffect } from 'react';
 import Header from '../../../components/Header';
 import Footer from '../../../components/Footer';
 
 export default function MeanReversionOU() {
-  useEffect(() => {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      preloader.style.display = 'none';
-    }
-  }, []);
 
   return (
     <div className="min-h-screen bg-[#050B14] text-[#E6EDF3]">
-        {/* Preloader */}
-        <div id="preloader" className="fixed inset-0 bg-[#050B14] z-50 flex items-center justify-center">
-          <div className="jumper flex space-x-2">
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-          </div>
-        </div>
 
         <Header />
+      <main id="main-content" tabIndex={-1}>
 
         {/* Hero Section */}
         <m.div
@@ -80,8 +66,8 @@ export default function MeanReversionOU() {
                 <div className="text-sm text-gray-400">Backtest</div>
               </div>
               <div className="metric-card bg-[#0A1526] border border-[#1E2D45] p-6 rounded-lg text-center">
-                <div className="text-3xl font-bold text-[#8B5CF6] mb-2 font-mono">Dynamic</div>
-                <div className="text-sm text-gray-400">Position Sizing</div>
+                <div className="text-3xl font-bold text-[#8B5CF6] mb-2 font-mono">Notebook</div>
+                <div className="text-sm text-gray-400">Public Demo</div>
               </div>
             </m.div>
 
@@ -121,7 +107,7 @@ export default function MeanReversionOU() {
                 <ul className="space-y-3 text-lg">
                   <li className="flex items-start">
                     <i className="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
-                    <span>Position sizing adapts to the strength of the signal</span>
+                    <span>The demo notebook calculates simulated position size from available cash and entry price</span>
                   </li>
                   <li className="flex items-start">
                     <i className="fas fa-check-circle text-green-500 mr-3 mt-1"></i>
@@ -148,7 +134,7 @@ export default function MeanReversionOU() {
               </h2>
               <div className="bg-[#0D1B30] border border-[#1E2D45] p-6 rounded-lg shadow-lg">
                 <p className="text-lg leading-relaxed mb-4">
-                  The repository provides historical backtesting, transaction-cost modeling and performance visualizations. Out-of-sample robustness and live execution are not demonstrated by this public implementation.
+                  The linked repository contains an in-sample historical experiment. Its demo notebook tracks mark-to-market portfolio value. Configurable fill costs and an optional chronological holdout are outside the linked public revision.
                 </p>
                 <div className="bg-[#00E5A0]/10 p-4 rounded-lg border-l-4 border-[#00E5A0]">
                   <p className="text-lg font-semibold text-[#00E5A0]">
@@ -204,7 +190,7 @@ export default function MeanReversionOU() {
               </h2>
               <div className="bg-[#0D1B30] border border-[#1E2D45] p-6 rounded-lg shadow-lg">
                 <div className="flex flex-wrap gap-3">
-                  {['Python', 'Pandas', 'NumPy', 'SciPy', 'Matplotlib', 'yfinance', 'Jupyter/Binder/Colab'].map((tech, index) => (
+                  {['Python', 'Pandas', 'NumPy', 'SciPy', 'Matplotlib', 'yfinance', 'Jupyter'].map((tech, index) => (
                     <span
                       key={index}
                       className="px-4 py-2 bg-white/5 border border-[#1E2D45] text-gray-300 rounded-full font-medium text-sm"
@@ -243,7 +229,8 @@ export default function MeanReversionOU() {
           </div>
         </div>
 
-        <Footer />
+        </main>
+      <Footer />
       </div>
   );
 }

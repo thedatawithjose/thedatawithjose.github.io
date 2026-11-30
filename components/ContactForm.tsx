@@ -10,15 +10,13 @@ import { useFormPerformance } from '../hooks/usePerformance';
 import { SecurityValidator } from '../lib/security-utils';
 
 // import { useAnalytics } from '../hooks/useAnalytics';
-import { useSuccessToast, useErrorToast } from './ToastNotification';
+import { useErrorToast } from './ToastNotification';
 import { TouchOptimizedInput } from './MobileEnhancements';
 import { PrimaryButton } from './SimpleEnhancedButton';
 import FormProgressIndicator from './FormProgressIndicator';
 import SmartFieldHelper from './SmartFieldHelper';
-import FormSuccessAnimation from './FormSuccessAnimation';
-import { useFormAutoSave } from '../hooks/useFormAutoSave';
 import { useFormTracking } from '../hooks/useAnalyticsTracking';
-import { submitContact } from '../lib/contact-transport';
+import { CONTACT_RATE_LIMIT_MESSAGE, submitContact } from '../lib/contact-transport';
 
 // Enhanced security schema with Zod
 const contactSchema = z.object({
@@ -76,8 +74,6 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
   const [errorMessage, setErrorMessage] = useState('');
   const [, setInteractionCount] = useState(0);
   const [focusedField, setFocusedField] = useState<string | null>(null);
-  const [showSuccessAnimation, setShowSuccessAnimation] = useState(false);
-  const [showDraftPrompt, setShowDraftPrompt] = useState(false);
   
   // Performance tracking
   const { trackFormStart, trackFormSubmit, trackFieldInteraction } = useFormPerformance('ContactForm');
@@ -86,7 +82,6 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
   // const { trackFormStart: trackAnalyticsFormStart, trackFormSubmit: trackAnalyticsFormSubmit } = useAnalytics();
   
   // Toast notifications
-  const showSuccessToast = useSuccessToast();
   const showErrorToast = useErrorToast();
   
   // Analytics tracking
@@ -96,7 +91,6 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
     register,
     handleSubmit,
     reset,
-    setValue,
     formState: { errors, isValid, touchedFields },
     watch
   } = useForm<ContactFormData>({
@@ -112,15 +106,6 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
     timeline: register('timeline'),
     message: register('message'),
   };
-
-  // Auto-save functionality
-  const autoSave = useFormAutoSave({
-    watch,
-    setValue,
-    formId: 'contact-form',
-    delay: 3000,
-    enabled: false
-  });
 
   // Watch form values for security indicator
   const watchedValues = watch();
@@ -165,24 +150,21 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
         
         
         
-        // Show success animation instead of toast
-        setShowSuccessAnimation(true);
         
-        // Clear auto-saved draft
-        autoSave.clearDraft();
         
         reset(); // Limpiar formulario
         
-        // Auto-hide success message after animation
+        // Clear the confirmation after it has been shown.
         setTimeout(() => {
           setSubmitStatus('idle');
-          setShowSuccessAnimation(false);
         }, 8000);
       }
     } catch (error) {
       console.error('Error submitting form:', error);
       setSubmitStatus('error');
-      const errorMsg = 'The message could not be confirmed. Please try again or use the email or booking link on the contact page.';
+      const errorMsg = error instanceof Error && error.message === CONTACT_RATE_LIMIT_MESSAGE
+        ? CONTACT_RATE_LIMIT_MESSAGE
+        : 'The message could not be confirmed. Please try again or use the email or booking link on the contact page.';
       setErrorMessage(errorMsg);
       
       // Show error toast
@@ -208,22 +190,6 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
 
   useEffect(() => { try { localStorage.removeItem('form_draft_contact-form'); } catch {} }, []);
 
-  // Check for draft on mount
-  useEffect(() => {
-    if (autoSave.hasDraft) {
-      setShowDraftPrompt(true);
-    }
-  }, [autoSave.hasDraft]);
-
-  // Handle draft restoration
-  const handleRestoreDraft = () => {
-    const restored = autoSave.restoreDraft();
-    if (restored) {
-      showSuccessToast('Draft restored!', 'Your previous form data has been restored.');
-    }
-    setShowDraftPrompt(false);
-  };
-
   // Función para obtener clase de input basada en estado
   const getInputClass = (fieldName: keyof ContactFormData) => {
     const baseClass = 'w-full p-3 border-2 rounded-lg transition-all duration-200 focus:outline-none focus:ring-2';
@@ -248,44 +214,6 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.6 }}
     >
-      {/* Draft Restoration Prompt */}
-      {showDraftPrompt && (
-        <m.div
-          initial={{ opacity: 0, y: -20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-6 p-4 bg-[#42A5F5]/10 border border-[#42A5F5]/30 rounded-lg"
-        >
-          <div className="flex items-center justify-between">
-            <div className="flex items-center">
-              <i className="fas fa-save text-blue-500 mr-2"></i>
-              <div>
-                <h4 className="font-medium text-[#42A5F5]">Draft Found!</h4>
-                <p className="text-sm text-gray-300">
-                  {autoSave.lastSavedText} - Would you like to continue where you left off?
-                </p>
-              </div>
-            </div>
-            <div className="flex gap-2">
-              <button
-                onClick={handleRestoreDraft}
-                className="px-3 py-1 bg-[#42A5F5] text-[#050B14] rounded text-sm hover:bg-[#5AB3F5] transition-colors font-semibold"
-              >
-                Restore
-              </button>
-              <button
-                onClick={() => {
-                  autoSave.clearDraft();
-                  setShowDraftPrompt(false);
-                }}
-                className="px-3 py-1 bg-[#1E2D45] text-gray-300 rounded text-sm hover:bg-[#2A3D5C] transition-colors"
-              >
-                Start Fresh
-              </button>
-            </div>
-          </div>
-        </m.div>
-      )}
-
       {/* Progress Indicator */}
       <FormProgressIndicator
         formData={watchedValues}
@@ -293,39 +221,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
         className="mb-6"
       />
 
-      {/* Auto-save Status */}
-      {autoSave.lastSaved && (
-        <m.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="mb-4 flex items-center justify-between text-xs text-gray-500"
-        >
-          <div className="flex items-center">
-            {autoSave.isSaving ? (
-              <>
-                <m.i 
-                  className="fas fa-spinner mr-1"
-                  animate={{ rotate: 360 }}
-                  transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
-                />
-                <span>Saving draft...</span>
-              </>
-            ) : (
-              <>
-                <i className="fas fa-check text-green-500 mr-1"></i>
-                <span>{autoSave.lastSavedText}</span>
-              </>
-            )}
-          </div>
-          <button
-            onClick={autoSave.clearDraft}
-            className="text-gray-400 hover:text-gray-600 transition-colors"
-            title="Clear saved draft"
-          >
-            <i className="fas fa-trash text-xs"></i>
-          </button>
-        </m.div>
-      )}
+
       {/* Status Messages */}
       {submitStatus === 'success' && (
         <m.div
@@ -338,9 +234,9 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
         >
           <div className="flex items-center">
             <i className="fas fa-check-circle mr-2" aria-hidden="true"></i>
-            <span id="success-title" className="font-medium">Message sent successfully!</span>
+            <span id="success-title" className="font-medium">Message accepted by the contact provider.</span>
           </div>
-          <p className="mt-1 text-sm">I'll get back to you as soon as possible.</p>
+          <p className="mt-1 text-sm">I&apos;ll get back to you as soon as possible.</p>
         </m.div>
       )}
 
@@ -375,7 +271,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               id="name"
               className={getInputClass('name')}
               placeholder="Your full name"
-              aria-describedby={errors.name ? 'name-error' : 'name-help'}
+              aria-describedby={errors.name?.message ? 'name-error' : undefined}
               aria-required="true"
               aria-invalid={errors.name ? 'true' : 'false'}
               onFocus={() => {
@@ -421,7 +317,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
               id="email"
               className={getInputClass('email')}
               placeholder="your@email.com"
-              aria-describedby={errors.email ? 'email-error' : 'email-help'}
+              aria-describedby={errors.email?.message ? 'email-error' : undefined}
               aria-required="true"
               aria-invalid={errors.email ? 'true' : 'false'}
               autoComplete="email"
@@ -464,7 +360,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
             id="subject"
             className={getInputClass('subject')}
             placeholder="How can I help you?"
-            aria-describedby={errors.subject ? 'subject-error' : 'subject-help'}
+            aria-describedby={errors.subject?.message ? 'subject-error' : undefined}
             aria-required="true"
             aria-invalid={errors.subject ? 'true' : 'false'}
             onFocus={() => {
@@ -552,7 +448,7 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
             rows={6}
             className={getInputClass('message')}
             placeholder="Tell me about your project, current data challenges, objectives, and any specific details you consider important..."
-            aria-describedby={errors.message ? 'message-error' : 'message-help'}
+            aria-describedby={errors.message?.message ? 'message-error' : undefined}
             aria-required="true"
             aria-invalid={errors.message ? 'true' : 'false'}
             onFocus={() => {
@@ -652,16 +548,6 @@ export default function ContactForm({ className = '' }: ContactFormProps) {
 
       </form>
 
-      {/* Success Animation */}
-      <FormSuccessAnimation
-        isVisible={showSuccessAnimation}
-        onComplete={() => setShowSuccessAnimation(false)}
-        formData={{
-          name: watch('name'),
-          email: watch('email'),
-          subject: watch('subject')
-        }}
-      />
     </m.div>
   );
 }

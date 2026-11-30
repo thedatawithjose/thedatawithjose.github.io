@@ -9,6 +9,7 @@ export default function TermsOfService() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <Header />
+      <main id="main-content" tabIndex={-1}>
 
       <m.div
         className="relative bg-gradient-to-br from-[#0A192F] via-[#1A3A52] to-[#005A9C] text-white pt-16 pb-12"
@@ -55,9 +56,9 @@ export default function TermsOfService() {
           <section className="mb-12">
             <div className="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-lg mb-8">
               <p className="text-gray-700 leading-relaxed">
-                These Terms of Service ("Terms") govern your use of quantitative development consulting services 
-                provided by Jose Acosta ("Service Provider", "we", "us", or "our") through ajtradingsystems.com 
-                ("Website"). By engaging our services, you ("Client", "you", or "your") agree to be bound by these Terms.
+                These Terms of Service (&quot;Terms&quot;) govern your use of quantitative development consulting services
+                provided by Jose Acosta (&quot;Service Provider&quot;, &quot;we&quot;, &quot;us&quot;, or &quot;our&quot;) through ajtradingsystems.com
+                (&quot;Website&quot;). By engaging our services, you (&quot;Client&quot;, &quot;you&quot;, or &quot;your&quot;) agree to be bound by these Terms.
               </p>
             </div>
           </section>
@@ -106,7 +107,7 @@ export default function TermsOfService() {
             </p>
             <ul className="list-disc pl-6 mb-4 text-gray-600 space-y-2">
               <li>Hourly rates or fixed project fees will be clearly defined</li>
-              <li>Rates are subject to change with 30 days' written notice for ongoing engagements</li>
+              <li>Rates are subject to change with 30 days&apos; written notice for ongoing engagements</li>
               <li>All fees are in USD unless otherwise specified</li>
             </ul>
 
@@ -141,7 +142,7 @@ export default function TermsOfService() {
             <h3 className="text-xl font-semibold mb-3 text-gray-700">3.1 Client-Owned IP</h3>
             <p className="mb-4 text-gray-600 leading-relaxed">
               Upon full payment, Client owns all custom code, documentation, and deliverables created specifically 
-              for the project ("Work Product"). This excludes pre-existing materials and general methodologies.
+              for the project (&quot;Work Product&quot;). This excludes pre-existing materials and general methodologies.
             </p>
 
             <h3 className="text-xl font-semibold mb-3 text-gray-700">3.2 Service Provider IP</h3>
@@ -212,7 +213,7 @@ export default function TermsOfService() {
             <h3 className="text-xl font-semibold mb-3 text-gray-700">5.2 Disclaimer</h3>
             <div className="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-lg mb-4">
               <p className="text-gray-700 leading-relaxed font-semibold mb-2">
-                EXCEPT AS EXPRESSLY PROVIDED, SERVICES ARE PROVIDED "AS IS" WITHOUT WARRANTIES OF ANY KIND, 
+                EXCEPT AS EXPRESSLY PROVIDED, SERVICES ARE PROVIDED &quot;AS IS&quot; WITHOUT WARRANTIES OF ANY KIND,
                 EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A 
                 PARTICULAR PURPOSE, OR NON-INFRINGEMENT.
               </p>
@@ -231,7 +232,7 @@ export default function TermsOfService() {
             <div className="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-lg mb-4">
               <h3 className="text-xl font-semibold mb-3 text-gray-800">6.1 Maximum Liability</h3>
               <p className="mb-4 text-gray-700 leading-relaxed">
-                TO THE MAXIMUM EXTENT PERMITTED BY LAW, SERVICE PROVIDER'S TOTAL LIABILITY FOR ANY CLAIMS ARISING 
+                TO THE MAXIMUM EXTENT PERMITTED BY LAW, SERVICE PROVIDER&apos;S TOTAL LIABILITY FOR ANY CLAIMS ARISING
                 FROM OR RELATED TO SERVICES SHALL NOT EXCEED THE TOTAL FEES PAID BY CLIENT IN THE 12 MONTHS 
                 PRECEDING THE CLAIM, OR $10,000, WHICHEVER IS LESS.
               </p>
@@ -263,7 +264,7 @@ export default function TermsOfService() {
 
             <h3 className="text-xl font-semibold mb-3 text-gray-700">7.2 Termination for Convenience</h3>
             <p className="mb-4 text-gray-600 leading-relaxed">
-              Either party may terminate with 14 days' written notice. Client remains responsible for:
+              Either party may terminate with 14 days&apos; written notice. Client remains responsible for:
             </p>
             <ul className="list-disc pl-6 mb-4 text-gray-600 space-y-2">
               <li>Payment for all work completed through termination date</li>
@@ -289,7 +290,7 @@ export default function TermsOfService() {
               <li>Service Provider will deliver all completed Work Product</li>
               <li>Client will pay for all work completed and expenses incurred</li>
               <li>Confidentiality obligations survive termination</li>
-              <li>Each party will return or destroy the other's confidential information</li>
+              <li>Each party will return or destroy the other&apos;s confidential information</li>
             </ul>
           </section>
 
@@ -383,6 +384,7 @@ export default function TermsOfService() {
         </m.div>
       </div>
 
+      </main>
       <Footer />
     </div>
   );

@@ -2,7 +2,7 @@
 
 import { m } from 'framer-motion';
 import Link from 'next/link';
-import { useEffect, useState, useMemo } from 'react';
+import { useState } from 'react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import StructuredData from '../../components/StructuredData';
@@ -22,7 +22,7 @@ export default function Portfolio() {
     "title": "Mean Reversion OU Research",
     "category": "trading",
     "type": "Quantitative Research",
-    "description": "Ornstein–Uhlenbeck parameter estimation, rule-based signals, simulated position sizing and historical backtesting.",
+    "description": "Ornstein–Uhlenbeck parameter estimation, rule-based signals and a historical backtest with a demo notebook.",
     "technologies": [
       "Python",
       "Pandas",
@@ -35,7 +35,7 @@ export default function Portfolio() {
       "Model": "Ornstein–Uhlenbeck",
       "Estimation": "Maximum likelihood",
       "Evaluation": "Historical backtest",
-      "Costs": "Modeled"
+      "Artifact": "Demo notebook"
     },
     "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=600&fit=crop",
     "link": "/portfolio/mean-reversion-ou/",
@@ -70,7 +70,7 @@ export default function Portfolio() {
     "title": "Financial Data Pipeline",
     "category": "data-engineering",
     "type": "Research & Data",
-    "description": "Modular ETL for market data with multiple providers, OHLCV validation, data splitting and optional database storage.",
+    "description": "Modular ETL for Bybit spot crypto data with OHLCV validation, data splitting and optional database storage.",
     "technologies": [
       "Python",
       "Pandas",
@@ -94,7 +94,7 @@ export default function Portfolio() {
     "title": "Moving Average Crossover Backtest",
     "category": "trading",
     "type": "Strategy Research",
-    "description": "A Python research project implementing 7- and 20-period moving averages with historical data, simulated trades and risk-return metrics.",
+    "description": "A Python research project using 9- and 21-period moving averages by default, with historical data, simulated trades and risk-return metrics.",
     "technologies": [
       "Python",
       "Pandas",
@@ -102,7 +102,7 @@ export default function Portfolio() {
       "Matplotlib"
     ],
     "metrics": {
-      "Signals": "SMA 7 / 20",
+      "Signals": "SMA 9 / 21",
       "Data": "Historical",
       "Evaluation": "Backtest",
       "Metrics": "Return / drawdown"
@@ -123,38 +123,23 @@ export default function Portfolio() {
   const featuredProjects = projects.filter(project => project.featured);
 
   // Enhanced filtering with search
-  const filteredProjects = useMemo(() => {
-    return projects.filter(project => {
+  const filteredProjects = projects.filter(project => {
       const matchesCategory = filter === 'all' || project.category === filter;
       const matchesSearch = searchTerm === '' ||
         project.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
         project.description.toLowerCase().includes(searchTerm.toLowerCase()) ||
         project.technologies.some(tech => tech.toLowerCase().includes(searchTerm.toLowerCase()));
       return matchesCategory && matchesSearch;
-    });
-  }, [projects, filter, searchTerm]);
+  });
 
-  useEffect(() => {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      preloader.style.display = 'none';
-    }
-  }, []);
 
   return (
     <>
       <StructuredData data={generatePortfolioSchema()} />
       <div className="min-h-screen bg-[#050B14] text-[#E6EDF3]">
-        {/* Preloader */}
-        <div id="preloader" className="fixed inset-0 bg-[#050B14] z-50 flex items-center justify-center">
-          <div className="jumper flex space-x-2">
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-          </div>
-        </div>
 
         <Header />
+      <main id="main-content" tabIndex={-1}>
 
         {/* Enhanced Hero Section */}
         <m.div
@@ -170,13 +155,13 @@ export default function Portfolio() {
 
           <div className="container mx-auto px-4 relative z-10">
             {/* Breadcrumb */}
-            <nav className="mb-8 text-center">
+            <nav aria-label="Breadcrumb" className="mb-8 text-center">
               <div className="flex items-center justify-center space-x-2 text-sm text-gray-300">
                 <Link href="/" className="hover:text-green-400 transition-colors">
                   Home
                 </Link>
-                <span>/</span>
-                <span className="text-green-400">Portfolio</span>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page" className="text-green-400">Portfolio</span>
               </div>
             </nav>
 
@@ -209,8 +194,8 @@ export default function Portfolio() {
                 </p>
                 <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 inline-block">
                   <p className="text-gray-200 text-sm leading-relaxed italic">
-                    "From systematic trading systems to market data infrastructure —
-                    each project is researched rigorously, tested honestly, and engineered for the real world."
+                    &quot;From systematic trading systems to market data infrastructure —
+                    each project is researched rigorously, tested honestly, and engineered for the real world.&quot;
                   </p>
                 </div>
               </m.div>
@@ -491,7 +476,7 @@ export default function Portfolio() {
               <div className="text-center mb-8">
                 <p className="text-gray-400">
                   Showing {filteredProjects.length} of {projects.length} projects
-                  {searchTerm && <span> for "{searchTerm}"</span>}
+                  {searchTerm && <span> for &quot;{searchTerm}&quot;</span>}
                 </p>
               </div>
             )}
@@ -653,7 +638,7 @@ export default function Portfolio() {
                 },
                 {
                   category: 'Strategy Development',
-                  technologies: ['Backtrader', 'NinjaScript', 'Pine Script', 'Scikit-learn', 'Walk-Forward', 'OOS Testing'],
+                  technologies: ['Python', 'pandas', 'Historical simulations'],
                   icon: 'fas fa-flask',
                   color: 'blue'
                 },
@@ -706,16 +691,16 @@ export default function Portfolio() {
             >
               <h2 className="text-4xl font-bold mb-6 text-[#00E5A0]">What Matters Most</h2>
               <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-                The engineering standards behind every system I build.
+                Standards I use to plan and review research and engineering work. Each project describes the checks it actually implements.
               </p>
             </m.div>
 
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
-                { metric: 'Validated', description: 'Walk-Forward & Out-of-Sample', icon: 'fas fa-check-double', color: 'green' },
+                { metric: 'Evaluation plan', description: 'Define walk-forward or out-of-sample checks where appropriate', icon: 'fas fa-check-double', color: 'green' },
                 { metric: 'Failure-aware', description: 'Fault-Tolerant Design', icon: 'fas fa-shield-alt', color: 'purple' },
-                { metric: 'Risk-Controlled', description: 'Capital Protection First', icon: 'fas fa-balance-scale', color: 'blue' },
-                { metric: 'Observable', description: 'Monitored & Instrumented', icon: 'fas fa-eye', color: 'orange' }
+                { metric: 'Risk controls', description: 'Define position limits and failure scenarios', icon: 'fas fa-balance-scale', color: 'blue' },
+                { metric: 'Observability', description: 'Specify monitoring and alerts during design', icon: 'fas fa-eye', color: 'orange' }
               ].map((impact, index) => (
                 <m.div
                   key={index}
@@ -753,7 +738,7 @@ export default function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
-              Let's discuss your strategy — and build a system that can be researched rigorously, tested honestly, and executed reliably.
+              Let&apos;s discuss your strategy — and build a system that can be researched rigorously, tested honestly, and executed reliably.
             </m.p>
             <m.div
               className="flex flex-col sm:flex-row gap-4 justify-center"
@@ -793,7 +778,7 @@ export default function Portfolio() {
                 </h2>
                 <p className="text-xl text-gray-300 mb-8 max-w-2xl mx-auto leading-relaxed">
                   Whether you need systematic strategy development, backtesting infrastructure, or automated execution —
-                  let's discuss how these approaches can solve your specific challenges.
+                  let&apos;s discuss how these approaches can solve your specific challenges.
                 </p>
               </m.div>
 
@@ -810,7 +795,7 @@ export default function Portfolio() {
                   </div>
                   <h3 className="text-xl font-bold mb-3">Discuss Your Project</h3>
                   <p className="text-gray-300 mb-4 text-sm">
-                    Have a specific strategy or trading infrastructure challenge? Let's explore how a validation-first approach applies to your situation.
+                    Have a specific strategy or trading infrastructure challenge? Let&apos;s explore how a validation-first approach applies to your situation.
                   </p>
                   <Link
                     href="/contact"
@@ -854,7 +839,7 @@ export default function Portfolio() {
                   </div>
                   <div className="flex items-center justify-center">
                     <i className="fas fa-chart-line text-blue-400 mr-2"></i>
-                    <span>8 years market experience</span>
+                    <span>Trading since 2018</span>
                   </div>
                   <div className="flex items-center justify-center">
                     <i className="fas fa-clock text-purple-400 mr-2"></i>
@@ -905,7 +890,8 @@ export default function Portfolio() {
           </div>
         </section>
 
-        <Footer />
+        </main>
+      <Footer />
       </div>
     </>
   );

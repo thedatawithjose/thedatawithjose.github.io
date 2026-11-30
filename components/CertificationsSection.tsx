@@ -26,8 +26,8 @@ const institutionBranding = {
     bgColor: 'bg-white',
     textColor: 'text-blue-700'
   },
-  codigo: {
-    logoUrl: '/images/codigo facilito.PNG',
+  easycode: {
+    logoUrl: null,
     color: 'from-green-500 to-emerald-600',
     icon: 'fas fa-code',
     bgColor: 'bg-white',
@@ -75,13 +75,11 @@ const certifications = [
     name: "IBM Data Engineering Professional Certificate", 
     organization: "IBM", 
     date: "May 2025", 
-    status: "IN_PROGRESS",
     badge: "ibm", 
-        credentialUrl: "https://www.coursera.org/professional-certificates/ibm-data-engineer",
+        courseUrl: "https://www.coursera.org/professional-certificates/ibm-data-engineer",
     skills: ["Apache Kafka", "Apache Spark", "ETL Pipelines", "Cloud Computing", "SQL", "Python", "NoSQL", "Docker", "Kubernetes"],
     description: "Comprehensive professional certificate covering data engineering fundamentals, ETL processes, and cloud-based data solutions.",
     level: "Professional Certificate",
-    duration: "11 months",
     provider: "Coursera"
   },
   { 
@@ -90,7 +88,7 @@ const certifications = [
     date: "Nov 2024", 
     credentialId: "R7LPZ5VW13NJ",
     badge: "umich", 
-        credentialUrl: "https://www.coursera.org/learn/inferential-statistical-analysis-python",
+        courseUrl: "https://www.coursera.org/learn/inferential-statistical-analysis-python",
     skills: ["Python", "Statistical Analysis", "Hypothesis Testing", "Confidence Intervals", "Statistical Inference"],
     description: "Statistical analysis techniques using Python for data-driven decision making.",
     level: "Specialization Course",
@@ -102,7 +100,7 @@ const certifications = [
     date: "Nov 2024", 
     credentialId: "OHX0446VDLS8",
     badge: "umich", 
-        credentialUrl: "https://www.coursera.org/learn/understanding-visualization-data",
+        courseUrl: "https://www.coursera.org/learn/understanding-visualization-data",
     skills: ["Data Visualization", "Python", "Pandas", "Matplotlib", "Seaborn", "Statistical Analysis"],
     description: "Comprehensive course on data analysis and visualization techniques using Python libraries.",
     level: "Specialization Course", 
@@ -113,29 +111,27 @@ const certifications = [
     organization: "Coursera", 
     date: "May 2025", 
     badge: "coursera", 
-        credentialUrl: "https://www.coursera.org/learn/data-science-course",
+        courseUrl: "https://www.coursera.org/learn/data-science-course",
     skills: ["Data Science Fundamentals", "Career Development"],
     description: "Introduction to data science career paths and industry overview.",
     level: "Course",
     provider: "Coursera"
   },
   { 
-    name: "Python Profesional", 
-    organization: "Código Facilito", 
-    date: "Jun 2023", 
-    badge: "codigo", 
-        credentialUrl: "#",
-    description: "Curso profesional de Python para el uso en la ciencia de datos",
-    skills: ["Python Programming", "Algorithms", "Data Structures", "Object-Oriented Programming"],
-    level: "Professional Course",
-    provider: "Código Facilito"
+    name: "Professional Python Development",
+    organization: "EasyCode",
+    date: "2023",
+    badge: "easycode",
+    skills: ["Python Programming"],
+    level: "Course",
+    provider: "EasyCode"
   },
   { 
     name: "What is Data Science?", 
     organization: "IBM", 
     credentialId: "8O4B21RURLGO",
     badge: "ibm", 
-        credentialUrl: "https://www.coursera.org/learn/what-is-datascience",
+        courseUrl: "https://www.coursera.org/learn/what-is-datascience",
     skills: ["Data Science Fundamentals", "Industry Overview"],
     description: "Introduction to data science methodologies and applications across industries.",
     level: "Course",
@@ -145,7 +141,7 @@ const certifications = [
     name: "Consultor Internacional Certificado", 
     organization: "Espabílate Consulting Group", 
     badge: "consulting", 
-        credentialUrl: "#",
+        courseUrl: "#",
     skills: ["International Consulting", "Business Strategy", "Project Management"],
     description: "Certification in international consulting practices and methodologies.",
     level: "Professional Certification",
@@ -155,7 +151,7 @@ const certifications = [
     name: "Inglés Avanzado", 
     organization: "Kaplan UK", 
     badge: "kaplan", 
-        credentialUrl: "#",
+        courseUrl: "#",
     skills: ["English Proficiency", "Business Communication", "Technical Writing"],
     description: "English proficiency certification for professional environments.",
     level: "Language Certification",
@@ -173,7 +169,7 @@ const categories = [
   { id: 'language', name: 'Languages', icon: 'fas fa-globe' }
 ];
 
-const getCertificationCategory = (cert: any) => {
+const getCertificationCategory = (cert: (typeof certifications)[number]) => {
   const name = cert.name.toLowerCase();
   const skills = cert.skills?.join(' ').toLowerCase() || '';
   
@@ -193,28 +189,6 @@ const getCertificationCategory = (cert: any) => {
     return 'language';
   }
   return 'data-science';
-};
-
-const getStatusColor = (status?: string) => {
-  switch (status) {
-    case 'IN_PROGRESS':
-      return 'bg-blue-100 text-blue-800 border-blue-200';
-    case 'COMPLETED':
-      return 'bg-green-100 text-green-800 border-green-200';
-    default:
-      return 'bg-green-100 text-green-800 border-green-200';
-  }
-};
-
-const getStatusText = (status?: string) => {
-  switch (status) {
-    case 'IN_PROGRESS':
-      return 'In Progress';
-    case 'COMPLETED':
-      return 'Completed';
-    default:
-      return 'Completed';
-  }
 };
 
 const getLevelColor = (level: string) => {
@@ -341,7 +315,7 @@ export default function CertificationsSection() {
             <div className="text-3xl font-bold text-[#00BFA5] mb-2">
               {certifications.filter(cert => Boolean(cert.credentialId)).length}
             </div>
-            <div className="text-gray-600">Credential IDs Listed</div>
+            <div className="text-gray-600">IDs listed, not independently verified</div>
           </div>
           <div className="text-center p-6 bg-white rounded-2xl shadow-lg">
             <div className="text-3xl font-bold text-purple-600 mb-2">
@@ -351,9 +325,9 @@ export default function CertificationsSection() {
           </div>
           <div className="text-center p-6 bg-white rounded-2xl shadow-lg">
             <div className="text-3xl font-bold text-orange-600 mb-2">
-              {certifications.filter(cert => cert.status === 'IN_PROGRESS').length}
+              {certifications.filter(cert => !cert.credentialId).length}
             </div>
-            <div className="text-gray-600">In Progress</div>
+            <div className="text-gray-600">Records Without an ID Listed</div>
           </div>
         </m.div>
 
@@ -386,8 +360,8 @@ export default function CertificationsSection() {
                     
                     {/* Status and Level Badges */}
                     <div className="flex flex-wrap gap-2">
-                      <span className={`px-3 py-1 rounded-full text-xs font-semibold border ${getStatusColor(cert.status)}`}>
-                        {getStatusText(cert.status)}
+                      <span className="px-3 py-1 rounded-full text-xs font-semibold border bg-gray-100 text-gray-800 border-gray-200">
+                        Listed learning record
                       </span>
                       {cert.level && (
                         <span className={`px-3 py-1 rounded-full text-xs font-semibold ${getLevelColor(cert.level)}`}>
@@ -406,19 +380,13 @@ export default function CertificationsSection() {
                   {cert.date && (
                     <p className="text-gray-500 text-sm mb-1">
                       <i className="fas fa-calendar-alt mr-2"></i>
-                      {cert.status === 'IN_PROGRESS' ? 'Listed' : 'Reported date'} {cert.date}
+                      Reported date {cert.date}
                     </p>
                   )}
                   {cert.credentialId && (
                     <p className="text-gray-400 text-xs">
                       <i className="fas fa-id-card mr-2"></i>
                       ID: {cert.credentialId}
-                    </p>
-                  )}
-                  {cert.duration && (
-                    <p className="text-gray-500 text-sm">
-                      <i className="fas fa-clock mr-2"></i>
-                      Duration: {cert.duration}
                     </p>
                   )}
                 </div>
@@ -453,10 +421,10 @@ export default function CertificationsSection() {
                 )}
 
                 {/* Action Button */}
-                {cert.credentialUrl && cert.credentialUrl !== '#' && (
+                {cert.courseUrl && cert.courseUrl !== '#' && (
                   <div className="pt-4 border-t">
                     <a 
-                      href={cert.credentialUrl}
+                      href={cert.courseUrl}
                       className="inline-flex items-center space-x-2 text-[#005A9C] hover:text-[#00BFA5] font-semibold text-sm transition-colors group"
                       target="_blank"
                       rel="noopener noreferrer"
@@ -487,7 +455,7 @@ export default function CertificationsSection() {
               href="/contact"
               className="inline-flex items-center space-x-2 bg-white text-[#005A9C] px-8 py-3 rounded-full font-semibold hover:shadow-lg transition-all duration-300 hover:scale-105"
             >
-              <span>Let's Collaborate</span>
+              <span>Let&apos;s Collaborate</span>
               <i className="fas fa-arrow-right"></i>
             </a>
           </div>

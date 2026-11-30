@@ -13,10 +13,10 @@ export interface SEOConfig {
 }
 
 const siteConfig = {
-  name: 'Jose Acosta - Quantitative Developer',
-  description: 'Quantitative Developer building robust algorithmic trading systems — from research to execution. Python, backtesting infrastructure, live trading systems, and risk management with real-market experience.',
+  name: 'AJ Trading Systems',
+  description: 'José Acosta, Quantitative Developer at AJ Trading Systems. Python, historical backtesting, market data, and trading automation.',
   url: 'https://ajtradingsystems.com',
-  author: 'Jose Acosta',
+  author: 'José Acosta',
   keywords: [
     'Quantitative Developer',
     'Algorithmic Trading Systems',
@@ -24,8 +24,7 @@ const siteConfig = {
     'Backtesting Infrastructure',
     'Trading System Development',
     'Python Quantitative Finance',
-    'Live Trading Execution',
-    'Trading Risk Management',
+        'Trading Risk Management',
     'Time-Series Analysis',
     'Market Data Pipelines',
     'Quantitative Research',
@@ -79,9 +78,8 @@ export function generateMetadata(config: SEOConfig): Metadata {
     icons: {
       icon: { url: '/images/aj-trading-systems.png', sizes: '256x256', type: 'image/png' },
       shortcut: '/favicon.ico',
-      apple: '/images/aj-trading-systems.png',
     },
-    
+
     // Open Graph
     openGraph: {
       title: fullTitle,

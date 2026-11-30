@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const pathname = usePathname();
+  const pathname = usePathname().replace(/\/$/, '') || '/';
 
   // Helper function for navigation link classes
   const getNavLinkClasses = (href: string, isActive: boolean) => {
@@ -26,77 +26,35 @@ export default function Header() {
     }`;
   };
 
-  // Enhanced keyboard navigation and menu management
+  // Keep keyboard focus within the normal document tab order.
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (!isMenuOpen) return;
+    if (!isMenuOpen) return;
 
-      switch (e.key) {
-        case 'Escape':
-          setIsMenuOpen(false);
-          // Focus back to menu button
-          const menuButton = document.querySelector('button[aria-controls="mobile-menu"]') as HTMLButtonElement;
-          if (menuButton) menuButton.focus();
-          break;
-        
-        case 'Tab':
-          // Trap focus within mobile menu
-          const mobileMenu = document.getElementById('mobile-menu');
-          if (mobileMenu) {
-            const focusableElements = mobileMenu.querySelectorAll(
-              'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
-            );
-            const firstElement = focusableElements[0] as HTMLElement;
-            const lastElement = focusableElements[focusableElements.length - 1] as HTMLElement;
-            
-            if (e.shiftKey && document.activeElement === firstElement) {
-              e.preventDefault();
-              lastElement.focus();
-            } else if (!e.shiftKey && document.activeElement === lastElement) {
-              e.preventDefault();
-              firstElement.focus();
-            }
-          }
-          break;
-      }
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape' || !(e.target instanceof Element) || !e.target.closest('#main-navigation')) return;
+      e.preventDefault();
+      setIsMenuOpen(false);
+      document.querySelector<HTMLButtonElement>('button[aria-controls="mobile-menu"]')?.focus();
     };
 
     const handleClickOutside = (e: MouseEvent) => {
-      const target = e.target as HTMLElement;
-      if (isMenuOpen && !target.closest('nav') && !target.closest('button[aria-controls="mobile-menu"]')) {
+      if (e.target instanceof Element && !e.target.closest('#main-navigation')) {
         setIsMenuOpen(false);
       }
     };
 
-    if (isMenuOpen) {
-      document.addEventListener('keydown', handleKeyDown);
-      document.addEventListener('click', handleClickOutside);
-      
-      // Focus first menu item when menu opens
-      setTimeout(() => {
-        const firstMenuItem = document.querySelector('#mobile-menu a') as HTMLElement;
-        if (firstMenuItem) firstMenuItem.focus();
-      }, 100);
-    }
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('click', handleClickOutside);
+    const focusTimer = window.setTimeout(() => {
+      document.querySelector<HTMLAnchorElement>('#mobile-menu a')?.focus();
+    }, 100);
 
     return () => {
+      window.clearTimeout(focusTimer);
       document.removeEventListener('keydown', handleKeyDown);
       document.removeEventListener('click', handleClickOutside);
     };
   }, [isMenuOpen]);
-
-  // Load FontAwesome
-  useEffect(() => {
-    const link = document.createElement('link');
-    link.rel = 'stylesheet';
-    link.href = 'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css';
-    link.crossOrigin = 'anonymous';
-    document.head.appendChild(link);
-
-    return () => {
-      document.head.removeChild(link);
-    };
-  }, []);
 
   const toggleMenu = () => {
     setIsMenuOpen(!isMenuOpen);
@@ -105,7 +63,7 @@ export default function Header() {
   return (
     <>
       {/* Sub-header */}
-      <div className="sub-header bg-[#050B14] py-3 border-b border-[#1E2D45]">
+      <nav aria-label="Social media" className="sub-header bg-[#050B14] py-3 border-b border-[#1E2D45]">
         <div className="container mx-auto px-4">
           <div className="flex justify-end items-center">
             <ul className="right-icons flex space-x-4 md:space-x-6">
@@ -148,35 +106,33 @@ export default function Header() {
             </ul>
           </div>
         </div>
-      </div>
+      </nav>
 
       {/* Main Header */}
       <header className="bg-[#050B14] shadow-lg border-b border-[#1E2D45] sticky top-0 w-full z-40 transition-all duration-300">
-        <nav className="container mx-auto px-4 py-3">
+        <nav
+          id="main-navigation"
+          aria-label="Main navigation"
+          className="container mx-auto px-4 py-3"
+          onBlur={event => {
+            if (isMenuOpen && !event.currentTarget.contains(event.relatedTarget)) setIsMenuOpen(false);
+          }}
+        >
           <div className="relative flex items-center">
             {/* Logo */}
             <div className="flex items-center">
               <Link 
                 href="/" 
                 className="relative -left-4 flex items-center group focus:outline-none focus:ring-2 focus:ring-[#00E5A0] focus:ring-offset-2 focus:ring-offset-[#050B14] rounded-lg"
-                aria-label="Jose Acosta Quantitative Developer - Go to homepage"
+                aria-label="AJ Trading Systems home"
               >
-                <div className="relative flex-shrink-0">
-                  <div className="w-20 h-12 md:w-28 md:h-14 group-hover:scale-105 transition-transform duration-300 overflow-hidden">
-                    <Image 
-                      src="/images/aj-trading-systems.png"
-                      alt="AJ Trading Systems logo"
-                      width={256}
-                      height={256}
-                      className="w-full h-full object-contain group-hover:brightness-110 transition-all duration-300"
-                    />
-                  </div>
-                </div>
+                <Image src="/images/aj-trading-systems.png" alt="" width={36} height={36} className="mr-2 shrink-0" />
+                <span className="whitespace-nowrap text-sm font-bold text-white sm:text-base">AJ Trading Systems</span>
               </Link>
             </div>
 
               {/* Desktop Menu */}
-              <nav className="absolute left-1/2 hidden -translate-x-1/2 lg:flex items-center space-x-1" role="navigation" aria-label="Main navigation">
+              <div className="absolute left-1/2 hidden -translate-x-1/2 lg:flex items-center space-x-1">
               <Link 
                 href="/" 
                 prefetch={false}
@@ -232,7 +188,7 @@ export default function Header() {
                   pathname.startsWith('/blog') ? 'w-full' : 'w-0 group-hover:w-full'
                 }`} aria-hidden="true"></span>
               </Link>
-              </nav>
+              </div>
 
             {/* CTA Buttons */}
             <div className="ml-auto hidden lg:flex items-center gap-3">
@@ -248,10 +204,11 @@ export default function Header() {
               </a>
               <Link 
                 href="/contact" 
+                aria-current={pathname === '/contact' ? 'page' : undefined}
                 className="relative bg-gradient-to-r from-[#00E5A0] to-[#42A5F5] text-[#050B14] px-6 py-2.5 rounded-xl hover:from-[#00FFB3] hover:to-[#5AB3F5] hover:shadow-xl hover:shadow-[#00E5A0]/25 hover:scale-105 transition-all duration-300 font-semibold group overflow-hidden border border-white/20"
               >
                 <span className="relative z-10 flex items-center">
-                  Let's Talk
+                  Let&apos;s Talk
                   <i className="fas fa-arrow-right ml-2 text-sm group-hover:translate-x-1 transition-all duration-300"></i>
                 </span>
                 <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
@@ -266,8 +223,7 @@ export default function Header() {
                 className="text-gray-200 focus:outline-none focus:ring-2 focus:ring-[#00E5A0] focus:ring-offset-2 focus:ring-offset-[#050B14] rounded-lg p-2 hover:bg-white/10 transition-colors duration-200"
                 aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={isMenuOpen ? "true" : "false"}
-                aria-controls="mobile-menu"
-                aria-haspopup="true"
+                aria-controls={isMenuOpen ? 'mobile-menu' : undefined}
               >
                 {isMenuOpen ? (
                   <i className="fas fa-times text-2xl" aria-hidden="true"></i>
@@ -286,8 +242,6 @@ export default function Header() {
               animate={{ opacity: 1, y: 0, scale: 1 }}
               exit={{ opacity: 0, y: -20, scale: 0.95 }}
               className="lg:hidden mt-4 pb-4 bg-gradient-to-b from-[#0A1526] to-[#050B14] rounded-xl shadow-lg border border-[#1E2D45] mx-2"
-              role="navigation"
-              aria-label="Mobile navigation menu"
             >
               <div className="flex flex-col space-y-2 p-4">
                 <Link 

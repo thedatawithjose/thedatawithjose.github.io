@@ -5,8 +5,8 @@ import Link from 'next/link';
 import Header from '../../../components/Header';
 import Footer from '../../../components/Footer';
 import SocialShareButtons from '../../../components/SocialShareButtons';
-import { socialImage } from '@/lib/seo';
 import { Metadata } from 'next';
+import { siteConfig, socialImage } from '@/lib/seo';
 import '../blog.css';
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
@@ -15,19 +15,19 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const fullUrl = `https://ajtradingsystems.com/blog/${slug}/`;
   
   return {
-    title: `${articleData.title} | Jose Acosta - Quantitative Developer`,
+    title: `${articleData.title} | ${siteConfig.author} - Quantitative Developer`,
     description: articleData.excerpt,
     alternates: { canonical: fullUrl },
     openGraph: {
       title: articleData.title,
       description: articleData.excerpt,
       url: fullUrl,
-      siteName: 'Jose Acosta - Quantitative Developer',
+      siteName: siteConfig.name,
       images: [socialImage],
       locale: 'en_US',
       type: 'article',
       publishedTime: articleData.date,
-      authors: [articleData.author],
+      authors: [articleData.author === 'Jose Acosta' ? siteConfig.author : articleData.author],
       tags: articleData.tags,
     },
     twitter: {
@@ -47,6 +47,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
   return (
     <div className="min-h-screen bg-[#050B14]">
       <Header />
+      <main id="main-content" tabIndex={-1}>
       
       {/* 2026 Hero Section */}
       <section className="relative bg-gradient-to-br from-[#0B1426] via-[#1A2332] to-[#0A192F] text-white py-20 md:py-32 overflow-hidden">
@@ -331,6 +332,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

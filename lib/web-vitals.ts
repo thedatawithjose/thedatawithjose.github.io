@@ -45,9 +45,9 @@ let metricsStore: Partial<WebVitalsReport> = {};
 
 function handleMetric(metric: WebVitalsMetric) {
   // Store the metric
-  const metricName = metric.name.toLowerCase() as keyof WebVitalsReport;
-  if (['lcp', 'cls', 'inp', 'fcp', 'ttfb'].includes(metricName)) {
-    (metricsStore as any)[metricName] = metric.value;
+  const name = metric.name.toLowerCase();
+  if (name === 'lcp' || name === 'cls' || name === 'inp' || name === 'fcp' || name === 'ttfb') {
+    metricsStore[name] = metric.value;
   }
   
   // Log to console in development

@@ -2,30 +2,16 @@
 
 import { m } from 'framer-motion';
 import Link from 'next/link';
-import { useEffect } from 'react';
 import Header from '../../../components/Header';
 import Footer from '../../../components/Footer';
 
 export default function MovingAverageBot() {
-  useEffect(() => {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      preloader.style.display = 'none';
-    }
-  }, []);
 
   return (
     <div className="min-h-screen bg-[#050B14] text-[#E6EDF3]">
-        {/* Preloader */}
-        <div id="preloader" className="fixed inset-0 bg-[#050B14] z-50 flex items-center justify-center">
-          <div className="jumper flex space-x-2">
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-          </div>
-        </div>
 
         <Header />
+      <main id="main-content" tabIndex={-1}>
 
         {/* Hero Section */}
         <m.div
@@ -72,7 +58,7 @@ export default function MovingAverageBot() {
               transition={{ duration: 0.6 }}
             >
               <div className="metric-card bg-[#0A1526] border border-[#1E2D45] p-6 rounded-lg text-center">
-                <div className="text-3xl font-bold text-[#00E5A0] mb-2 font-mono">7 / 20</div>
+                <div className="text-3xl font-bold text-[#00E5A0] mb-2 font-mono">9 / 21</div>
                 <div className="text-sm text-gray-400">SMA periods</div>
               </div>
               <div className="metric-card bg-[#0A1526] border border-[#1E2D45] p-6 rounded-lg text-center">
@@ -129,7 +115,7 @@ export default function MovingAverageBot() {
               </h2>
               <div className="bg-[#0D1B30] border border-[#1E2D45] p-6 rounded-lg shadow-lg">
                 <p className="text-lg leading-relaxed mb-4">
-                  The strategy generates simulated trade signals when the 7-period and 20-period simple moving averages cross.
+                  The public script uses 9- and 21-period simple moving averages by default to generate simulated crossover signals.
                 </p>
                 <ul className="space-y-3 text-lg">
                   <li className="flex items-start">
@@ -286,7 +272,8 @@ export default function MovingAverageBot() {
           </div>
         </div>
 
-        <Footer />
+        </main>
+      <Footer />
       </div>
   );
 }
