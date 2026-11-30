@@ -295,7 +295,7 @@ test('Services contacts Calendly only when the booking link opens the calendar',
 
   await page.goto('/services/');
   await cookieDialog(page).getByRole('button', { name: 'Reject All' }).click();
-  const booking = page.getByRole('link', { name: 'Schedule Free Call', exact: true });
+  const booking = page.getByRole('main').getByRole('link', { name: /Book a Discovery Call/i });
   await expect(booking).toHaveAttribute('href', bookingUrl);
   await booking.scrollIntoViewIfNeeded();
   await expect(booking).toBeVisible();
