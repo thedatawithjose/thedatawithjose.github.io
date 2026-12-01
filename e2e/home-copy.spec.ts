@@ -30,7 +30,9 @@ test('the Contact route keeps its own title', async ({ page }) => {
 
 test('the Home hero describes Python systems', async ({ page }) => {
   const hero = page.locator('main section').first();
-  await expect(hero.getByText('I build Python systems for market data, historical backtesting, and trading automation.', { exact: true })).toBeVisible();
+  await expect.soft(hero.getByText('QUANTITATIVE DEVELOPMENT', { exact: true })).toBeVisible();
+  await expect(hero.getByRole('heading', { name: 'José Acosta, Quantitative Developer', exact: true })).toBeVisible();
+  await expect(hero.getByText('I build Python systems for quantitative research, market data, backtesting, and trading automation.', { exact: true })).toBeVisible();
 });
 
 test('the pipeline copy preserves its opening and explains its design goals', async ({ page }) => {

@@ -25,12 +25,12 @@ export default function Home() {
             <OptimizedVideoBackground />
             <div className="relative container mx-auto px-5 sm:px-8">
               <div>
-                <p className="mb-3 font-semibold text-[#00E5A0]">AJ Trading Systems</p>
+                <p className="mb-3 font-semibold text-[#00E5A0]">QUANTITATIVE DEVELOPMENT</p>
                 <h1 className="text-4xl font-bold leading-tight sm:text-5xl xl:text-6xl">
                   José Acosta, <span className="block">Quantitative Developer</span>
                 </h1>
                 <p className="mt-5 max-w-xl text-lg text-gray-200">
-                  I build Python systems for market data, historical backtesting, and trading automation.
+                  I build Python systems for quantitative research, market data, backtesting, and trading automation.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Link href="/portfolio/" className="rounded-lg bg-[#00E5A0] px-5 py-3 font-bold text-[#050B14]">View Portfolio</Link>
