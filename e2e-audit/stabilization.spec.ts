@@ -80,7 +80,7 @@ test('renders a stable hero without video for reduced motion', async ({ page }) 
   await page.emulateMedia({ reducedMotion: 'reduce' });
   const videoRequests: string[] = [];
   page.on('request', request => {
-    if (request.url().endsWith('.mp4')) videoRequests.push(request.url());
+    if (/\.(mp4|webm)$/.test(request.url())) videoRequests.push(request.url());
   });
   await page.goto('/');
   await page.getByRole('button', { name: 'Reject All' }).click();
@@ -139,7 +139,7 @@ test('loads local Inter and keeps Home media out of Contact and Blog requests', 
     await page.goto(path);
     await page.evaluate(() => document.fonts.ready.then(() => undefined));
     expect(requested.some(url => url.includes('/_next/static/media/') && url.endsWith('.woff2'))).toBe(true);
-    expect(requested.some(url => /fonts\.googleapis\.com|fonts\.gstatic\.com|profile-jose|video-poster|\.mp4$/.test(url))).toBe(false);
+    expect(requested.some(url => /fonts\.googleapis\.com|fonts\.gstatic\.com|profile-jose|market-data-hero|\.mp4$/.test(url))).toBe(false);
     page.off('request', observe);
   }
 });
