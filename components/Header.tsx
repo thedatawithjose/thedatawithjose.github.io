@@ -5,6 +5,7 @@ import Image from 'next/image';
 import { m } from 'framer-motion';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import brandMark from '../public/images/aj-trading-systems.png';
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -120,16 +121,21 @@ export default function Header() {
         >
           <div className="relative flex items-center">
             {/* Logo */}
-            <div className="flex items-center">
-              <Link 
-                href="/" 
-                className="relative -left-4 flex items-center group focus:outline-none focus:ring-2 focus:ring-[#00E5A0] focus:ring-offset-2 focus:ring-offset-[#050B14] rounded-lg"
-                aria-label="AJ Trading Systems home"
-              >
-                <Image src="/images/aj-trading-systems.png" alt="" width={36} height={36} className="mr-2 shrink-0" />
-                <span className="whitespace-nowrap text-sm font-bold text-white sm:text-base">AJ Trading Systems</span>
-              </Link>
-            </div>
+            <Link
+              href="/"
+              className="inline-flex shrink-0 items-center gap-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#00E5A0] focus:ring-offset-2 focus:ring-offset-[#050B14]"
+              aria-label="AJ Trading Systems home"
+            >
+              <Image
+                src={brandMark}
+                alt=""
+                width={40}
+                height={40}
+                loading="eager"
+                className="size-9 shrink-0 rounded-md object-contain sm:size-10"
+              />
+              <span className="whitespace-nowrap text-sm font-bold text-white sm:text-base">AJ Trading Systems</span>
+            </Link>
 
               {/* Desktop Menu */}
               <div className="absolute left-1/2 hidden -translate-x-1/2 lg:flex items-center space-x-1">
