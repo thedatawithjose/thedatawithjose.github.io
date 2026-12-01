@@ -66,7 +66,7 @@ export default function CalendlyBooking({
                 transition={{ delay: 0.3 }}
               >
                 <i className="fas fa-lightbulb text-3xl text-[#42A5F5] mb-4"></i>
-                <h3 className="font-bold mb-2">Custom Strategy</h3>
+                <h3 className="font-bold mb-2">Project Scoping</h3>
                 <p className="text-sm text-gray-300">Tailored approach for your specific needs</p>
               </m.div>
               <m.div
@@ -142,7 +142,7 @@ export default function CalendlyBooking({
                   <ul className="space-y-2 text-gray-300">
                     <li className="flex items-start">
                       <i className="fas fa-gift text-[#42A5F5] mr-2 mt-1 flex-shrink-0"></i>
-                      <span>Immediate actionable recommendations</span>
+                      <span>Initial observations and possible next steps</span>
                     </li>
                     <li className="flex items-start">
                       <i className="fas fa-gift text-[#42A5F5] mr-2 mt-1 flex-shrink-0"></i>

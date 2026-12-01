@@ -55,8 +55,8 @@ export default function Services() {
         'Ideas translated into explicit, testable rule sets',
         'Parameter spaces defined for systematic exploration',
         'Strategy documentation for reproducibility',
-        'Hypothesis-first framing to avoid curve-fitting',
-        'Cross-market applicability: futures, FX, crypto, equities'
+        'Hypothesis-first framing to reduce curve-fitting risk',
+        'Designed for agreed asset classes, including futures, FX, crypto, and equities'
       ],
       metrics: {
         validation: 'Out-of-sample testing',
@@ -75,7 +75,7 @@ export default function Services() {
         'Out-of-sample and walk-forward validation',
         'Sensitivity analysis under changing assumptions',
         'Realistic transaction costs and slippage modeling',
-        'Execution constraints included from day one',
+        'Execution constraints considered from the beginning of the research process.',
         'Reproducible research environment for your team'
       ],
       metrics: {
@@ -87,13 +87,13 @@ export default function Services() {
     {
       id: 'automated-execution',
       icon: 'fas fa-bolt',
-      title: 'Automated Execution Systems',
-      subtitle: 'From validated logic to reliable live execution',
-      description: 'Trading systems designed to translate validated strategy logic into reliable live execution — with error handling, monitoring, and explicit failure conditions.',
+      title: 'Trading Automation & Execution Integration',
+      subtitle: 'From validated logic to broker-integrated automation',
+      description: 'Automation systems that translate validated strategy logic into broker or exchange integrations, with explicit error handling, payload validation, and agreed operational requirements.',
       technologies: ['Python', 'WebSockets', 'REST APIs', 'Redis', 'Docker'],
       benefits: [
         'Robust error handling and payload validation layers',
-        'Real-time alerting to prevent silent failures',
+        'Real-time alerting designed to surface operational failures',
         'Containerized deployment where appropriate',
         'Broker API integration (e.g., Binance, Tradovate)',
         'Observability and operational best practices'
@@ -107,9 +107,9 @@ export default function Services() {
     {
       id: 'risk-management',
       icon: 'fas fa-shield-alt',
-      title: 'Risk & Capital Protection',
-      subtitle: 'Risk controls built in, not bolted on',
-      description: 'Position sizing, drawdown controls, execution safeguards, and failure conditions integrated directly into the system — because robustness is engineering, not a feature.',
+      title: 'Risk Controls & Execution Safeguards',
+      subtitle: 'Risk controls defined as part of system design',
+      description: 'Risk controls can be incorporated into the system according to agreed requirements, including position sizing, drawdown limits, execution safeguards, and failure conditions.',
       technologies: ['Python', 'NumPy', 'Pandas', 'PostgreSQL', 'TimescaleDB'],
       benefits: [
         'Position sizing based on agreed risk constraints',
@@ -119,9 +119,9 @@ export default function Services() {
         'Failure conditions defined and tested before go-live'
       ],
       metrics: {
-        protection: 'Capital-first',
-        controls: 'Built-in safeguards',
-        monitoring: 'Real-time risk'
+        exposure: 'Agreed limits',
+        controls: 'Execution safeguards',
+        monitoring: 'Based on scope'
       }
     }
   ];
@@ -136,7 +136,7 @@ export default function Services() {
       features: [
         'Discovery sessions to formalize your trading logic into explicit rules',
         'Research pipeline with clean, validated market data',
-        'Backtesting with realistic costs, slippage, and execution constraints',
+        'Backtesting with agreed transaction cost, slippage, and execution assumptions.',
         'Out-of-sample and walk-forward validation report',
         'Sensitivity analysis: how performance changes when assumptions do',
         'Written verdict with next-step recommendations'
@@ -160,18 +160,18 @@ export default function Services() {
       ]
     },
     implementation: {
-      name: 'Backtest-to-Execution Build',
+      name: 'Strategy Automation Build',
       price: 'Custom Quote',
       duration: 'Scope dependent',
       description: 'For teams with a validated strategy ready to become a system. Proposed implementation scope includes research workflows, integration, and acceptance tests.',
-      subtitle: 'Build & Deploy',
+      subtitle: 'Build & Test',
       features: [
         'Backtesting infrastructure for your strategy',
-        'Automated execution system with broker API integration',
-        'Error handling, payload validation, and real-time alerting',
-        'Risk controls: position sizing, drawdown limits, safeguards',
-        'Containerized deployment with agreed reliability requirements',
-        'Documentation and agreed post-launch support'
+        'Broker API integration if included in the build scope',
+        'Error handling, payload validation, and alerting as agreed',
+        'Position sizing, drawdown limits, and execution safeguards as agreed',
+        'Containerized deployment where agreed in scope',
+        'Documentation and support as agreed'
       ],
       note: 'Translate validated strategy logic into a system designed for agreed execution and risk requirements.',
       popular: false,
@@ -197,17 +197,17 @@ export default function Services() {
       ]
     },
     complete: {
-      name: 'Complete Trading System',
+      name: 'End-to-End Trading Automation',
       price: 'Custom Quote',
       duration: 'Scope dependent',
-      description: 'Project scope can cover research, validation, execution integration, and agreed risk controls.',
-      subtitle: 'Research → Execution',
+      description: 'A scoped engagement covering strategy implementation, research, automation, execution integration, and agreed risk controls.',
+      subtitle: 'Research-to-Automation',
       features: [
         'Systematic strategy development from your trading logic',
         'Research & backtesting workflow with walk-forward validation',
-        'Automated execution system with broker integration',
-        'Integrated risk management and capital protection controls',
-        'Monitoring, alerting, and observability from day one',
+        'Broker integration where included in the engagement scope',
+        'Risk and exposure controls according to agreed requirements',
+        'Monitoring, alerting, and observability as agreed',
         'Post-launch support and tuning as agreed',
         'Hands-on walkthrough session (1.5 hours)',
         'Communication and response expectations agreed in scope'
@@ -231,7 +231,7 @@ export default function Services() {
         'Ongoing maintenance beyond support window'
       ],
       addOns: [
-        { name: 'Performance Audit', price: 'Quote', description: 'Deep-dive optimization: latency, cost, and robustness analysis' },
+        { name: 'Performance & Robustness Review', price: 'Quote', description: 'Review of strategy performance, costs, assumptions, and robustness.' },
         { name: 'Additional Walkthrough', price: 'Quote', description: 'Extra 2-hour session for knowledge transfer' }
       ]
     }
@@ -354,7 +354,7 @@ export default function Services() {
                 transition={{ delay: 0.4, duration: 0.6 }}
               >
                 <p className="text-xl text-gray-200 mb-4 leading-relaxed">
-                  Robust algorithmic trading systems — engineered from research to execution
+                  Quantitative development for research, backtesting, and trading automation
                 </p>
                 <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 inline-block">
                   <p className="text-gray-200 text-sm leading-relaxed italic">
@@ -379,40 +379,33 @@ export default function Services() {
                   <i className="fas fa-flask mr-2"></i>Research & Backtesting
                 </span>
                 <span className="px-4 py-2 bg-purple-500/20 text-purple-300 rounded-full text-sm font-medium border border-purple-500/30">
-                  <i className="fas fa-bolt mr-2"></i>Automated Execution
+                  <i className="fas fa-bolt mr-2"></i>Trading Automation
                 </span>
                 <span className="px-4 py-2 bg-orange-500/20 text-orange-300 rounded-full text-sm font-medium border border-orange-500/30">
-                  <i className="fas fa-shield-alt mr-2"></i>Risk & Capital Protection
+                  <i className="fas fa-shield-alt mr-2"></i>Risk Controls
                 </span>
               </m.div>
             </div>
 
             {/* Enhanced Stats Grid */}
             <m.div
-              className="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto mb-12"
+              className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12"
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.8, duration: 0.8 }}
             >
               <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all duration-300">
-                <div className="text-3xl font-bold text-green-400 mb-2">8</div>
-                <div className="text-gray-300 text-sm">Years Market Experience</div>
+                <div className="text-3xl font-bold text-green-400 mb-2">Trading Experience</div>
+                <div className="text-gray-300 text-sm">Since 2018</div>
                 <div className="text-xs text-gray-400 mt-1">Futures · FX · Crypto · Equities</div>
               </div>
               <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all duration-300">
-                <div className="text-3xl font-bold text-blue-400 mb-2">4</div>
-                <div className="text-gray-300 text-sm">Selected Projects</div>
-                <div className="text-xs text-gray-400 mt-1">Public Research & Engineering</div>
+                <div className="text-3xl font-bold text-purple-400 mb-2">Validation Approach</div>
+                <div className="text-gray-300 text-sm">Walk-Forward & Out-of-Sample</div>
               </div>
               <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all duration-300">
-                <div className="text-3xl font-bold text-purple-400 mb-2">Walk-Forward</div>
-                <div className="text-gray-300 text-sm">Validation Standard</div>
-                <div className="text-xs text-gray-400 mt-1">Out-of-Sample Testing</div>
-              </div>
-              <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all duration-300">
-                <div className="text-3xl font-bold text-orange-400 mb-2">Risk-aware</div>
-                <div className="text-gray-300 text-sm">System Operation</div>
-                <div className="text-xs text-gray-400 mt-1">Monitoring & Alerting</div>
+                <div className="text-3xl font-bold text-orange-400 mb-2">Risk-Aware Design</div>
+                <div className="text-gray-300 text-sm">Risk Controls & Monitoring</div>
               </div>
             </m.div>
 
@@ -599,7 +592,7 @@ export default function Services() {
             >
               <h2 className="text-5xl font-bold mb-6 text-[#00E5A0]">Engagement Options</h2>
               <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-                From validating a single idea to a complete research-to-execution system.
+                From validating a single idea to a research-to-automation engagement.
                 Every engagement starts with a free strategy call — quotes are scoped to your project.
               </p>
             </m.div>
@@ -748,7 +741,7 @@ export default function Services() {
                       <div className="bg-gradient-to-r from-[#00E5A0]/10 to-[#00C98C]/10 border border-[#1E2D45] rounded-xl p-4 mb-8">
                         <h5 className="text-sm font-bold text-[#00E5A0] mb-3 flex items-center">
                           <i className="fas fa-shield-check mr-2"></i>
-                          Guarantees
+                          Engagement Commitments
                         </h5>
                         <ul className="space-y-2">
                           {pkg.guarantees.map((guarantee, idx) => (
@@ -795,8 +788,8 @@ export default function Services() {
                       <tr className="bg-[#0A1526]">
                         <th className="px-6 py-4 text-left text-sm font-bold text-gray-200">Capability</th>
                         <th className="px-6 py-4 text-center text-sm font-bold text-[#42A5F5]">Research Sprint<br/><span className="text-xs font-normal text-gray-500">2-3 weeks</span></th>
-                        <th className="px-6 py-4 text-center text-sm font-bold text-[#00E5A0]">Backtest-to-Execution<br/><span className="text-xs font-normal text-gray-500">4-6 weeks</span></th>
-                        <th className="px-6 py-4 text-center text-sm font-bold text-[#8B5CF6]">Complete System<br/><span className="text-xs font-normal text-gray-500">8-12 weeks</span></th>
+                        <th className="px-6 py-4 text-center text-sm font-bold text-[#00E5A0]">Strategy Automation Build<br/><span className="text-xs font-normal text-gray-500">4-6 weeks</span></th>
+                        <th className="px-6 py-4 text-center text-sm font-bold text-[#8B5CF6]">End-to-End Trading Automation<br/><span className="text-xs font-normal text-gray-500">8-12 weeks</span></th>
                       </tr>
                     </thead>
                     <tbody className="divide-y divide-[#1E2D45]">
@@ -831,7 +824,7 @@ export default function Services() {
                         <td className="px-6 py-4 text-center"><i className="fas fa-check text-[#8B5CF6] text-lg"></i></td>
                       </tr>
                       <tr className="hover:bg-white/5 transition-colors">
-                        <td className="px-6 py-4 text-sm text-gray-300">Risk & capital protection controls</td>
+                        <td className="px-6 py-4 text-sm text-gray-300">Risk and exposure controls</td>
                         <td className="px-6 py-4 text-center"><i className="fas fa-minus text-gray-600"></i></td>
                         <td className="px-6 py-4 text-center"><i className="fas fa-check text-[#00E5A0] text-lg"></i></td>
                         <td className="px-6 py-4 text-center"><i className="fas fa-check text-[#8B5CF6] text-lg"></i></td>
