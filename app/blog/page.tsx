@@ -1,14 +1,16 @@
 
-import { getSortedArticlesData, Article } from '@/lib/articles';
+import { getSortedArticlesData } from '@/lib/articles';
 import Link from 'next/link';
 import Image from 'next/image';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import { generateMetadata, siteConfig } from '../../lib/seo';
 
+const blogDescription = 'Technical articles on quantitative research, trading system development, backtesting, and financial data engineering.';
+
 export const metadata = generateMetadata({
   title: 'Trading Systems Blog',
-  description: 'Notes on trading system design, historical backtesting, execution, and supporting financial data engineering.',
+  description: blogDescription,
   canonical: '/blog/',
 });
 
@@ -18,17 +20,24 @@ const tradingArticles = new Set([
   'quantification-data-engineering',
 ]);
 
+const indexExcerpts = new Map([
+  ['quantification-data-engineering', 'Exploring how systematic trading principles such as data integrity, explicit performance requirements, and failure-aware design can improve financial and business data workflows.'],
+  ['crypto-trading-algorithms', 'Exploring how Python, systematic strategy rules, and market data processing can be combined to design automated cryptocurrency trading workflows.'],
+  ['real-time-trading-systems', 'Exploring how Python and WebSockets can support real-time market data ingestion, message handling, and trading system architecture.'],
+]);
+
 export default function Blog() {
-  const allArticles: Article[] = getSortedArticlesData();
-
-
+  const allArticles = getSortedArticlesData().map(article => ({
+    ...article,
+    excerpt: indexExcerpts.get(article.id) ?? article.excerpt,
+  }));
 
   // Structured data for SEO
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Blog",
     "name": `${siteConfig.author} Technical Blog`,
-    "description": "Insights on algorithmic trading systems, backtesting and validation, and automated execution",
+    "description": blogDescription,
     "url": "https://ajtradingsystems.com/blog",
     "author": {
       "@type": "Person",
@@ -94,7 +103,7 @@ export default function Blog() {
             {/* Floating badge */}
             <div className="inline-flex items-center bg-gradient-to-r from-green-500/20 to-blue-500/20 backdrop-blur-sm border border-green-400/30 rounded-full px-4 py-2 mb-6">
               <div className="w-2 h-2 bg-green-400 rounded-full mr-2 animate-pulse"></div>
-              <span className="text-sm font-medium text-green-300">Latest Technical Insights</span>
+              <span className="text-sm font-medium text-green-300">Technical Articles &amp; Research</span>
             </div>
             
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight relative">
@@ -114,7 +123,7 @@ export default function Blog() {
           </div>
           <div className="mb-12">
             <p className="text-xl md:text-2xl text-gray-200 mb-6 leading-relaxed max-w-4xl mx-auto">
-              Articles on trading system design, historical research, execution, and the data workflows that support them.
+              Technical articles on quantitative research, trading system design, backtesting, and financial data workflows.
             </p>
           </div>
           
@@ -123,7 +132,7 @@ export default function Blog() {
             <span className="group px-4 py-2 md:px-6 md:py-3 bg-gradient-to-r from-green-500/20 to-green-600/20 text-green-300 rounded-full text-sm md:text-sm font-semibold border border-green-500/30 hover:border-green-400/50 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-green-500/20 backdrop-blur-sm relative overflow-hidden min-h-[44px] flex items-center badge-tactile mobile-touch-feedback cursor-pointer">
               <div className="absolute inset-0 bg-gradient-to-r from-green-400/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
               <span className="relative z-10">
-                <i className="fas fa-stream mr-2 group-hover:animate-pulse"></i>Quant Research
+                <i className="fas fa-stream mr-2 group-hover:animate-pulse"></i>Quantitative Development
               </span>
             </span>
             <span className="group px-4 py-2 md:px-6 md:py-3 bg-gradient-to-r from-blue-500/20 to-blue-600/20 text-blue-300 rounded-full text-sm md:text-sm font-semibold border border-blue-500/30 hover:border-blue-400/50 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-blue-500/20 backdrop-blur-sm relative overflow-hidden min-h-[44px] flex items-center badge-tactile mobile-touch-feedback cursor-pointer">
@@ -153,7 +162,7 @@ export default function Blog() {
         <div className="container mx-auto px-6 lg:px-8">
           {[
             { title: 'Trading Systems and Research', articles: allArticles.filter(article => tradingArticles.has(article.id)) },
-            { title: 'Supporting Engineering', articles: allArticles.filter(article => !tradingArticles.has(article.id)) },
+            { title: 'Data & Software Engineering', articles: allArticles.filter(article => !tradingArticles.has(article.id)) },
           ].map(({ title, articles }) => (
             <section key={title} className="mb-12">
               <h2 className="mb-6 text-2xl font-bold text-white">{title}</h2>
