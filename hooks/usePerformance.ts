@@ -36,7 +36,7 @@ export function usePerformance(options: PerformanceOptions = {}) {
   }, [trackComponentMount, componentName, trackCustomMetric]);
 
   // Track user interactions
-  const trackInteraction = useCallback((interactionType: string, additionalData?: any) => {
+  const trackInteraction = useCallback((interactionType: string, additionalData?: Record<string, unknown>) => {
     if (trackInteractions) {
       interactionCountRef.current += 1;
       trackCustomMetric('User Interaction', performance.now(), {
@@ -49,7 +49,7 @@ export function usePerformance(options: PerformanceOptions = {}) {
   }, [trackInteractions, componentName, trackCustomMetric]);
 
   // Measure function execution time
-  const measureFunction = useCallback(<T extends any[], R>(
+  const measureFunction = useCallback(<T extends unknown[], R>(
     fn: (...args: T) => R,
     functionName: string
   ) => {
@@ -69,7 +69,7 @@ export function usePerformance(options: PerformanceOptions = {}) {
   }, [componentName, trackCustomMetric]);
 
   // Measure async function execution time
-  const measureAsyncFunction = useCallback(<T extends any[], R>(
+  const measureAsyncFunction = useCallback(<T extends unknown[], R>(
     fn: (...args: T) => Promise<R>,
     functionName: string
   ) => {

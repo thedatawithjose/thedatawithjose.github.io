@@ -1,7 +1,6 @@
 'use client';
 
 import { m } from 'framer-motion';
-import { useEffect } from 'react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import ContactForm from '../../components/ContactForm';
@@ -10,27 +9,14 @@ import { generateFAQSchema } from '../../lib/structured-data';
 import { ToastProvider } from '../../components/ToastNotification';
 
 export default function Contact() {
-  useEffect(() => {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      preloader.style.display = 'none';
-    }
-  }, []);
   return (
     <>
       <StructuredData data={generateFAQSchema()} />
       <ToastProvider>
         <div className="min-h-screen bg-[#050B14] text-[#E6EDF3]">
-      {/* Preloader - can be handled globally */}
-      <div id="preloader" className="fixed inset-0 bg-[#050B14] z-50 flex items-center justify-center">
-        <div className="jumper flex space-x-2">
-          <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-          <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-          <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-        </div>
-      </div>
 
       <Header />
+      <main id="main-content" tabIndex={-1}>
 
       {/* Enhanced Hero Section */}
       <m.div
@@ -54,7 +40,7 @@ export default function Contact() {
             >
               <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-4 leading-tight relative">
                 <span className="bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent drop-shadow-2xl relative">
-                  Let's Build Something
+                  Let&apos;s Build Something
                 </span>
                 <span className="block bg-gradient-to-r from-[#00E5A0] via-[#00C98C] to-[#42A5F5] bg-clip-text text-transparent drop-shadow-2xl mt-2 relative">
                   Robust Together
@@ -75,8 +61,8 @@ export default function Contact() {
               </p>
               <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 inline-block">
                 <p className="text-gray-200 text-sm leading-relaxed italic">
-                  "Whether it's strategy validation, backtesting, automated execution, or risk management —
-                  let's talk about building systems that survive the real world."
+                  &quot;Whether it&apos;s strategy validation, backtesting, automated execution, or risk management —
+                  let&apos;s talk about building systems that survive the real world.&quot;
                 </p>
               </div>
             </m.div>
@@ -93,8 +79,8 @@ export default function Contact() {
                 <div className="text-gray-300 text-sm">Free Discovery Call</div>
               </div>
               <div className="text-center p-4 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
-                <div className="text-2xl font-bold text-blue-400 mb-1">8 Years</div>
-                <div className="text-gray-300 text-sm">Market Experience</div>
+                <div className="text-2xl font-bold text-blue-400 mb-1">~8 Years</div>
+                <div className="text-gray-300 text-sm">Market experience as of 2026</div>
               </div>
               <div className="text-center p-4 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20">
                 <div className="text-2xl font-bold text-purple-400 mb-1">Walk-Forward</div>
@@ -162,7 +148,7 @@ export default function Contact() {
                 <div className="w-16 h-16 bg-gradient-to-br from-[#00E5A0] to-[#00C98C] rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-calendar-check text-2xl text-[#050B14]"></i>
                 </div>
-                <h4 className="text-2xl font-bold text-white mb-3">Discovery Call</h4>
+                <h3 className="text-2xl font-bold text-white mb-3">Discovery Call</h3>
                 <p className="text-gray-400 mb-6 leading-relaxed">
                   Discuss a trading research or engineering project and clarify the next steps.
                 </p>
@@ -196,7 +182,7 @@ export default function Contact() {
                 <div className="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-envelope text-2xl text-white"></i>
                 </div>
-                <h4 className="text-2xl font-bold text-white mb-3">Email</h4>
+                <h3 className="text-2xl font-bold text-white mb-3">Email</h3>
                 <p className="text-gray-400 mb-6 leading-relaxed">
                   For detailed project discussions, proposals, and technical specifications
                 </p>
@@ -228,7 +214,7 @@ export default function Contact() {
                 <div className="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
                   <i className="fas fa-map-marker-alt text-2xl text-white"></i>
                 </div>
-                <h4 className="text-2xl font-bold text-white mb-3">Location & Time</h4>
+                <h3 className="text-2xl font-bold text-white mb-3">Location & Time</h3>
                 <p className="text-gray-400 mb-6 leading-relaxed">
                   Based in Caracas, Venezuela. Available for remote collaboration worldwide
                 </p>
@@ -257,7 +243,7 @@ export default function Contact() {
                 Prefer a Different Platform?
               </h3>
               <p className="text-gray-400 mb-6">
-                I'm also available on professional networks and can accommodate your preferred communication method
+                I&apos;m also available on professional networks and can accommodate your preferred communication method
               </p>
               <div className="flex flex-wrap justify-center gap-4">
                 <a
@@ -298,7 +284,7 @@ export default function Contact() {
               </h2>
               <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed">
                 Whether you need strategy validation, backtesting, automated execution, or risk management —
-                share your project details and I'll get back to you with insights and next steps.
+                share your project details and I&apos;ll get back to you with insights and next steps.
               </p>
             </m.div>
             
@@ -338,6 +324,7 @@ export default function Contact() {
         </div>
       </div>
 
+      </main>
       <Footer />
       </div>
       </ToastProvider>

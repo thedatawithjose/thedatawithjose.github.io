@@ -8,6 +8,7 @@ export default function PrivacyPolicy() {
   return (
     <div className="min-h-screen bg-white text-gray-900">
       <Header />
+      <main id="main-content" tabIndex={-1}>
       
       <div className="py-20">
         <div className="container mx-auto px-4 max-w-4xl">
@@ -58,7 +59,7 @@ export default function PrivacyPolicy() {
 
               <section className="mb-8">
                 <h2 className="text-2xl font-bold mb-4">External service providers</h2>
-                <p className="mb-4">Contact messages are submitted to FormSubmit for forwarding by email. If you choose to book a call, Calendly processes the booking information under its own privacy policy. GitHub Pages hosts the website. Google Analytics is configured to load only after analytics consent, if a measurement ID has been configured. External images and other hosted resources may receive ordinary browser request information.</p>
+                <p className="mb-4">Contact messages are submitted to FormSubmit for forwarding by email. Your browser connects to Calendly when you select a booking link, which opens the calendar in a new tab. Calendly processes any booking information you submit under its own privacy policy. GitHub Pages hosts the website. Google Analytics is configured to load only after analytics consent, if a measurement ID has been configured. External images and other hosted resources may receive ordinary browser request information.</p>
               </section>
               <section className="mb-8">
                 <h2 className="text-2xl font-bold mb-4">Data Security</h2>
@@ -97,7 +98,7 @@ export default function PrivacyPolicy() {
                 <h2 className="text-2xl font-bold mb-4">Changes to This Policy</h2>
                 <p className="mb-4">
                   We may update this Privacy Policy from time to time. We will notify you of any 
-                  changes by posting the new Privacy Policy on this page and updating the "Last updated" date.
+                  changes by posting the new Privacy Policy on this page and updating the &quot;Last updated&quot; date.
                 </p>
               </section>
             </div>
@@ -105,6 +106,7 @@ export default function PrivacyPolicy() {
         </div>
       </div>
       
+      </main>
       <Footer />
     </div>
   );

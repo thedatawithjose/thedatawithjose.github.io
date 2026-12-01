@@ -21,7 +21,9 @@ describe('Contact form', () => {
   });
   it('rejects invalid email', async () => {
     render(<ContactForm />); fillValid();
-    fireEvent.change(document.querySelector('#email')!,{target:{value:'invalid-email'}});
+    const email = screen.getByRole('textbox', { name: /Email Address/i });
+    fireEvent.change(email, { target: { value: 'invalid-email' } });
+    await waitFor(() => expect(email).toHaveAccessibleDescription('Please enter a valid email address'));
     await waitFor(()=>expect(document.querySelector('button[type="submit"]')).toBeDisabled());
   });
   it('submits validated fields and shows confirmed success', async () => {
@@ -31,7 +33,7 @@ describe('Contact form', () => {
     await waitFor(()=>expect(button).toBeEnabled());
     fireEvent.click(button);
     await waitFor(()=>expect(fetch).toHaveBeenCalledWith(expect.stringContaining('/ajax/'),expect.objectContaining({method:'POST'})));
-    await waitFor(()=>expect(screen.getByText('Message sent successfully!')).toBeInTheDocument());
+    await waitFor(()=>expect(screen.getByText('Message accepted by the contact provider.')).toBeInTheDocument());
   });
   it('does not claim success on provider failure', async () => {
     vi.mocked(fetch).mockResolvedValue({ok:true,json:async()=>({success:false})} as Response);
@@ -40,6 +42,6 @@ describe('Contact form', () => {
     await waitFor(()=>expect(button).toBeEnabled());
     fireEvent.click(button);
     await waitFor(()=>expect(screen.getByText(/The message could not be confirmed/)).toBeInTheDocument());
-    expect(screen.queryByText('Message sent successfully!')).not.toBeInTheDocument();
+    expect(screen.queryByText('Message accepted by the contact provider.')).not.toBeInTheDocument();
   });
 });

@@ -2,15 +2,35 @@
 
 import { m } from 'framer-motion';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useState, type KeyboardEvent } from 'react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import CertificationsSection from '../../components/CertificationsSection';
-import StructuredData from '../../components/StructuredData';
-import { generatePersonSchema } from '../../lib/structured-data';
 
 export default function About() {
   const [activeTab, setActiveTab] = useState('overview');
+  const tabs = [
+    { id: 'overview', label: 'Overview', icon: 'fas fa-user' },
+    { id: 'journey', label: 'My Journey', icon: 'fas fa-road' },
+    { id: 'values', label: 'Core Values', icon: 'fas fa-heart' },
+    { id: 'achievements', label: 'Achievements', icon: 'fas fa-trophy' },
+  ];
+
+  function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
+    const last = tabs.length - 1;
+    const destination = {
+      ArrowLeft: index === 0 ? last : index - 1,
+      ArrowRight: index === last ? 0 : index + 1,
+      Home: 0,
+      End: last,
+    }[event.key];
+    if (destination === undefined) return;
+    event.preventDefault();
+    const target = tabs[destination].id;
+    setActiveTab(target);
+    document.getElementById(`about-tab-${target}`)?.focus();
+  }
+
 
   const achievements = [
     { metric: 'Fault-Tolerant Design', description: 'Failure-aware system design' },
@@ -42,26 +62,12 @@ export default function About() {
     }
   ];
 
-  useEffect(() => {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      preloader.style.display = 'none';
-    }
-  }, []);
   return (
     <>
-      <StructuredData data={generatePersonSchema()} />
       <div className="min-h-screen bg-[#050B14] text-[#E6EDF3]">
-        {/* Preloader */}
-        <div id="preloader" className="fixed inset-0 bg-[#050B14] z-50 flex items-center justify-center">
-          <div className="jumper flex space-x-2">
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-          </div>
-        </div>
 
         <Header />
+      <main id="main-content" tabIndex={-1}>
 
         {/* Enhanced Hero Section */}
         <m.div
@@ -77,13 +83,13 @@ export default function About() {
 
           <div className="container mx-auto px-4 relative z-10">
             {/* Breadcrumb */}
-            <nav className="mb-8 text-center">
+            <nav aria-label="Breadcrumb" className="mb-8 text-center">
               <div className="flex items-center justify-center space-x-2 text-sm text-gray-300">
                 <Link href="/" className="hover:text-green-400 transition-colors">
                   Home
                 </Link>
-                <span>/</span>
-                <span className="text-green-400">About Me</span>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page" className="text-green-400">About Me</span>
               </div>
             </nav>
 
@@ -97,7 +103,7 @@ export default function About() {
               >
                 <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-8 leading-tight relative">
                   <span className="text-white drop-shadow-2xl relative">
-                    I'm Jose Acosta, Quantitative Developer
+                    I&apos;m José Acosta, Quantitative Developer
                   </span>
                 </h1>
                 <div className="mb-10">
@@ -115,9 +121,9 @@ export default function About() {
                   </p>
                   <div className="bg-white/10 backdrop-blur-sm rounded-lg p-6 mt-6 border border-white/20">
                     <p className="text-gray-200 text-sm leading-relaxed italic">
-                      "A strategy is not considered robust simply because it produces an attractive backtest.
+                      &quot;A strategy is not considered robust simply because it produces an attractive backtest.
                       The goal is straightforward: build trading systems that can be researched rigorously,
-                      tested honestly, and engineered to operate in the real world."
+                      tested honestly, and engineered to operate in the real world.&quot;
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-4 mt-6">
@@ -125,7 +131,7 @@ export default function About() {
                       Python
                     </span>
                     <span className="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-sm font-medium border border-blue-500/30">
-                      C# (NinjaScript) • Pine Script
+                      TradingView / Pine Script
                     </span>
                     <span className="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-sm font-medium border border-purple-500/30">
                       PostgreSQL • TimescaleDB
@@ -141,7 +147,7 @@ export default function About() {
                     className="group bg-gradient-to-r from-[#00E5A0] to-[#00C98C] hover:from-[#00FFB3] hover:to-[#00E5A0] text-[#050B14] px-8 py-4 rounded-xl font-bold transition-all duration-300 text-center shadow-lg hover:shadow-xl hover:scale-105 flex items-center justify-center"
                   >
                     <i className="fas fa-envelope mr-2"></i>
-                    Let's Work Together
+                    Let&apos;s Work Together
                     <i className="fas fa-arrow-right ml-2 group-hover:translate-x-1 transition-transform duration-300"></i>
                   </a>
                   <Link
@@ -248,52 +254,38 @@ export default function About() {
         {/* Interactive Content Tabs */}
         <div className="py-24">
           <div className="container mx-auto px-4">
-            {/* Tab Navigation */}
-            <div className="flex flex-wrap justify-center mb-16 gap-6">
-              {[
-                { id: 'overview', label: 'Overview', icon: 'fas fa-user' },
-                { id: 'journey', label: 'My Journey', icon: 'fas fa-road' },
-                { id: 'values', label: 'Core Values', icon: 'fas fa-heart' },
-                { id: 'achievements', label: 'Achievements', icon: 'fas fa-trophy' }
-              ].map((tab) => (
-                <m.button
+            <div role="tablist" aria-label="About José" className="flex flex-wrap justify-center mb-16 gap-6">
+              {tabs.map((tab, index) => (
+                <button
                   key={tab.id}
+                  id={`about-tab-${tab.id}`}
+                  role="tab"
+                  aria-selected={activeTab === tab.id}
+                  aria-controls={`about-panel-${tab.id}`}
+                  tabIndex={activeTab === tab.id ? 0 : -1}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-6 py-3 rounded-full font-semibold transition-all duration-300 ${activeTab === tab.id
-                      ? 'bg-[#00E5A0] text-[#050B14] shadow-lg'
-                      : 'bg-[#0D1B30] text-gray-300 hover:bg-[#1E2D45] shadow-md border border-[#1E2D45]'
-                    }`}
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
+                  onKeyDown={(event) => moveTab(event, index)}
+                  className={`px-6 py-3 rounded-full font-semibold focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#00E5A0] ${activeTab === tab.id ? 'bg-[#00E5A0] text-[#050B14]' : 'bg-[#0D1B30] text-gray-300 border border-[#1E2D45]'}`}
                 >
-                  <i className={`${tab.icon} mr-2`}></i>
+                  <i aria-hidden="true" className={`${tab.icon} mr-2`}></i>
                   {tab.label}
-                </m.button>
+                </button>
               ))}
             </div>
-
-            {/* Tab Content */}
-            <m.div
-              key={activeTab}
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-            >
+            {tabs.filter(tab => tab.id !== activeTab).map(tab => (
+              <div key={tab.id} id={`about-panel-${tab.id}`} role="tabpanel" aria-labelledby={`about-tab-${tab.id}`} hidden />
+            ))}
+            <m.div id={`about-panel-${activeTab}`} role="tabpanel" aria-labelledby={`about-tab-${activeTab}`} tabIndex={0}>
               {/* Overview Tab */}
               {activeTab === 'overview' && (
                 <div className="max-w-4xl mx-auto">
                   <div>
                     <h2 className="text-4xl font-bold mb-6 text-white">Quantitative Developer with Real-World Context</h2>
                     <p className="text-lg mb-4 leading-relaxed text-gray-300">
-                      I'm a Quantitative Developer with 8 years of active market experience, focused on turning trading logic
-                      into systematic, validated, and executable systems — from research to live execution.
-                      I work at the intersection of trading and software engineering: translating market ideas into explicit rules,
-                      developing research and backtesting workflows, and engineering the execution layer that operates them live.
+                      I have worked on trading-system automation for more than two years. My public projects cover Python workflows for market data ingestion, filings analysis, and historical backtesting.
                     </p>
                     <p className="text-lg mb-4 leading-relaxed text-gray-300">
-                      Data Engineering is a supporting capability I use to build reliable market-data pipelines, research infrastructure,
-                      and production execution systems. The goal is always quantitative: improve the quality of research and the reliability
-                      of trading decisions in live markets.
+                      My professional background includes private work on trading data and automation. Public repositories show the experiments and tools available for review.
                     </p>
                     <p className="text-lg mb-4 leading-relaxed text-gray-300">
                       My approach is deliberately practical: a strategy is not considered robust simply because it produces an
@@ -330,23 +322,23 @@ export default function About() {
 
                     {/* Recent Work */}
                     <div className="mb-8">
-                      <h3 className="text-xl font-semibold mb-4 text-white">Recent Work:</h3>
+                      <h3 className="text-xl font-semibold mb-4 text-white">Technical Focus</h3>
                       <ul className="space-y-3 text-gray-300">
                         <li className="flex items-start">
                           <i className="fas fa-check-circle text-[#00E5A0] mr-3 mt-1 flex-shrink-0"></i>
-                          <span><strong>End-to-end algorithm productization:</strong> API data ingestion → signal generation → automated execution with dynamic risk management</span>
+                          <span><strong>Trading systems:</strong> Trading APIs, explicit signal rules, and strategy implementation</span>
                         </li>
                         <li className="flex items-start">
                           <i className="fas fa-check-circle text-[#00E5A0] mr-3 mt-1 flex-shrink-0"></i>
-                          <span><strong>Resilient market data pipelines:</strong> Market data ingestion from multiple broker APIs (e.g., Binance, Tradovate) with strict data integrity and real-time alerting</span>
+                          <span><strong>Resilient market data pipelines:</strong> Market data ingestion, schema checks, and failure handling</span>
                         </li>
                         <li className="flex items-start">
                           <i className="fas fa-check-circle text-[#00E5A0] mr-3 mt-1 flex-shrink-0"></i>
-                          <span><strong>Custom bot solutions:</strong> Automated client strategies in Python, C# (NinjaScript), and Pine Script — with containerized deployment where appropriate</span>
+                          <span><strong>Trading automation:</strong> Python and TradingView / Pine Script, with working familiarity with C# and NinjaScript</span>
                         </li>
                         <li className="flex items-start">
                           <i className="fas fa-check-circle text-[#00E5A0] mr-3 mt-1 flex-shrink-0"></i>
-                          <span><strong>Systematic trading education:</strong> Training programs translating quantitative concepts (e.g., SARIMA) and technical analysis into actionable algorithmic strategies</span>
+                          <span><strong>Backtesting and validation:</strong> Historical simulations and tools for testing systematic trading rules</span>
                         </li>
                       </ul>
                     </div>
@@ -378,7 +370,7 @@ export default function About() {
                         <div>
                           <h4 className="font-medium text-gray-300 mb-2">Strategy & Scripting:</h4>
                           <div className="flex flex-wrap gap-2">
-                            {['C# (NinjaScript)', 'Pine Script', 'Backtrader'].map((tech) => (
+                            {['Python', 'pandas', 'Historical simulations'].map((tech) => (
                               <span key={tech} className="px-3 py-1 bg-purple-500/15 text-purple-300 rounded-full text-sm font-medium">
                                 {tech}
                               </span>
@@ -412,18 +404,18 @@ export default function About() {
                       </p>
                       <p className="text-gray-300 leading-relaxed mt-3">
                         That foundation taught me to deliver under constraints, plan for failure modes, and communicate complex
-                        technical concepts to non-technical audiences. It's why I approach quant development with structure,
-                        accountability, and an understanding that robustness isn't just about uptime—it's about protecting capital
+                        technical concepts to non-technical audiences. It&apos;s why I approach quant development with structure,
+                        accountability, and an understanding that robustness isn&apos;t just about uptime—it&apos;s about protecting capital
                         with confidence.
                       </p>
                     </div>
 
-                    <h3 className="hidden text-2xl font-bold mb-6 text-white">What I'm Looking For</h3>
+                    <h3 className="hidden text-2xl font-bold mb-6 text-white">What I&apos;m Looking For</h3>
 
                     {/* Currently Statement */}
                     <div className="hidden bg-gradient-to-r from-[#0A1526] to-[#0D1B30] p-6 rounded-xl border-l-4 border-[#42A5F5] mb-6">
                       <p className="text-lg text-gray-300 leading-relaxed">
-                        <strong className="text-[#42A5F5]">Currently:</strong> I'm seeking full-time Quantitative Developer roles with
+                        <strong className="text-[#42A5F5]">Currently:</strong> I&apos;m seeking full-time Quantitative Developer roles with
                         proprietary trading firms, systematic trading teams, algorithmic trading groups, and trading technology companies.
                         I also take on select consulting projects where practical market knowledge and software engineering can create value.
                       </p>
@@ -460,7 +452,7 @@ export default function About() {
                           <ul className="mt-1 space-y-1">
                             <li>• Validation-first mindset — out-of-sample, walk-forward, sensitivity testing</li>
                             <li>• Business impact focus — I translate between trading and engineering language</li>
-                            <li>• Production-grade systems built for observability and long-term maintenance</li>
+                            <li>• Design emphasis on observability and maintainability</li>
                             <li>• Proven ability to deliver under pressure with cross-functional teams</li>
                           </ul>
                         </div>
@@ -475,7 +467,7 @@ export default function About() {
                       </h4>
                       <p className="text-gray-300 mb-3">
                         I also partner with traders and teams that need systematic trading infrastructure
-                        but aren't ready for a full-time hire. For consulting services and project-based work,
+                        but aren&apos;t ready for a full-time hire. For consulting services and project-based work,
                         <Link href="/services" className="text-purple-400 font-semibold hover:underline ml-1">
                           view my services page →
                         </Link>
@@ -490,7 +482,7 @@ export default function About() {
                       </p>
                     </div>
 
-                    <h3 className="hidden text-xl font-semibold mb-4 text-white">Production Metrics in Detail</h3>
+                    <h3 className="hidden text-xl font-semibold mb-4 text-white">Engineering Design Priorities</h3>
                     <m.div
                       className="bg-[#0D1B30] p-4 rounded-lg shadow-md border-l-4 border-[#00E5A0] mb-4"
                       initial={{ opacity: 0, x: 30 }}
@@ -499,7 +491,7 @@ export default function About() {
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="text-2xl font-bold text-green-500 mb-1">Fault-Tolerant Design Systems</div>
-                          <div className="text-gray-400 text-sm">Built fault-tolerant production pipelines with automatic failover, processing production-scale data with real-time and batch workloads, including on-call coverage and incident response</div>
+                          <div className="text-gray-400 text-sm">Design for failure recovery, clear logs, and explicit operating limits.</div>
                         </div>
                         <i className="fas fa-chart-line text-xl text-green-500"></i>
                       </div>
@@ -513,7 +505,7 @@ export default function About() {
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="text-2xl font-bold text-blue-500 mb-1">Cost-Aware Infrastructure</div>
-                          <div className="text-gray-400 text-sm">Achieved through strategic partitioning, query optimization, compute right-sizing, and orchestration improvements without sacrificing performance</div>
+                          <div className="text-gray-400 text-sm">Evaluate partitioning, query plans, and compute cost against the workload.</div>
                         </div>
                         <i className="fas fa-dollar-sign text-xl text-blue-500"></i>
                       </div>
@@ -527,7 +519,7 @@ export default function About() {
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="text-2xl font-bold text-purple-500 mb-1">Data Processing</div>
-                          <div className="text-gray-400 text-sm">Optimized end-to-end latency for real-time ingestion pipelines, enabling rapid decision-making for time-sensitive use cases</div>
+                          <div className="text-gray-400 text-sm">Measure ingestion and processing latency when a project has a time budget.</div>
                         </div>
                         <i className="fas fa-tachometer-alt text-xl text-purple-500"></i>
                       </div>
@@ -541,7 +533,7 @@ export default function About() {
                       <div className="flex items-center justify-between">
                         <div>
                           <div className="text-2xl font-bold text-orange-500 mb-1">Financial Data Processing</div>
-                          <div className="text-gray-400 text-sm">Sustained throughput across batch and streaming workloads with data quality checks, lineage tracking, and automated alerting</div>
+                          <div className="text-gray-400 text-sm">Define data quality checks, lineage, and alerts to fit each workload.</div>
                         </div>
                         <i className="fas fa-database text-xl text-orange-500"></i>
                       </div>
@@ -556,31 +548,39 @@ export default function About() {
                   <h2 className="text-4xl font-bold text-center mb-12 text-white">My Professional Journey</h2>
                   <div className="relative max-w-4xl mx-auto">
                     {/* Timeline Line */}
-                    <div className="absolute left-1/2 transform -translate-x-1/2 w-1 h-full bg-[#1E2D45]"></div>
+                    <div className="absolute hidden md:block left-1/2 transform -translate-x-1/2 w-1 h-full bg-[#1E2D45]"></div>
 
                     {[
                       {
-                        period: 'Apr 2019 - Present',
-                        title: 'Quant Developer & Algorithmic Trading Educator',
-                        company: 'DataWithJose / AJ Trading Systems · Self-employed · Remote',
-                        description: 'Productized and commercialized proprietary trading algorithms, managing the end-to-end lifecycle from API data ingestion and signal generation to automated execution and dynamic risk management. Built custom bot solutions for private clients and directed systematic trading training programs.',
-                        achievements: ['End-to-end algorithm lifecycle', 'Custom bots: Python, C#, Pine Script', 'Containerized system design', 'Systematic trading education programs'],
+                        period: 'Independent work',
+                        title: 'Quantitative Developer',
+                        company: 'AJ Trading Systems · Self-employed',
+                        description: 'Independent work on systematic strategies, historical backtests, and trading automation.',
+                        achievements: ['Python', 'Strategy research', 'Backtesting', 'Automation design'],
                         color: 'green'
                       },
                       {
-                        period: 'Aug 2024 - Dec 2025',
-                        title: 'Quant Developer & Trading Infrastructure Consultant',
-                        company: 'TraderDaddy · Remote',
-                        description: 'Designed market data pipelines to ingest and stabilize high-volatility market data from multiple broker APIs (e.g., Binance, Tradovate). Developed automated execution frameworks with error-handling, payload validation, and real-time alerting to detect and handle failures.',
-                        achievements: ['Multi-broker data ingestion', 'Strict data integrity controls', 'Error-handling & validation layers', 'Manual → automated transitions'],
+                        period: 'Aug 2024 - Jun 2025',
+                        title: 'Quant Developer & Trading Systems Engineer',
+                        company: 'TraderDaddy · Part-time · Remote',
+                        description: 'Professional experience in market data ingestion and trading automation workflows.',
+                        achievements: ['Market data ingestion', 'Error handling', 'Payload validation'],
                         color: 'blue'
                       },
                       {
-                        period: 'Feb 2018 - Nov 2022',
+                        period: 'Sep 2022 - Jul 2024',
+                        title: 'Quant Developer / Data Engineering Consultant',
+                        company: 'Freelance',
+                        description: 'Consulting on trading technology, research workflows, and financial data.',
+                        achievements: ['Research tooling', 'Data pipelines'],
+                        color: 'blue'
+                      },
+                      {
+                        period: 'Feb 2019 - Jul 2022',
                         title: 'Head of Trading & Quantitative Data Systems',
                         company: 'Fintech Alca Group, SA · Caracas, VE',
-                        description: "Architected the firm's data infrastructure from the ground up, migrating legacy workflows into a governed warehouse with real-time WebSocket ingestion. Engineered decision-support systems on PostgreSQL and TimescaleDB for compliance-sensitive operations.",
-                        achievements: ['Real-time WebSocket ingestion', 'Governed warehouse migration', 'PostgreSQL + TimescaleDB systems', 'Compliance-grade auditability'],
+                        description: "Professional experience in financial data infrastructure and trading decision support.",
+                        achievements: ['Market data', 'Data storage', 'Analysis workflows'],
                         color: 'purple'
                       },
                       {
@@ -600,7 +600,7 @@ export default function About() {
                         whileInView={{ opacity: 1, x: 0 }}
                         transition={{ delay: index * 0.2, duration: 0.6 }}
                       >
-                        <div className={`w-1/2 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8'}`}>
+                        <div className={`w-full md:w-1/2 ${index % 2 === 0 ? 'md:pr-8 md:text-right' : 'md:pl-8'}`}>
                           <div className="bg-[#0D1B30] border border-[#1E2D45] p-6 rounded-2xl shadow-lg">
                             <div className="text-[#00E5A0] font-bold text-sm mb-2">{experience.period}</div>
                             <h3 className="text-xl font-bold mb-2 text-white">{experience.title}</h3>
@@ -618,7 +618,7 @@ export default function About() {
                         </div>
 
                         {/* Timeline Dot */}
-                        <div className="absolute left-1/2 transform -translate-x-1/2 w-6 h-6 bg-[#00E5A0] rounded-full border-4 border-[#050B14] shadow-lg"></div>
+                        <div className="absolute hidden md:block left-1/2 transform -translate-x-1/2 w-6 h-6 bg-[#00E5A0] rounded-full border-4 border-[#050B14] shadow-lg"></div>
                       </m.div>
                     ))}
                   </div>
@@ -657,10 +657,10 @@ export default function About() {
                   >
                     <h3 className="text-2xl font-bold text-center mb-6 text-white">My Philosophy</h3>
                     <blockquote className="text-lg italic text-center text-gray-300 leading-relaxed">
-                      "Quantitative development is not just about writing strategies. It's about building systems
+                      &quot;Quantitative development is not just about writing strategies. It&apos;s about building systems
                       that can be researched rigorously, tested honestly, and engineered to operate in the real world.
                       Every backtest should be treated as a hypothesis, every assumption should be questioned, and
-                      every system should protect capital first. That's what drives me every day."
+                      every system should protect capital first. That&apos;s what drives me every day.&quot;
                     </blockquote>
                     <div className="text-center mt-4">
                       <span className="text-[#00E5A0] font-semibold">— Jose Acosta</span>
@@ -766,8 +766,7 @@ export default function About() {
                   <span className="block text-green-400 mt-2">Together?</span>
                 </h2>
                 <p className="text-xl text-gray-200 mb-8 max-w-2xl mx-auto leading-relaxed">
-                  Let's discuss your quantitative research, trading systems, or execution challenges and build production-grade solutions
-                  with reliable market data and disciplined engineering.
+                  Let&apos;s discuss your trading systems, backtesting, or market data workflows and agree on the scope of the work.
                 </p>
               </m.div>
 
@@ -824,7 +823,7 @@ export default function About() {
                 <div className="grid md:grid-cols-3 gap-6 text-sm">
                   <div className="flex items-center justify-center">
                     <i className="fas fa-chart-line text-green-400 mr-2"></i>
-                    <span>8 years active market experience</span>
+                    <span>Trading experience since 2018</span>
                   </div>
                   <div className="flex items-center justify-center">
                     <i className="fas fa-shield-alt text-blue-400 mr-2"></i>
@@ -879,7 +878,8 @@ export default function About() {
           </div>
         </section>
 
-        <Footer />
+        </main>
+      <Footer />
       </div>
     </>
   );

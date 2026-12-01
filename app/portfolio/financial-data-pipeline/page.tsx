@@ -2,30 +2,16 @@
 
 import { m } from 'framer-motion';
 import Link from 'next/link';
-import { useEffect } from 'react';
 import Header from '../../../components/Header';
 import Footer from '../../../components/Footer';
 
 export default function FinancialDataPipeline() {
-  useEffect(() => {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      preloader.style.display = 'none';
-    }
-  }, []);
 
   return (
     <div className="min-h-screen bg-[#050B14] text-[#E6EDF3]">
-        {/* Preloader */}
-        <div id="preloader" className="fixed inset-0 bg-[#050B14] z-50 flex items-center justify-center">
-          <div className="jumper flex space-x-2">
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-          </div>
-        </div>
 
         <Header />
+      <main id="main-content" tabIndex={-1}>
 
         {/* Hero Section */}
         <m.div
@@ -80,8 +66,8 @@ export default function FinancialDataPipeline() {
                 <div className="text-sm text-gray-400">Data quality</div>
               </div>
               <div className="metric-card bg-[#0A1526] border border-[#1E2D45] p-6 rounded-lg text-center">
-                <div className="text-2xl font-bold text-[#00E5A0] mb-2 font-mono">Multiple</div>
-                <div className="text-sm text-gray-400">Data Sources</div>
+                <div className="text-2xl font-bold text-[#00E5A0] mb-2 font-mono">Bybit</div>
+                <div className="text-sm text-gray-400">Pipeline Data Source</div>
               </div>
             </m.div>
 
@@ -98,7 +84,7 @@ export default function FinancialDataPipeline() {
               </h2>
               <div className="bg-[#0D1B30] border border-[#1E2D45] p-6 rounded-lg shadow-lg">
                 <p className="text-lg leading-relaxed">
-                  Build a modular, modular ETL pipeline for financial market data that supports extraction, transformation, validation, and storage from multiple sources (crypto, equities, derivatives) with analytics and database integration.
+                  Build a modular ETL pipeline for extracting, transforming, validating, and storing spot crypto data. The public repository leaves equities, options, and other derivatives as extension points.
                 </p>
               </div>
             </m.section>
@@ -124,7 +110,7 @@ export default function FinancialDataPipeline() {
                       <i className="fas fa-database text-blue-500 mr-3 mt-1"></i>
                       <div>
                         <h4 className="font-semibold">Data Extraction</h4>
-                        <p className="text-sm text-gray-400">Multiple source integration (Bybit, Binance, Yahoo Finance)</p>
+                        <p className="text-sm text-gray-400">Bybit spot OHLCV in the pipeline, plus a separate Binance provider module</p>
                       </div>
                     </div>
                     <div className="flex items-start">
@@ -182,26 +168,26 @@ export default function FinancialDataPipeline() {
               </h2>
               <div className="bg-[#0D1B30] border border-[#1E2D45] p-6 rounded-lg shadow-lg">
                 <div className="space-y-4">
-                  <div className="bg-[42A5F5]/10 p-4 rounded-lg border-l-4 border-[42A5F5]">
-                    <p className="text-lg font-semibold text-[42A5F5]">
+                  <div className="bg-[#42A5F5]/10 p-4 rounded-lg border-l-4 border-[#42A5F5]">
+                    <p className="text-lg font-semibold text-[#42A5F5]">
                       <i className="fas fa-tachometer-alt mr-2"></i>
                       Modular extraction, validation, transformation and storage
                     </p>
                   </div>
-                  <div className="bg-[00E5A0]/10 p-4 rounded-lg border-l-4 border-[00E5A0]">
-                    <p className="text-lg font-semibold text-[00E5A0]">
+                  <div className="bg-[#00E5A0]/10 p-4 rounded-lg border-l-4 border-[#00E5A0]">
+                    <p className="text-lg font-semibold text-[#00E5A0]">
                       <i className="fas fa-shield-alt mr-2"></i>
                       Automated quality checks with comprehensive validation
                     </p>
                   </div>
-                  <div className="bg-[8B5CF6]/10 p-4 rounded-lg border-l-4 border-[8B5CF6]">
-                    <p className="text-lg font-semibold text-[8B5CF6]">
+                  <div className="bg-[#8B5CF6]/10 p-4 rounded-lg border-l-4 border-[#8B5CF6]">
+                    <p className="text-lg font-semibold text-[#C4B5FD]">
                       <i className="fas fa-code-branch mr-2"></i>
                       Modular architecture supporting multiple data sources
                     </p>
                   </div>
-                  <div className="bg-[F5B544]/10 p-4 rounded-lg border-l-4 border-[F5B544]">
-                    <p className="text-lg font-semibold text-[F5B544]">
+                  <div className="bg-[#F5B544]/10 p-4 rounded-lg border-l-4 border-[#F5B544]">
+                    <p className="text-lg font-semibold text-[#F5B544]">
                       <i className="fas fa-clock mr-2"></i>
                       TimescaleDB optimization for time-series queries
                     </p>
@@ -364,7 +350,8 @@ export default function FinancialDataPipeline() {
           </div>
         </div>
 
-        <Footer />
+        </main>
+      <Footer />
       </div>
   );
 }

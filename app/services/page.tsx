@@ -2,7 +2,7 @@
 
 import { m } from 'framer-motion';
 import Link from 'next/link';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import StructuredData from '../../components/StructuredData';
@@ -42,12 +42,6 @@ export default function Services() {
   const [activeService, setActiveService] = useState(0);
   const [selectedPackage, setSelectedPackage] = useState('professional');
 
-  useEffect(() => {
-    const preloader = document.getElementById('preloader');
-    if (preloader) {
-      preloader.style.display = 'none';
-    }
-  }, []);
 
   const services = [
     {
@@ -56,7 +50,7 @@ export default function Services() {
       title: 'Systematic Strategy Development',
       subtitle: 'From trading idea to explicit, testable rules',
       description: 'Turning discretionary trading logic and research hypotheses into explicit, testable rules and automated strategies. Every idea gets formalized so it can be validated — not just discussed.',
-      technologies: ['Python', 'Pandas', 'NumPy', 'Pine Script', 'NinjaScript'],
+      technologies: ['Python', 'pandas', 'NumPy'],
       benefits: [
         'Ideas translated into explicit, testable rule sets',
         'Parameter spaces defined for systematic exploration',
@@ -169,10 +163,10 @@ export default function Services() {
       name: 'Backtest-to-Execution Build',
       price: 'Custom Quote',
       duration: 'Scope dependent',
-      description: 'For teams with a validated strategy ready to become a system. The full pipeline from research and backtesting through automated execution.',
+      description: 'For teams with a validated strategy ready to become a system. Proposed implementation scope includes research workflows, integration, and acceptance tests.',
       subtitle: 'Build & Deploy',
       features: [
-        'Production backtesting infrastructure for your strategy',
+        'Backtesting infrastructure for your strategy',
         'Automated execution system with broker API integration',
         'Error handling, payload validation, and real-time alerting',
         'Risk controls: position sizing, drawdown limits, safeguards',
@@ -206,7 +200,7 @@ export default function Services() {
       name: 'Complete Trading System',
       price: 'Custom Quote',
       duration: 'Scope dependent',
-      description: 'End-to-end engagement: research, validation, execution, and risk — the entire journey from trading idea to live system.',
+      description: 'Project scope can cover research, validation, execution integration, and agreed risk controls.',
       subtitle: 'Research → Execution',
       features: [
         'Systematic strategy development from your trading logic',
@@ -218,7 +212,7 @@ export default function Services() {
         'Hands-on walkthrough session (1.5 hours)',
         'Communication and response expectations agreed in scope'
       ],
-      note: 'Comprehensive engagement. From hypothesis to live trading with risk controls — the complete research-to-execution lifecycle.',
+      note: 'Comprehensive engagement. Live rollout is a separate decision gated by agreed risk checks and evidence from testing.',
       popular: false,
       
       guarantees: [
@@ -247,16 +241,9 @@ export default function Services() {
     <>
       <StructuredData data={generateFAQSchema()} />
       <div className="min-h-screen bg-[#050B14] text-[#E6EDF3]">
-        {/* Preloader */}
-        <div id="preloader" className="fixed inset-0 bg-[#050B14] z-50 flex items-center justify-center">
-          <div className="jumper flex space-x-2">
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-            <div className="w-4 h-4 bg-green-500 rounded-full animate-bounce"></div>
-          </div>
-        </div>
 
         <Header />
+      <main id="main-content" tabIndex={-1}>
 
         {/* Open to Full-Time & Consulting Disclaimer */}
         <m.div
@@ -286,13 +273,13 @@ export default function Services() {
                   Open to Full-Time & Consulting Opportunities
                 </h3>
                 <p className="text-gray-300 mb-3 leading-relaxed">
-                  I'm seeking full-time Quantitative Developer roles with prop trading firms, systematic trading teams,
+                  I&apos;m seeking full-time Quantitative Developer roles with prop trading firms, systematic trading teams,
                   and trading technology companies. I also take on select consulting engagements where practical market
                   knowledge and software engineering can create value.
                 </p>
                 <p className="text-gray-400 mb-6 leading-relaxed text-sm">
                   These engagements below are for project-based consulting work. For full-time roles, contract-to-hire opportunities,
-                  or to discuss how I can contribute to your team long-term, let's connect.
+                  or to discuss how I can contribute to your team long-term, let&apos;s connect.
                 </p>
                 <div className="flex flex-col sm:flex-row gap-3">
                   <a 
@@ -332,13 +319,13 @@ export default function Services() {
           
           <div className="container mx-auto px-4 relative z-10">
             {/* Breadcrumb */}
-            <nav className="mb-8 text-center">
+            <nav aria-label="Breadcrumb" className="mb-8 text-center">
               <div className="flex items-center justify-center space-x-2 text-sm text-gray-300">
                 <Link href="/" className="hover:text-green-400 transition-colors">
                   Home
                 </Link>
-                <span>/</span>
-                <span className="text-green-400">Services</span>
+                <span aria-hidden="true">/</span>
+                <span aria-current="page" className="text-green-400">Services</span>
               </div>
             </nav>
 
@@ -371,9 +358,9 @@ export default function Services() {
                 </p>
                 <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 inline-block">
                   <p className="text-gray-200 text-sm leading-relaxed italic">
-                    "Quantitative Developer with 8 years of active market experience. A strategy is not considered
+                    &quot;Quantitative Developer with trading experience since 2018. A strategy is not considered
                     robust simply because it produces an attractive backtest — systems are researched rigorously,
-                    tested honestly, and engineered to operate in the real world."
+                    tested honestly, and engineered to operate in the real world.&quot;
                   </p>
                 </div>
               </m.div>
@@ -958,7 +945,7 @@ export default function Services() {
                   <ul className="space-y-2 text-gray-400 text-sm">
                     <li className="flex items-start">
                       <i className="fas fa-check text-[#00E5A0] mr-2 mt-1"></i>
-                      <span>Delivered within 48 hours</span>
+                      <span>Timing agreed after the discovery call</span>
                     </li>
                     <li className="flex items-start">
                       <i className="fas fa-check text-[#00E5A0] mr-2 mt-1"></i>
@@ -1109,7 +1096,7 @@ export default function Services() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
-              Let's discuss your strategy — researched rigorously, tested honestly, and engineered for the real world.
+              Let&apos;s discuss your strategy — researched rigorously, tested honestly, and engineered for the real world.
             </m.p>
             <m.div
               className="flex flex-col sm:flex-row gap-4 justify-center"
@@ -1207,7 +1194,8 @@ export default function Services() {
         {/* Calendly Booking Section */}
         <CalendlyBooking variant="cta" />
 
-        <Footer />
+        </main>
+      <Footer />
       </div>
     </>
   );

@@ -1,38 +1,35 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 import "./mobile-responsive-fixes.css";
 import Script from "next/script";
 import { generateMetadata } from "../lib/seo";
 import { generatePersonSchema, generateWebsiteSchema } from "../lib/structured-data";
 import StructuredData from "../components/StructuredData";
-import dynamic from "next/dynamic";
 
 import ErrorBoundary from "../components/ErrorBoundary";
 import ConsentManager from "../components/ConsentManager";
 import CommercialTracking from "../components/CommercialTracking";
 import WebVitalsTracker from "../components/WebVitalsTracker";
 import CookieConsent from "../components/CookieConsent";
-import PageTransition from "../components/PageTransition";
 import NavigationHandler from "../components/NavigationHandler";
 import LazyMotionProvider from "../components/LazyMotionProvider";
 
-const inter = Inter({
+const inter = localFont({
+  src: "./fonts/inter-latin.woff2",
   variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  display: 'swap',
+  weight: "100 900",
+  display: "swap",
 });
 
 export const metadata: Metadata = generateMetadata({
-  title: "Jose Acosta - Quantitative Developer | From Research to Execution",
-  description: "Quantitative Developer building robust algorithmic trading systems — from research to execution. Backtesting infrastructure, live trading systems, and risk management backed by real-market experience. Python, time-series models, and low-latency pipelines.",
+  title: "AJ Trading Systems",
+  description: "José Acosta, Quantitative Developer at AJ Trading Systems. Python, historical backtesting, market data, and trading automation.",
   keywords: [
     "Quantitative Developer",
     "Algorithmic Trading Systems",
     "Quant Developer",
     "Backtesting Infrastructure",
-    "Live Trading Systems",
     "Trading Risk Management",
     "Python Quantitative Finance",
     "Time-Series Analysis",
@@ -59,33 +56,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        {/* Critical CSS and performance optimizations */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-
-        {/* Inter font preload for better performance */}
-        <link
-          rel="preload"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-          as="style"
-        />
-        <link
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap"
-          rel="stylesheet"
-        />
-
-        {/* Preload poster image instead of video for better LCP */}
-        <link
-          rel="preload"
-          href="/images/video-poster.jpg"
-          as="image"
-          media="(min-width: 768px)"
-        />
-
-        {/* Preload critical images */}
-        <link rel="preload" href="/images/profile-jose.png" as="image" />
-        <link rel="preload" href="/images/aj-trading-systems.png" as="image" />
-
         {/* DNS Prefetch for external resources */}
         <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
         <link rel="dns-prefetch" href="https://formsubmit.co" />
@@ -125,13 +95,9 @@ export default function RootLayout({
           <LazyMotionProvider>
             {/* Error Boundary Wrapper */}
             <ErrorBoundary>
-              <PageTransition>
-                {children}
-              </PageTransition>
+              <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-white focus:text-black focus:p-3">Skip to content</a>
+              {children}
             </ErrorBoundary>
-
-
-
 
             {/* Cookie Consent Banner */}
             <CookieConsent />

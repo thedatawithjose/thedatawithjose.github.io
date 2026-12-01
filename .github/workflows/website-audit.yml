@@ -15,6 +15,7 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm audit --omit=dev --audit-level=high
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test --config=playwright.audit.config.ts
@@ -27,47 +28,6 @@ jobs:
             test-results/
           retention-days: 7
 
-  dependency-candidate:
-    runs-on: ubuntu-24.04
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - uses: actions/setup-node@v4
-        with:
-          node-version: '22'
-          cache: npm
-      - name: Use npm 11 for dependency resolution
-        run: npm install --global --ignore-scripts --no-audit --no-fund npm@11.19.1
-      - name: Resolve patched dependency candidate (no repository writes)
-        run: |
-          npm install --package-lock-only --ignore-scripts --save-exact next@16.4.6
-          npm install --package-lock-only --ignore-scripts --save-dev --save-exact eslint-config-next@16.4.6 @next/bundle-analyzer@16.4.6
-          npm install --package-lock-only --ignore-scripts '@sentry/nextjs@^10.76.2' 'zod@^4.6.6'
-          npm install --package-lock-only --ignore-scripts --save-dev 'vitest@^4.1.11'
-          if ! npm audit fix --package-lock-only --ignore-scripts; then
-            echo "::warning::npm audit fix did not finish; inspect explicit audit reports."
-          fi
-          npm audit --json > dependency-audit.json || true
-          npm audit --omit=dev --json > dependency-audit-production.json || true
-          node -e 'for (const f of ["dependency-audit.json","dependency-audit-production.json"]) { const a=require("./"+f); console.log(f,JSON.stringify(a.metadata?.vulnerabilities)); for (const [name,v] of Object.entries(a.vulnerabilities||{})) if (["critical","high"].includes(v.severity)) console.log(name,v.severity,v.range,JSON.stringify(v.fixAvailable)); }'
-          git diff --stat
-      - name: Install candidate
-        run: npm ci
-      - name: Test candidate
-        run: npm run test:run
-      - name: Build candidate
-        run: npm run build
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: dependency-candidate
-          path: |
-            package.json
-            package-lock.json
-            dependency-audit.json
-            dependency-audit-production.json
-          retention-days: 7
   cv-comparison:
     runs-on: ubuntu-24.04
     steps:

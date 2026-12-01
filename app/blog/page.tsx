@@ -4,15 +4,19 @@ import Link from 'next/link';
 import Image from 'next/image';
 import Header from '../../components/Header';
 import Footer from '../../components/Footer';
-import { Metadata } from 'next';
-import { socialImage } from '@/lib/seo';
+import { generateMetadata, siteConfig } from '../../lib/seo';
 
-export const metadata: Metadata = {
-  alternates: { canonical: 'https://ajtradingsystems.com/blog/' },
-  openGraph: { url: 'https://ajtradingsystems.com/blog/', title: 'Technical Blog | Jose Acosta - Quantitative Developer', description: 'Insights on algorithmic trading systems, backtesting and validation, and automated execution by Jose Acosta.', images: [socialImage] },
-  title: 'Technical Blog | Jose Acosta - Quantitative Developer',
-  description: 'Insights on algorithmic trading systems, backtesting and validation, and automated execution by Jose Acosta.',
-};
+export const metadata = generateMetadata({
+  title: 'Trading Systems Blog',
+  description: 'Notes on trading system design, historical backtesting, execution, and supporting financial data engineering.',
+  canonical: '/blog/',
+});
+
+const tradingArticles = new Set([
+  'real-time-trading-systems',
+  'crypto-trading-algorithms',
+  'quantification-data-engineering',
+]);
 
 export default function Blog() {
   const allArticles: Article[] = getSortedArticlesData();
@@ -23,13 +27,14 @@ export default function Blog() {
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "Blog",
-    "name": "Jose Acosta Technical Blog",
+    "name": `${siteConfig.author} Technical Blog`,
     "description": "Insights on algorithmic trading systems, backtesting and validation, and automated execution",
     "url": "https://ajtradingsystems.com/blog",
     "author": {
       "@type": "Person",
-      "name": "Jose Acosta",
-      "url": "https://ajtradingsystems.com"
+      "@id": `${siteConfig.url}/#person`,
+      "name": siteConfig.author,
+      "url": siteConfig.url
     },
     "blogPost": allArticles.map(article => ({
       "@type": "BlogPosting",
@@ -38,7 +43,7 @@ export default function Blog() {
       "datePublished": article.date,
       "author": {
         "@type": "Person",
-        "name": article.author
+        "name": article.author === "Jose Acosta" ? siteConfig.author : article.author
       },
       "url": `https://ajtradingsystems.com/blog/${article.id}`
     }))
@@ -51,6 +56,7 @@ export default function Blog() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       <Header />
+      <main id="main-content" tabIndex={-1}>
       
       {/* Hero Section */}
       <section className="relative bg-gradient-to-br from-[#050B14] via-[#0A1526] to-[#0D1B30] text-white py-16 md:py-24 overflow-hidden">
@@ -93,12 +99,12 @@ export default function Blog() {
             
             <h1 className="text-4xl md:text-6xl lg:text-7xl font-black mb-6 leading-tight relative">
               <span className="bg-gradient-to-r from-white via-gray-100 to-white bg-clip-text text-transparent drop-shadow-2xl relative inline-block transform hover:scale-105 transition-transform duration-300">
-                Quantitative Development
+                Trading Systems
                 {/* Glow effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-white/20 via-white/40 to-white/20 blur-xl opacity-50"></div>
               </span>
               <span className="block bg-gradient-to-r from-green-400 via-blue-400 to-purple-400 bg-clip-text text-transparent drop-shadow-2xl mt-2 relative inline-block transform hover:scale-105 transition-transform duration-300">
-                Notes & Insights
+                Research Notes
                 {/* Animated shine effect */}
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/30 to-transparent -skew-x-12 animate-pulse opacity-40"></div>
                 {/* Glow effect */}
@@ -108,51 +114,10 @@ export default function Blog() {
           </div>
           <div className="mb-12">
             <p className="text-xl md:text-2xl text-gray-200 mb-6 leading-relaxed max-w-4xl mx-auto">
-              Deep dives into algorithmic trading, validation, and building systems that survive real markets.
+              Articles on trading system design, historical research, execution, and the data workflows that support them.
             </p>
-            <div className="hidden bg-gradient-to-r from-white/10 via-white/5 to-white/10 backdrop-blur-sm rounded-2xl p-6 border border-white/20 inline-block relative overflow-hidden">
-              {/* Quote decoration */}
-              <div className="absolute top-2 left-4 text-4xl text-green-400/30 font-serif">"</div>
-              <div className="absolute bottom-2 right-4 text-4xl text-green-400/30 font-serif">"</div>
-              
-              <p className="text-gray-200 leading-relaxed italic relative z-10 max-w-2xl">
-                Learn from real-world implementations, production challenges, and lessons learned 
-                from <span className="text-green-400 font-semibold">8 years</span> of active market experience.
-              </p>
-              
-              {/* Subtle glow effect */}
-              <div className="absolute inset-0 bg-gradient-to-r from-green-400/5 via-blue-400/5 to-purple-400/5 rounded-2xl"></div>
-            </div>
           </div>
           
-          {/* Blog Stats */}
-          <div className="hidden grid md:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
-            <div className="group text-center p-6 bg-gradient-to-br from-white/10 via-white/5 to-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:border-green-400/40 transition-all duration-300 hover:transform hover:scale-105 relative overflow-hidden tactile-feedback mobile-touch-feedback cursor-pointer">
-              <div className="absolute inset-0 bg-gradient-to-br from-green-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative z-10">
-                <div className="text-3xl font-black text-green-400 mb-2 group-hover:scale-110 transition-transform duration-300">{allArticles.length}+</div>
-                <div className="text-gray-300 font-medium">Technical Articles</div>
-                <div className="w-8 h-1 bg-gradient-to-r from-green-400 to-blue-400 rounded-full mx-auto mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </div>
-            </div>
-            <div className="group text-center p-6 bg-gradient-to-br from-white/10 via-white/5 to-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:border-blue-400/40 transition-all duration-300 hover:transform hover:scale-105 relative overflow-hidden tactile-feedback mobile-touch-feedback cursor-pointer">
-              <div className="absolute inset-0 bg-gradient-to-br from-blue-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative z-10">
-                <div className="text-3xl font-black text-blue-400 mb-2 group-hover:scale-110 transition-transform duration-300">8+</div>
-                <div className="text-gray-300 font-medium">Years Market Experience</div>
-                <div className="w-8 h-1 bg-gradient-to-r from-blue-400 to-purple-400 rounded-full mx-auto mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </div>
-            </div>
-            <div className="group text-center p-6 bg-gradient-to-br from-white/10 via-white/5 to-white/10 backdrop-blur-sm rounded-2xl border border-white/20 hover:border-purple-400/40 transition-all duration-300 hover:transform hover:scale-105 relative overflow-hidden tactile-feedback mobile-touch-feedback cursor-pointer">
-              <div className="absolute inset-0 bg-gradient-to-br from-purple-400/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              <div className="relative z-10">
-                <div className="text-3xl font-black text-purple-400 mb-2 group-hover:scale-110 transition-transform duration-300">Real</div>
-                <div className="text-gray-300 font-medium">Production Systems</div>
-                <div className="w-8 h-1 bg-gradient-to-r from-purple-400 to-pink-400 rounded-full mx-auto mt-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
-              </div>
-            </div>
-          </div>
-
           {/* Topics */}
           <div className="flex flex-wrap justify-center gap-3 md:gap-4">
             <span className="group px-4 py-2 md:px-6 md:py-3 bg-gradient-to-r from-green-500/20 to-green-600/20 text-green-300 rounded-full text-sm md:text-sm font-semibold border border-green-500/30 hover:border-green-400/50 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-green-500/20 backdrop-blur-sm relative overflow-hidden min-h-[44px] flex items-center badge-tactile mobile-touch-feedback cursor-pointer">
@@ -184,10 +149,16 @@ export default function Blog() {
       </section>
 
       {/* Articles Grid */}
-      <main className="py-20">
+      <section className="py-20">
         <div className="container mx-auto px-6 lg:px-8">
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {allArticles.map(({ id, date, title, excerpt, image, author }) => (
+          {[
+            { title: 'Trading Systems and Research', articles: allArticles.filter(article => tradingArticles.has(article.id)) },
+            { title: 'Supporting Engineering', articles: allArticles.filter(article => !tradingArticles.has(article.id)) },
+          ].map(({ title, articles }) => (
+            <section key={title} className="mb-12">
+              <h2 className="mb-6 text-2xl font-bold text-white">{title}</h2>
+              <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {articles.map(({ id, date, title, excerpt, image, author }) => (
                 <Link href={`/blog/${id}`} key={id} className="group">
                   <article className="bg-[#0D1B30] rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-300 overflow-hidden transform hover:-translate-y-2 border border-[#1E2D45] card-tactile ripple-effect mobile-focus">
                     <div className="relative h-56 overflow-hidden">
@@ -210,9 +181,9 @@ export default function Blog() {
                         <span>{author}</span>
                       </div>
 
-                      <h2 className="text-xl font-bold text-white group-hover:text-[#42A5F5] transition-colors duration-300 mb-3 line-clamp-2">
+                      <h3 className="text-xl font-bold text-white group-hover:text-[#42A5F5] transition-colors duration-300 mb-3 line-clamp-2">
                         {title}
-                      </h2>
+                      </h3>
                       
                       <p className="text-gray-400 leading-relaxed mb-4 line-clamp-3">
                         {excerpt}
@@ -228,9 +199,11 @@ export default function Blog() {
                   </article>
                 </Link>
               ))}
-          </div>
+              </div>
+            </section>
+          ))}
         </div>
-      </main>
+      </section>
 
       {/* Enhanced Newsletter & Contact CTA */}
       <section className="py-20 bg-gradient-to-br from-[#050B14] via-[#0A1526] to-[#0D1B30] text-white">
@@ -240,7 +213,7 @@ export default function Blog() {
               Build Better Trading Systems
             </h2>
             <p className="text-xl text-gray-200 mb-8 max-w-2xl mx-auto leading-relaxed">
-              Have a question about quantitative research, validation, or execution? Let's discuss how these ideas
+              Have a question about quantitative research, validation, or execution? Let&apos;s discuss how these ideas
               apply to a real trading system.
             </p>
 
@@ -252,7 +225,7 @@ export default function Blog() {
                 </div>
                 <h3 className="text-xl font-bold mb-3">Discuss Your Project</h3>
                 <p className="text-gray-300 mb-4 text-sm">
-                  Have a specific strategy or infrastructure challenge? Let's talk about how these approaches might apply to your situation.
+                  Have a specific strategy or infrastructure challenge? Let&apos;s talk about how these approaches might apply to your situation.
                 </p>
                 <Link
                   href="/contact"
@@ -306,6 +279,7 @@ export default function Blog() {
         </div>
       </section>
 
+      </main>
       <Footer />
     </div>
   );

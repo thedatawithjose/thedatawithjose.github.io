@@ -9,6 +9,7 @@ export default function EdgarSecParser() {
   return (
     <div className="min-h-screen bg-[#050B14] text-[#E6EDF3]">
         <Header />
+      <main id="main-content" tabIndex={-1}>
 
         {/* Hero Section */}
         <m.div
@@ -90,10 +91,9 @@ export default function EdgarSecParser() {
                 <p className="text-lg leading-relaxed">
                   Edgar is a batch-oriented SEC filing extraction and parsing system that intelligently processes 
                   regulatory documents using advanced parser integration. Built with specialized SEC parsing libraries 
-                  (<code className="bg-gray-200 px-2 py-1 rounded">secsgml</code> v0.3.1 and{' '}
-                  <code className="bg-gray-200 px-2 py-1 rounded">secxbrl</code> v0.5.0), Edgar provides 
-                  robust, scalable financial document processing capabilities for extracting structured metadata and 
-                  financial facts from complex regulatory filings.
+                  (<code className="bg-gray-200 px-2 py-1 rounded">secsgml</code> and{' '}
+                  <code className="bg-gray-200 px-2 py-1 rounded">secxbrl</code>), Edgar extracts structured metadata
+                  and financial facts from regulatory filings.
                 </p>
               </m.section>
 
@@ -155,8 +155,8 @@ export default function EdgarSecParser() {
                     <ul className="space-y-2 ml-6">
                       <li>• Batch ingestion with document format detection</li>
                       <li>• Performance tests designed to detect regressions</li>
-                      <li>• Memory-efficient parsing for large-scale document processing</li>
-                      <li>• Optimized database operations with batch inserts</li>
+                      <li>• Format-specific parsing for SEC filings</li>
+                      <li>• PostgreSQL persistence for filing metadata and extracted facts</li>
                     </ul>
                   </div>
 
@@ -168,7 +168,7 @@ export default function EdgarSecParser() {
                     <ul className="space-y-2 ml-6">
                       <li>• Parser failures logged for targeted reprocessing</li>
                       <li>• Comprehensive testing with unit and integration test suites</li>
-                      <li>• Performance validation and benchmarking tools included</li>
+                      <li>• Sample performance report included</li>
                       <li>• Reproducible ingestion and reprocessing workflows</li>
                     </ul>
                   </div>
@@ -271,10 +271,10 @@ export default function EdgarSecParser() {
                     </p>
                   </div>
                   <div className="border-l-4 border-red-500 pl-4 py-2">
-                    <h3 className="font-semibold mb-1">Production Deployment</h3>
+                    <h3 className="font-semibold mb-1">Testing and Reliability</h3>
                     <p className="text-gray-300">
                       Includes unit, integration and basic performance tests, 
-                      with correctness and failure isolation as design priorities.
+                      with correctness and failure isolation as design priorities. The public repo includes Docker and PostgreSQL persistence. The published evidence describes local tooling and tests.
                     </p>
                   </div>
                 </div>
@@ -302,10 +302,10 @@ export default function EdgarSecParser() {
                     Docker
                   </span>
                   <span className="bg-pink-100 text-pink-800 px-4 py-2 rounded-full font-semibold">
-                    secsgml v0.3.1
+                    secsgml
                   </span>
                   <span className="bg-indigo-100 text-indigo-800 px-4 py-2 rounded-full font-semibold">
-                    secxbrl v0.5.0
+                    secxbrl
                   </span>
                   <span className="bg-teal-100 text-teal-800 px-4 py-2 rounded-full font-semibold">
                     pytest
@@ -349,7 +349,8 @@ export default function EdgarSecParser() {
           </div>
         </div>
 
-        <Footer />
+        </main>
+      <Footer />
       </div>
   );
 }

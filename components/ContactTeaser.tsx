@@ -52,7 +52,7 @@ export default function ContactTeaser({ className = '' }: ContactTeaserProps) {
               Ready to Talk Quant?
             </h2>
             <p className="text-lg sm:text-xl text-gray-400 mb-6 sm:mb-8 max-w-2xl mx-auto">
-              Let's discuss how we can build robust algorithmic trading systems together — from research to execution.
+              Let&apos;s discuss how we can build robust algorithmic trading systems together — from research to execution.
             </p>
             
             {/* Social Proof */}
@@ -67,7 +67,7 @@ export default function ContactTeaser({ className = '' }: ContactTeaserProps) {
               </div>
               <div className="flex items-center">
                 <i className="fas fa-chart-line mr-2 text-[#00E5A0]"></i>
-                <span>8 years active market experience</span>
+                <span>Trading since 2018</span>
               </div>
             </div>
           </m.div>

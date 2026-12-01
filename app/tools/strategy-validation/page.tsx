@@ -17,11 +17,11 @@ export default function StrategyValidationPage() {
     const a = document.createElement('a'); a.href = url; a.download = 'strategy-validation-report.txt'; a.click(); setTimeout(() => URL.revokeObjectURL(url), 1000);
   }
   return <div className="min-h-screen bg-[#050B14] text-white"><Header />
-    <main className="max-w-4xl mx-auto px-5 pt-36 pb-20">
+    <main id="main-content" tabIndex={-1} className="max-w-4xl mx-auto px-5 pt-36 pb-20">
       <p className="text-[#00E5A0] font-semibold uppercase tracking-wider text-sm">Free research tool · AJ Trading Systems</p>
       <h1 className="text-3xl md:text-5xl font-bold mt-3 mb-5">Trading Strategy Validation Toolkit</h1>
       <p className="text-lg text-gray-300 mb-3">Find gaps in your research before committing development time or capital. Answer 14 questions and get a prioritized research checklist.</p>
-      <p className="text-sm text-gray-400 mb-8">No registration. Your answers stay in this page's local state and are not sent by this tool. This self-assessment does not independently verify your backtest or predict profitability. Choose Not sure when you lack evidence.</p>
+      <p className="text-sm text-gray-400 mb-8">No registration. Your answers stay in this page&apos;s local state and are not sent by this tool. This self-assessment does not independently verify your backtest or predict profitability. Choose Not sure when you lack evidence.</p>
       <div className="text-sm text-gray-300 mb-5" aria-live="polite">{Object.keys(answers).length} of {questions.length} answered · {result.completed} controls declared complete</div>
       <form onSubmit={e => {e.preventDefault(); setShowResults(true);}}>
         {groups.map(group => <section key={group} className="border border-[#1E2D45] rounded-2xl p-5 md:p-7 mb-5 bg-[#0D1B30]">

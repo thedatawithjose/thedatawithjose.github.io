@@ -100,7 +100,7 @@ export default class ErrorBoundary extends Component<Props, State> {
             </h3>
             
             <p className="text-sm text-gray-500 mb-4">
-              We've been notified about this error and will fix it as soon as possible.
+              We&apos;ve been notified about this error and will fix it as soon as possible.
             </p>
             
             {this.state.errorId && (
@@ -146,7 +146,7 @@ export default class ErrorBoundary extends Component<Props, State> {
 
 // Hook for manual error reporting
 export function useErrorReporting() {
-  const reportError = (error: Error, context?: Record<string, any>) => {
+  const reportError = (error: Error, context?: Record<string, unknown>) => {
     // Report to Sentry
     Sentry.captureException(error, {
       extra: context,
@@ -164,10 +164,10 @@ export function useErrorReporting() {
     });
   };
 
-  const reportMessage = (message: string, level: 'info' | 'warning' | 'error' = 'info', context?: Record<string, any>) => {
+  const reportMessage = (message: string, level: 'info' | 'warning' | 'error' = 'info', context?: Record<string, unknown>) => {
     // Report to Sentry
     Sentry.captureMessage(message, {
-      level: level as any,
+      level,
       extra: context,
       tags: {
         manual_report: true,

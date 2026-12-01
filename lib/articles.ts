@@ -15,7 +15,8 @@ export interface Article {
   excerpt: string;
   image: string;
   contentHtml?: string;
-  [key: string]: any;
+  category?: string;
+  tags?: string[];
 }
 
 export function getSortedArticlesData(): Article[] {

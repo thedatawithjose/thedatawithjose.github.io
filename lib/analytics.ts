@@ -1,35 +1,19 @@
 'use client';
 
-// Google Analytics 4 Configuration
-export const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-XXXXXXXXXX';
+// The consent manager sets the effective choice after checking storage.
+let analyticsConsent = false;
 
-// Initialize Google Analytics
-export const initGA = () => {
-  if (typeof window !== 'undefined' && privacyAnalytics.hasConsent() && GA_MEASUREMENT_ID !== 'G-XXXXXXXXXX') {
-    // Load gtag script
-    const script = document.createElement('script');
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`;
-    script.async = true;
-    document.head.appendChild(script);
+export function setAnalyticsConsent(allowed: boolean) {
+  analyticsConsent = allowed;
+}
 
-    // Initialize gtag
-    window.dataLayer = window.dataLayer || [];
-    function gtag(...args: any[]) {
-      window.dataLayer.push(args);
-    }
-    window.gtag = gtag;
-
-    gtag('js', new Date());
-    gtag('config', GA_MEASUREMENT_ID, {
-      page_title: document.title,
-      page_location: window.location.href,
-    });
-  }
-};
+export function hasAnalyticsConsent() {
+  return analyticsConsent;
+}
 
 // Track page views
 export const trackPageView = (url: string, title?: string) => {
-  if (typeof window !== 'undefined' && privacyAnalytics.hasConsent() && window.gtag) {
+  if (typeof window !== 'undefined' && hasAnalyticsConsent() && window.gtag) {
     window.gtag('event', 'page_view', {
       page_location: new URL(url, window.location.origin).href,
       page_title: title || document.title,
@@ -44,10 +28,10 @@ export const trackEvent = (
     event_category?: string;
     event_label?: string;
     value?: number;
-    [key: string]: any;
+    [key: string]: unknown;
   } = {}
 ) => {
-  if (typeof window !== 'undefined' && privacyAnalytics.hasConsent() && window.gtag) {
+  if (typeof window !== 'undefined' && hasAnalyticsConsent() && window.gtag) {
     window.gtag('event', eventName, {
       event_category: parameters.event_category || 'engagement',
       event_label: parameters.event_label,
@@ -169,7 +153,7 @@ export const portfolioAnalytics = {
 export const ecommerceAnalytics = {
   // Track "purchase" of services (when someone submits contact form)
   trackServiceInquiry: (serviceName: string, estimatedValue: number) => {
-    if (typeof window !== 'undefined' && privacyAnalytics.hasConsent() && window.gtag) {
+    if (typeof window !== 'undefined' && hasAnalyticsConsent() && window.gtag) {
       window.gtag('event', 'purchase', {
         transaction_id: `inquiry_${Date.now()}`,
         value: estimatedValue,
@@ -187,7 +171,7 @@ export const ecommerceAnalytics = {
 
   // Track service page views as "product views"
   trackServiceView: (serviceName: string, serviceCategory: string) => {
-    if (typeof window !== 'undefined' && privacyAnalytics.hasConsent() && window.gtag) {
+    if (typeof window !== 'undefined' && hasAnalyticsConsent() && window.gtag) {
       window.gtag('event', 'view_item', {
         currency: 'USD',
         value: 1000, // Estimated service value
@@ -239,66 +223,10 @@ const getStepNumber = (funnel: string, step: string): number => {
   return funnelSteps[funnel]?.[step] || 0;
 };
 
-// Privacy-compliant analytics
-export const privacyAnalytics = {
-  // Check if user has consented to analytics
-  hasConsent: (): boolean => {
-    if (typeof window !== 'undefined') {
-      try {
-        const stored = localStorage.getItem('cookie-preferences');
-        if (stored) {
-          const prefs = JSON.parse(stored);
-          return prefs.analytics === true;
-        }
-      } catch (error) {
-        console.error('[privacyAnalytics] Error reading consent:', error);
-      }
-    }
-    return false;
-  },
-
-  // Set analytics consent - DEPRECATED: Use ConsentManager instead
-  setConsent: (consent: boolean) => {
-    console.warn('[privacyAnalytics] setConsent is deprecated. Use ConsentManager.updateConsent instead.');
-    if (typeof window !== 'undefined') {
-      try {
-        const prefs = {
-          necessary: true,
-          analytics: consent,
-          marketing: false,
-          timestamp: new Date().toISOString(),
-          version: '1.0'
-        };
-        localStorage.setItem('cookie-preferences', JSON.stringify(prefs));
-        
-        if (consent) {
-          initGA();
-        } else {
-          // Disable analytics
-          window.gtag?.('consent', 'update', {
-            analytics_storage: 'denied'
-          });
-        }
-      } catch (error) {
-        console.error('[privacyAnalytics] Error setting consent:', error);
-      }
-    }
-  },
-
-  // Track consent choice
-  trackConsentChoice: (choice: boolean) => {
-    trackEvent('consent_choice', {
-      event_category: 'privacy',
-      event_label: choice ? 'accepted' : 'declined',
-      consent_type: 'analytics'
-    });
-  }
-};
-
 // Declare global gtag interface
 declare global {
   interface Window {
-    gtag: (...args: any[]) => void;
-    dataLayer: any[];
+    gtag: (...args: unknown[]) => void;
+    dataLayer: unknown[];
   }
 }

@@ -36,8 +36,8 @@ describe('Security Utils', () => {
 
     it('handles empty input', () => {
       expect(sanitizeText('')).toBe('');
-      expect(sanitizeText(null as any)).toBe('');
-      expect(sanitizeText(undefined as any)).toBe('');
+      expect(sanitizeText(null as unknown as string)).toBe('');
+      expect(sanitizeText(undefined as unknown as string)).toBe('');
     });
   });
 
@@ -70,8 +70,8 @@ describe('Security Utils', () => {
 
     it('handles invalid input types', () => {
       expect(validateInput('', 'name')).toBe(false);
-      expect(validateInput(null as any, 'name')).toBe(false);
-      expect(validateInput(123 as any, 'name')).toBe(false);
+      expect(validateInput(null as unknown as string, 'name')).toBe(false);
+      expect(validateInput(123 as unknown as string, 'name')).toBe(false);
     });
   });
 
