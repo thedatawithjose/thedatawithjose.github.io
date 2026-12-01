@@ -13,7 +13,7 @@ export default function About() {
     { id: 'overview', label: 'Overview', icon: 'fas fa-user' },
     { id: 'journey', label: 'My Journey', icon: 'fas fa-road' },
     { id: 'values', label: 'Core Values', icon: 'fas fa-heart' },
-    { id: 'achievements', label: 'Achievements', icon: 'fas fa-trophy' },
+    { id: 'achievements', label: 'Technical Focus', icon: 'fas fa-trophy' },
   ];
 
   function moveTab(event: KeyboardEvent<HTMLButtonElement>, index: number) {
@@ -43,7 +43,7 @@ export default function About() {
     {
       icon: 'fas fa-shield-alt',
       title: 'Reliability First',
-      description: 'Systems that work when capital is at stake. Design for failure, instrument everything, define monitoring and recovery requirements.'
+      description: 'Systems designed with capital-at-risk scenarios in mind. Design for failure, instrument everything, define monitoring and recovery requirements.'
     },
     {
       icon: 'fas fa-bullseye',
@@ -53,12 +53,7 @@ export default function About() {
     {
       icon: 'fas fa-dollar-sign',
       title: 'Risk-Aware',
-      description: 'Position sizing, drawdown controls, and execution safeguards built into the system, not bolted on.'
-    },
-    {
-      icon: 'fas fa-chart-line',
-      title: 'Capital Protection',
-      description: 'Technical rigor that creates real leverage. Risk controls designed around explicit exposure limits and failure scenarios.'
+      description: 'Position sizing, drawdown controls, and execution safeguards should be considered part of the system design, not added afterward.'
     }
   ];
 
@@ -108,10 +103,10 @@ export default function About() {
                 </h1>
                 <div className="mb-10">
                   <p className="text-lg md:text-xl text-gray-300 leading-relaxed mb-4">
-                    Developing Robust Algorithmic Trading Systems | From Research to Execution
+                    Quantitative Development for Research, Backtesting &amp; Trading Automation
                   </p>
                   <p className="text-lg md:text-xl text-green-400 leading-relaxed font-semibold mb-2">
-                    Turning trading logic into systematic, validated, and executable systems
+                    Turning trading logic into systematic, testable, and automation-ready systems
                   </p>
                   <p className="text-base md:text-lg text-blue-300 leading-relaxed font-medium mb-2">
                     Open to Full-Time Quant Roles & Select Consulting Engagements
@@ -223,8 +218,8 @@ export default function About() {
                 className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all duration-300"
                 whileHover={{ scale: 1.05, y: -5 }}
               >
-                <div className="text-2xl font-bold text-green-400 mb-2">Fault-Tolerant Design</div>
-                <div className="text-gray-300 text-sm">Fault-Tolerant Systems</div>
+                <div className="text-2xl font-bold text-green-400 mb-2">Failure-Aware Design</div>
+                <div className="text-gray-300 text-sm">Failure-aware system design</div>
               </m.div>
               <m.div
                 className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all duration-300"
@@ -289,8 +284,8 @@ export default function About() {
                     </p>
                     <p className="text-lg mb-4 leading-relaxed text-gray-300">
                       My approach is deliberately practical: a strategy is not considered robust simply because it produces an
-                      attractive backtest. I focus on how performance behaves when the assumptions change — out-of-sample testing,
-                      walk-forward validation, sensitivity analysis, realistic transaction costs, slippage, and execution constraints.
+                      attractive backtest. My validation framework considers out-of-sample testing, walk-forward validation,
+                      sensitivity analysis, transaction costs, slippage, and execution constraints.
                     </p>
                     <p className="text-lg mb-6 leading-relaxed text-gray-300">
                       <strong>Philosophy:</strong> The goal is straightforward — build trading systems that can be researched
@@ -330,7 +325,7 @@ export default function About() {
                         </li>
                         <li className="flex items-start">
                           <i className="fas fa-check-circle text-[#00E5A0] mr-3 mt-1 flex-shrink-0"></i>
-                          <span><strong>Resilient market data pipelines:</strong> Market data ingestion, schema checks, and failure handling</span>
+                          <span><strong>Market data pipelines:</strong> Market data ingestion, schema checks, and failure handling</span>
                         </li>
                         <li className="flex items-start">
                           <i className="fas fa-check-circle text-[#00E5A0] mr-3 mt-1 flex-shrink-0"></i>
@@ -660,7 +655,7 @@ export default function About() {
                       &quot;Quantitative development is not just about writing strategies. It&apos;s about building systems
                       that can be researched rigorously, tested honestly, and engineered to operate in the real world.
                       Every backtest should be treated as a hypothesis, every assumption should be questioned, and
-                      every system should protect capital first. That&apos;s what drives me every day.&quot;
+                      every system should make its risk assumptions and failure modes explicit. That&apos;s what drives me every day.&quot;
                     </blockquote>
                     <div className="text-center mt-4">
                       <span className="text-[#00E5A0] font-semibold">— Jose Acosta</span>
@@ -672,7 +667,7 @@ export default function About() {
               {/* Achievements Tab */}
               {activeTab === 'achievements' && (
                 <div>
-                  <h2 className="text-4xl font-bold text-center mb-12 text-white">Recognition & Impact</h2>
+                  <h2 className="text-4xl font-bold text-center mb-12 text-white">Technical Focus</h2>
 
                   {/* Achievement Categories */}
                   <div className="grid md:grid-cols-3 gap-8 mb-12">
@@ -710,12 +705,12 @@ export default function About() {
                       <h3 className="text-xl font-bold mb-4 text-white">Reliability</h3>
                       <div className="space-y-3">
                         <div>
-                          <div className="text-lg font-bold text-[#42A5F5]">Fault-Tolerant Design</div>
-                          <div className="text-sm text-gray-400">Fault-Tolerant Design</div>
+                          <div className="text-lg font-bold text-[#42A5F5]">Failure-Aware Design</div>
+                          <div className="text-sm text-gray-400">Designing for failure modes and planning recovery</div>
                         </div>
                         <div>
-                          <div className="text-lg font-bold text-[#42A5F5]">Observability</div>
-                          <div className="text-sm text-gray-400">Real-Time Alerting & Monitoring</div>
+                          <div className="text-lg font-bold text-[#42A5F5]">Monitoring &amp; Observability</div>
+                          <div className="text-sm text-gray-400">Designing instrumentation and defining alerting requirements</div>
                         </div>
                       </div>
                     </m.div>
@@ -831,7 +826,7 @@ export default function About() {
                   </div>
                   <div className="flex items-center justify-center">
                     <i className="fas fa-handshake text-purple-400 mr-2"></i>
-                    <span>Capital protection focus</span>
+                    <span>Risk-aware system design</span>
                   </div>
                 </div>
               </m.div>
