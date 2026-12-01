@@ -4,6 +4,30 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
 });
 
+test('the homepage publishes the approved title in document and social metadata', async ({ page }) => {
+  const title = 'José Acosta — Quantitative Developer | AJ Trading Systems';
+  const head = page.locator('head');
+
+  await expect(page).toHaveTitle(title);
+  await expect(head.locator('meta[property="og:title"]')).toHaveAttribute('content', title);
+  await expect(head.locator('meta[name="twitter:title"]')).toHaveAttribute('content', title);
+});
+
+test('the homepage retains its canonical URL and descriptions', async ({ page }) => {
+  const description = 'José Acosta, Quantitative Developer at AJ Trading Systems. Python, historical backtesting, market data, and trading automation.';
+  const head = page.locator('head');
+
+  await expect(head.locator('link[rel="canonical"]')).toHaveAttribute('href', 'https://ajtradingsystems.com/');
+  await expect(head.locator('meta[name="description"]')).toHaveAttribute('content', description);
+  await expect(head.locator('meta[property="og:description"]')).toHaveAttribute('content', description);
+  await expect(head.locator('meta[name="twitter:description"]')).toHaveAttribute('content', description);
+});
+
+test('the Contact route keeps its own title', async ({ page }) => {
+  await page.goto('/contact/');
+  await expect(page).toHaveTitle('Contact | AJ Trading Systems');
+});
+
 test('the Home hero describes Python systems', async ({ page }) => {
   const hero = page.locator('main section').first();
   await expect(hero.getByText('I build Python systems for market data, historical backtesting, and trading automation.', { exact: true })).toBeVisible();
