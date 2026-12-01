@@ -190,12 +190,11 @@ export default function Portfolio() {
                 transition={{ delay: 0.4, duration: 0.6 }}
               >
                 <p className="text-xl text-gray-200 mb-4 leading-relaxed">
-                  Trading systems and research infrastructure — engineered from research to execution
+                  Quantitative development for trading research, backtesting, and automation.
                 </p>
                 <div className="bg-white/10 backdrop-blur-sm rounded-lg p-4 border border-white/20 inline-block">
                   <p className="text-gray-200 text-sm leading-relaxed italic">
-                    &quot;From systematic trading systems to market data infrastructure —
-                    each project is researched rigorously, tested honestly, and engineered for the real world.&quot;
+                    &quot;From strategy research to financial data infrastructure — each project focuses on explicit assumptions, reproducible workflows, and measurable validation.&quot;
                   </p>
                 </div>
               </m.div>
@@ -214,37 +213,30 @@ export default function Portfolio() {
                   <i className="fas fa-database mr-2"></i>Research & Data
                 </span>
                 <span className="px-4 py-2 bg-purple-500/20 text-purple-300 rounded-full text-sm font-medium border border-purple-500/30">
-                  <i className="fas fa-robot mr-2"></i>Quant Research
+                  <i className="fas fa-robot mr-2"></i>Quantitative Development
                 </span>
               </m.div>
             </div>
 
             {/* Enhanced Portfolio Statistics */}
             <m.div
-              className="grid md:grid-cols-4 gap-6 max-w-4xl mx-auto"
+              className="grid md:grid-cols-3 gap-6 max-w-4xl mx-auto"
               initial={{ y: 50, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               transition={{ delay: 0.8, duration: 0.8 }}
             >
               <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all duration-300">
-                <div className="text-3xl font-bold text-green-400 mb-2">{projects.length}</div>
-                <div className="text-gray-300 text-sm">Featured & Selected Projects</div>
+                <div className="text-3xl font-bold text-green-400 mb-2">{featuredProjects.length}</div>
+                <div className="text-gray-300 text-sm">Featured Projects</div>
                 <div className="text-xs text-gray-400 mt-1">Research & Engineering</div>
               </div>
               <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all duration-300">
-                <div className="text-3xl font-bold text-blue-400 mb-2">Open source</div>
-                <div className="text-gray-300 text-sm">Public repositories</div>
+                <div className="text-3xl font-bold text-blue-400 mb-2">Public Repositories</div>
                 <div className="text-xs text-gray-400 mt-1">Python · SQL</div>
               </div>
               <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all duration-300">
-                <div className="text-3xl font-bold text-purple-400 mb-2">4 markets</div>
-                <div className="text-gray-300 text-sm">Market Focus</div>
-                <div className="text-xs text-gray-400 mt-1">Futures · FX · Crypto · Equities</div>
-              </div>
-              <div className="text-center p-6 bg-white/10 backdrop-blur-sm rounded-xl border border-white/20 hover:bg-white/15 transition-all duration-300">
-                <div className="text-3xl font-bold text-orange-400 mb-2">8</div>
-                <div className="text-gray-300 text-sm">Years Market Experience</div>
-                <div className="text-xs text-gray-400 mt-1">Futures · FX · Crypto · Equities</div>
+                <div className="text-3xl font-bold text-orange-400 mb-2">Since 2018</div>
+                <div className="text-gray-300 text-sm">Trading Experience</div>
               </div>
             </m.div>
 
@@ -290,27 +282,26 @@ export default function Portfolio() {
                 Featured Technical Projects
               </h2>
               <p className="text-xl text-gray-400 max-w-3xl mx-auto leading-relaxed mb-8">
-                Real-world implementations that demonstrate expertise in high-stakes environments
-                where robustness, validation, and capital protection are non-negotiable.
+                Selected projects demonstrating quantitative research, financial data processing, and reproducible engineering workflows.
               </p>
 
               {/* Project Categories */}
               <div className="flex flex-wrap justify-center gap-4">
                 <div className="px-4 py-2 bg-[#00E5A0]/15 text-[#00E5A0] rounded-lg text-sm font-medium border border-[#00E5A0]/30">
                   <i className="fas fa-chart-line mr-2"></i>
-                  Trading Systems
+                  Quantitative Research
                 </div>
                 <div className="px-4 py-2 bg-blue-500/15 text-blue-300 rounded-lg text-sm font-medium border border-blue-500/30">
                   <i className="fas fa-stream mr-2"></i>
-                  Market Data Pipelines
+                  Financial Data Engineering
                 </div>
                 <div className="px-4 py-2 bg-purple-500/15 text-purple-300 rounded-lg text-sm font-medium border border-purple-500/30">
                   <i className="fas fa-robot mr-2"></i>
-                  Quant Research
+                  Backtesting
                 </div>
                 <div className="px-4 py-2 bg-orange-500/15 text-orange-300 rounded-lg text-sm font-medium border border-orange-500/30">
                   <i className="fas fa-shield-alt mr-2"></i>
-                  Risk Management
+                  Data Quality
                 </div>
               </div>
             </m.div>
@@ -624,7 +615,7 @@ export default function Portfolio() {
             >
               <h2 className="text-4xl font-bold mb-6 text-[#00E5A0]">Technical Expertise</h2>
               <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-                Technologies and methodologies that power these systems.
+                Technologies and methods used across selected projects.
               </p>
             </m.div>
 
@@ -632,25 +623,25 @@ export default function Portfolio() {
               {[
                 {
                   category: 'Quantitative Research',
-                  technologies: ['Python', 'C#', 'NumPy', 'Pandas', 'SciPy', 'Statsmodels', 'SARIMA'],
+                  technologies: ['Python', 'NumPy', 'SciPy'],
                   icon: 'fas fa-chart-line',
                   color: 'green'
                 },
                 {
-                  category: 'Strategy Development',
-                  technologies: ['Python', 'pandas', 'Historical simulations'],
+                  category: 'Backtesting',
+                  technologies: ['Historical backtest'],
                   icon: 'fas fa-flask',
                   color: 'blue'
                 },
                 {
-                  category: 'Execution & Market Data',
-                  technologies: ['WebSockets', 'REST APIs', 'Redis', 'PostgreSQL', 'TimescaleDB', 'Risk Controls'],
+                  category: 'Financial Data Engineering',
+                  technologies: ['PostgreSQL', 'SQLAlchemy', 'ETL'],
                   icon: 'fas fa-bolt',
                   color: 'purple'
                 },
                 {
-                  category: 'Trading System Engineering',
-                  technologies: ['Python', 'Docker', 'AWS', 'CI/CD', 'Monitoring', 'Fault Tolerance'],
+                  category: 'Data Quality',
+                  technologies: ['Failure isolation', 'Validation checks'],
                   icon: 'fas fa-cogs',
                   color: 'orange'
                 }
@@ -698,7 +689,7 @@ export default function Portfolio() {
             <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
               {[
                 { metric: 'Evaluation plan', description: 'Define walk-forward or out-of-sample checks where appropriate', icon: 'fas fa-check-double', color: 'green' },
-                { metric: 'Failure-aware', description: 'Fault-Tolerant Design', icon: 'fas fa-shield-alt', color: 'purple' },
+                { metric: 'Failure-aware', description: 'Identify failure modes and define appropriate handling', icon: 'fas fa-shield-alt', color: 'purple' },
                 { metric: 'Risk controls', description: 'Define position limits and failure scenarios', icon: 'fas fa-balance-scale', color: 'blue' },
                 { metric: 'Observability', description: 'Specify monitoring and alerts during design', icon: 'fas fa-eye', color: 'orange' }
               ].map((impact, index) => (
@@ -738,7 +729,7 @@ export default function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.6 }}
             >
-              Let&apos;s discuss your strategy — and build a system that can be researched rigorously, tested honestly, and executed reliably.
+              Let&apos;s discuss your strategy and define a practical path from research and backtesting to trading automation.
             </m.p>
             <m.div
               className="flex flex-col sm:flex-row gap-4 justify-center"
