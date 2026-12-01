@@ -39,7 +39,7 @@ export default function OptimizedVideoBackground() {
 
   return (
     <div
-      className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25"
+      className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25 lg:bg-bottom"
       style={{ backgroundImage: 'url(/images/market-data-hero.webp)' }}
       aria-hidden="true"
     >
@@ -51,7 +51,7 @@ export default function OptimizedVideoBackground() {
           muted
           playsInline
           preload="metadata"
-          className="absolute inset-0 size-full object-cover"
+          className="absolute inset-0 size-full object-cover lg:object-bottom"
           onError={() => setShowVideo(false)}
         >
           <source src="/videos/market-data-hero.webm" type="video/webm" />

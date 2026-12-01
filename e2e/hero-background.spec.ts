@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 test('the hero uses dimmed edge-to-edge media behind its links', async ({ page }) => {
-  for (const width of [1440, 390]) {
+  for (const width of [1920, 390]) {
     await page.setViewportSize({ width, height: 900 });
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/');
@@ -15,6 +15,10 @@ test('the hero uses dimmed edge-to-edge media behind its links', async ({ page }
         background.x === section.x && background.y === section.y &&
         background.width === section.width && background.height === section.height;
     })).toBe(true);
+    if (width === 1920) {
+      expect((await hero.boundingBox())!.height).toBeGreaterThanOrEqual(630);
+      await expect(media).toHaveCSS('background-position', '50% 100%');
+    }
     const opacity = await media.evaluate((element) => Number(getComputedStyle(element).opacity));
     expect(opacity).toBeGreaterThan(0);
     expect(opacity).toBeLessThanOrEqual(0.5);

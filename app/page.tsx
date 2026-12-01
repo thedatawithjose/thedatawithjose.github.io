@@ -21,7 +21,7 @@ export default function Home() {
       <div className="min-h-screen max-w-full overflow-x-clip bg-[#050B14] text-[#E6EDF3]">
         <Header />
         <main id="main-content" tabIndex={-1}>
-          <section className="relative isolate overflow-hidden bg-linear-to-br from-[#050B14] to-[#0A1520] py-12 sm:py-16 lg:py-20 lg:min-h-[34rem] lg:flex lg:items-center">
+          <section className="relative isolate overflow-hidden bg-linear-to-br from-[#050B14] to-[#0A1520] py-12 sm:py-16 lg:py-20 lg:min-h-[max(34rem,70svh)] lg:flex lg:items-center">
             <OptimizedVideoBackground />
             <div className="relative container mx-auto px-5 sm:px-8">
               <div>
