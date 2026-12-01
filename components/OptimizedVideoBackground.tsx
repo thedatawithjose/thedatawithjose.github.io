@@ -38,10 +38,24 @@ export default function OptimizedVideoBackground() {
   }, [showVideo]);
 
   return (
-    <div className="absolute inset-0 -z-20 bg-cover bg-center" style={{ backgroundImage: 'url(/images/video-poster.jpg)' }} aria-hidden="true">
+    <div
+      className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-xl bg-[#09131F] bg-contain bg-center bg-no-repeat lg:justify-self-end"
+      style={{ backgroundImage: 'url(/images/market-data-hero.webp)' }}
+      aria-hidden="true"
+    >
       {showVideo && (
-        <video ref={videoRef} loop muted playsInline preload="metadata" className="h-full w-full object-cover" onError={() => setShowVideo(false)}>
-          <source src="/videos/Create_a_premium_bit_pixel_a.mp4" type="video/mp4" />
+        <video
+          ref={videoRef}
+          poster="/images/market-data-hero.webp"
+          loop
+          muted
+          playsInline
+          preload="metadata"
+          className="absolute inset-0 size-full object-contain"
+          onError={() => setShowVideo(false)}
+        >
+          <source src="/videos/market-data-hero.webm" type="video/webm" />
+          <source src="/videos/market-data-hero.mp4" type="video/mp4" />
         </video>
       )}
     </div>
