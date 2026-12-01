@@ -30,7 +30,7 @@ export default function Home() {
                   José Acosta, <span className="block">Quantitative Developer</span>
                 </h1>
                 <p className="mt-5 max-w-xl text-lg text-gray-200">
-                  I build Python workflows for market data, historical backtesting, and trading automation.
+                  I build Python systems for market data, historical backtesting, and trading automation.
                 </p>
                 <div className="mt-7 flex flex-wrap gap-3">
                   <Link href="/portfolio/" className="rounded-lg bg-[#00E5A0] px-5 py-3 font-bold text-[#050B14]">View Portfolio</Link>

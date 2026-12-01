@@ -212,7 +212,7 @@ export default function ServicesSection() {
                                     </h3>
 
                                     <p className="text-gray-300 mb-6 leading-relaxed">
-                                        Backtests are only as good as the data behind them. I build market data pipelines and validation frameworks that make research trustworthy — and fast enough to iterate on ideas daily.
+                                        Backtests are only as good as the data behind them. I build market data pipelines and validation frameworks designed to make research reproducible and data quality explicit.
                                     </p>
 
                                     {/* Features */}
@@ -344,7 +344,7 @@ export default function ServicesSection() {
                                 </div>
                                 <div>
                                     <h4 className="font-bold text-white mb-2 text-lg">Robustness First</h4>
-                                    <p className="text-gray-400 font-medium">Systems designed to survive the market — with failover, quality gates, and monitoring from day one</p>
+                                    <p className="text-gray-400 font-medium">Systems designed around failure modes. Explicit quality gates, failure handling, and monitoring are considered before live execution.</p>
                                 </div>
                             </div>
                             <div className="flex items-start">
@@ -397,7 +397,7 @@ export default function ServicesSection() {
                         </a>
                     </div>
                     <p className="text-gray-400 mt-4 text-sm">
-                        Ready to build trading systems that work when real money is on the line?
+                        Ready to build trading systems with real execution constraints in mind?
                     </p>
                 </m.div>
             </div>

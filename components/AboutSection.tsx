@@ -14,7 +14,7 @@ export default function AboutSection() {
                     >
                         <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold mb-6 text-[#00E5A0]">About Me</h2>
                         <p className="text-base sm:text-lg mb-6 sm:mb-8 text-gray-300">
-                            I build Python tools for market data, historical backtesting, and trading automation. The portfolio includes two strategy experiments and two financial data projects.
+                            I build Python tools for market data, historical backtesting, and trading automation. The portfolio includes strategy research and financial data projects.
                         </p>
                         <p className="text-base sm:text-lg mb-6 sm:mb-8 text-gray-300">
                             Before working in trading, I managed construction projects. That experience shaped how I define constraints, document decisions, and plan for failures.
