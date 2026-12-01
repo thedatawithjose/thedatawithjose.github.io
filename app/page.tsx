@@ -21,8 +21,9 @@ export default function Home() {
       <div className="min-h-screen max-w-full overflow-x-clip bg-[#050B14] text-[#E6EDF3]">
         <Header />
         <main id="main-content" tabIndex={-1}>
-          <section className="bg-linear-to-br from-[#050B14] to-[#0A1520] py-12 sm:py-16 lg:py-20">
-            <div className="container mx-auto grid items-center gap-8 px-5 sm:px-8 lg:grid-cols-2 lg:gap-10">
+          <section className="relative isolate overflow-hidden bg-linear-to-br from-[#050B14] to-[#0A1520] py-12 sm:py-16 lg:py-20 lg:min-h-[34rem] lg:flex lg:items-center">
+            <OptimizedVideoBackground />
+            <div className="relative container mx-auto px-5 sm:px-8">
               <div>
                 <p className="mb-3 font-semibold text-[#00E5A0]">AJ Trading Systems</p>
                 <h1 className="text-4xl font-bold leading-tight sm:text-5xl xl:text-6xl">
@@ -36,7 +37,6 @@ export default function Home() {
                   <Link href="/contact/" className="rounded-lg border border-gray-400 px-5 py-3 font-semibold text-white">Contact</Link>
                 </div>
               </div>
-              <OptimizedVideoBackground />
             </div>
           </section>
           <ServicesSection />

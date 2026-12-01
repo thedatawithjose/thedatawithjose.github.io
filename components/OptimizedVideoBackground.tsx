@@ -39,7 +39,7 @@ export default function OptimizedVideoBackground() {
 
   return (
     <div
-      className="relative aspect-video w-full max-w-3xl overflow-hidden rounded-xl bg-[#09131F] bg-contain bg-center bg-no-repeat lg:justify-self-end"
+      className="pointer-events-none absolute inset-0 bg-cover bg-center opacity-25"
       style={{ backgroundImage: 'url(/images/market-data-hero.webp)' }}
       aria-hidden="true"
     >
@@ -51,7 +51,7 @@ export default function OptimizedVideoBackground() {
           muted
           playsInline
           preload="metadata"
-          className="absolute inset-0 size-full object-contain"
+          className="absolute inset-0 size-full object-cover"
           onError={() => setShowVideo(false)}
         >
           <source src="/videos/market-data-hero.webm" type="video/webm" />
