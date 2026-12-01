@@ -604,7 +604,7 @@ export default function Portfolio() {
           </div>
         </div>
 
-        {/* Technical Expertise Section */}
+        {/* Technical Focus Section */}
         <div className="py-20 bg-[#0A1526]">
           <div className="container mx-auto px-4">
             <m.div
@@ -613,9 +613,9 @@ export default function Portfolio() {
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6 }}
             >
-              <h2 className="text-4xl font-bold mb-6 text-[#00E5A0]">Technical Expertise</h2>
+              <h2 className="text-4xl font-bold mb-6 text-[#00E5A0]">Technical Focus</h2>
               <p className="text-xl text-gray-400 max-w-2xl mx-auto">
-                Technologies and methods used across selected projects.
+                Core tools and methods demonstrated across selected projects.
               </p>
             </m.div>
 
@@ -623,25 +623,25 @@ export default function Portfolio() {
               {[
                 {
                   category: 'Quantitative Research',
-                  technologies: ['Python', 'NumPy', 'SciPy'],
+                  technologies: ['Python', 'NumPy', 'SciPy', 'Statistical Modeling'],
                   icon: 'fas fa-chart-line',
                   color: 'green'
                 },
                 {
-                  category: 'Backtesting',
-                  technologies: ['Historical backtest'],
+                  category: 'Strategy Backtesting',
+                  technologies: ['Historical Simulation', 'Rule-Based Signals', 'Performance Metrics', 'Drawdown Analysis'],
                   icon: 'fas fa-flask',
                   color: 'blue'
                 },
                 {
                   category: 'Financial Data Engineering',
-                  technologies: ['PostgreSQL', 'SQLAlchemy', 'ETL'],
+                  technologies: ['Python & Pandas', 'PostgreSQL', 'SQLAlchemy', 'ETL Workflows'],
                   icon: 'fas fa-bolt',
                   color: 'purple'
                 },
                 {
-                  category: 'Data Quality',
-                  technologies: ['Failure isolation', 'Validation checks'],
+                  category: 'Data Quality & Validation',
+                  technologies: ['OHLCV Validation', 'Schema Checks', 'Failure Handling', 'pytest'],
                   icon: 'fas fa-cogs',
                   color: 'orange'
                 }

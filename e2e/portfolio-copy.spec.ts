@@ -48,18 +48,29 @@ test('featured section presents the same three projects with revised topic tags'
   ]);
 });
 
-test('expertise badges use selected visible card metadata without repeating unresolved claims', async ({ page }) => {
+test('technical focus presents four ordered cards with their own ordered badges', async ({ page }) => {
   const main = page.getByRole('main');
-  const expertise = main.getByRole('heading', { name: 'Technical Expertise' }).locator('../..');
+  const heading = main.getByRole('heading', { level: 2, name: /^Technical (Expertise|Focus)$/ });
+  const focus = heading.locator('../..');
+  const cardHeadings = focus.getByRole('heading', { level: 3 });
   const featured = main.locator('#featured-projects');
-  const badges = [
+  const featuredMetadata = [
     'Python', 'NumPy', 'SciPy', 'Historical backtest', 'PostgreSQL', 'SQLAlchemy', 'ETL', 'Failure isolation', 'Validation checks',
   ];
+  const cards = [
+    { title: 'Quantitative Research', badges: ['Python', 'NumPy', 'SciPy', 'Statistical Modeling'] },
+    { title: 'Strategy Backtesting', badges: ['Historical Simulation', 'Rule-Based Signals', 'Performance Metrics', 'Drawdown Analysis'] },
+    { title: 'Financial Data Engineering', badges: ['Python & Pandas', 'PostgreSQL', 'SQLAlchemy', 'ETL Workflows'] },
+    { title: 'Data Quality & Validation', badges: ['OHLCV Validation', 'Schema Checks', 'Failure Handling', 'pytest'] },
+  ];
+
   await Promise.all([
-    expect.soft(copy(expertise, 'Technologies and methods used across selected projects.')).toBeVisible(),
-    ...badges.map((text) => expect.soft(copy(featured, text).first()).toBeVisible()),
-    ...badges.map((text) => expect.soft(copy(expertise, text).first()).toBeVisible()),
-    expect.soft(expertise.locator('h3 + div > div')).toHaveText(badges),
+    expect.soft(heading).toHaveText('Technical Focus'),
+    expect.soft(copy(focus, 'Core tools and methods demonstrated across selected projects.')).toBeVisible(),
+    expect.soft(cardHeadings).toHaveText(cards.map(({ title }) => title)),
+    ...cards.map(({ badges }, index) =>
+      expect.soft(cardHeadings.nth(index).locator('..').locator('h3 + div > div:visible')).toHaveText(badges)),
+    ...featuredMetadata.map((text) => expect.soft(copy(featured, text).first()).toBeVisible()),
     ...['Maximum likelihood', 'TimescaleDB'].map((text) => expect.soft(copy(featured, text)).toBeVisible()),
   ]);
 });
