@@ -51,7 +51,7 @@ export default function OptimizedVideoBackground() {
           muted
           playsInline
           preload="metadata"
-          className="absolute inset-0 size-full object-cover lg:object-bottom"
+          className="absolute inset-0 size-full object-cover lg:origin-bottom lg:scale-110 lg:object-bottom"
           onError={() => setShowVideo(false)}
         >
           <source src="/videos/market-data-hero.webm" type="video/webm" />
