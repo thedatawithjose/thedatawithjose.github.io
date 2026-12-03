@@ -6,6 +6,7 @@
   background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
   border: 1px solid #404040;
   box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  overflow-x: auto;
 }
 
 .prose pre::before {
@@ -30,12 +31,12 @@
 
 /* Inline code styling */
 .prose :not(pre) > code {
-  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
-  color: #1e40af;
+  background: #0A1526;
+  color: #00E5A0;
   font-weight: 600;
   padding: 4px 8px;
   border-radius: 6px;
-  border: 1px solid #bfdbfe;
+  border: 1px solid #1E2D45;
   font-size: 0.9em;
 }
 
@@ -127,6 +128,7 @@
 
 .prose td {
   border-bottom: 1px solid #1E2D45;
+  color: #d1d5db;
 }
 
 .prose tr:hover td {
@@ -155,14 +157,14 @@
   hyphens: auto;
   margin-bottom: 2.5rem;
   line-height: 1.8;
-  color: #1f2937;
+  color: #d1d5db;
 }
 
 /* First paragraph styling */
 .prose > p:first-of-type {
   font-size: 1.3em;
   font-weight: 500;
-  color: #374151;
+  color: #e5e7eb;
   line-height: 1.8;
   margin-bottom: 3rem;
 }
@@ -189,26 +191,26 @@
   
   .prose h2 {
     font-size: 1.8em;
-    color: #111827;
+    color: #42A5F5;
   }
   
   .prose h3 {
     font-size: 1.4em;
-    color: #1f2937;
+    color: #00E5A0;
   }
   
   .prose p {
     font-size: 1em;
     line-height: 1.7;
-    color: #1f2937 !important;
+    color: #d1d5db !important;
   }
   
   .prose li {
-    color: #1f2937;
+    color: #d1d5db;
   }
   
   .prose strong {
-    color: #111827;
+    color: #ffffff;
   }
 }
 

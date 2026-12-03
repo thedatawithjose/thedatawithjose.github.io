@@ -191,7 +191,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
             {/* Content */}
             <div className="grid lg:grid-cols-4 gap-16">
               {/* Main Content */}
-              <div className="lg:col-span-3 max-w-none">
+              <div className="lg:col-span-3 max-w-none min-w-0">
                 <div 
                   className="prose prose-xl max-w-none
                     prose-headings:font-bold prose-headings:tracking-tight
