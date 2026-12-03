@@ -4,6 +4,7 @@ import path from 'path';
 import matter from 'gray-matter';
 import { remark } from 'remark';
 import html from 'remark-html';
+import gfm from 'remark-gfm';
 
 const articlesDirectory = path.join(process.cwd(), 'content/articles');
 
@@ -71,6 +72,7 @@ export async function getArticleData(slug: string): Promise<Article> {
     const matterResult = matter(fileContents);
 
     const processedContent = await remark()
+      .use(gfm)
       .use(html)
       .process(matterResult.content);
     const contentHtml = processedContent.toString();

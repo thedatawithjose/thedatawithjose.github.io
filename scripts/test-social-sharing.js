@@ -1,10 +1,10 @@
 // Script para probar las URLs de compartir en redes sociales
 
 const testArticle = {
-  slug: 'quantification-data-engineering',
-  title: "The 'Quantification' of Data Engineering: What Modern DE Teams Must Learn from a Wall Street Trading Desk",
-  excerpt: "In 2026, 'good enough' data is bankrupt. It's time to stop building data libraries and start building data trading floors. Here's why the future belongs to teams that think like quant traders.",
-  url: 'https://ajtradingsystems.com/blog/quantification-data-engineering'
+  slug: 'look-ahead-bias-backtesting',
+  title: "Look-Ahead Bias: How Your Backtest Lies to You",
+  excerpt: "Look-ahead bias is the most common reason a backtest beats live trading. Seven concrete ways it sneaks into Python backtests, with code, and a simple test that catches most of them.",
+  url: 'https://ajtradingsystems.com/blog/look-ahead-bias-backtesting'
 };
 
 // Construir URLs de compartir

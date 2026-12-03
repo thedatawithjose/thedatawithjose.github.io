@@ -14,23 +14,27 @@ export const metadata = generateMetadata({
   canonical: '/blog/',
 });
 
-const tradingArticles = new Set([
-  'real-time-trading-systems',
-  'crypto-trading-algorithms',
-  'quantification-data-engineering',
-]);
+// Reading order on the blog index: from data and testing fundamentals to full systems.
+const articleOrder = [
+  'look-ahead-bias-backtesting',
+  'backtest-data-integrity',
+  'walk-forward-analysis-python',
+  'pine-script-to-python',
+  'prop-firm-evaluation-backtest',
+  'crypto-fake-breakout-backtest',
+  'market-regime-detection-state-machine',
+  'nautilustrader-backtesting-intro',
+  'market-data-pipeline-backtesting',
+  'real-time-market-data-websockets-python',
+];
 
-const indexExcerpts = new Map([
-  ['quantification-data-engineering', 'Exploring how systematic trading principles such as data integrity, explicit performance requirements, and failure-aware design can improve financial and business data workflows.'],
-  ['crypto-trading-algorithms', 'Exploring how Python, systematic strategy rules, and market data processing can be combined to design automated cryptocurrency trading workflows.'],
-  ['real-time-trading-systems', 'Exploring how Python and WebSockets can support real-time market data ingestion, message handling, and trading system architecture.'],
-]);
+const orderOf = (id: string) => {
+  const position = articleOrder.indexOf(id);
+  return position === -1 ? articleOrder.length : position;
+};
 
 export default function Blog() {
-  const allArticles = getSortedArticlesData().map(article => ({
-    ...article,
-    excerpt: indexExcerpts.get(article.id) ?? article.excerpt,
-  }));
+  const allArticles = getSortedArticlesData().sort((a, b) => orderOf(a.id) - orderOf(b.id));
 
   // Structured data for SEO
   const structuredData = {
@@ -161,8 +165,7 @@ export default function Blog() {
       <section className="py-20">
         <div className="container mx-auto px-6 lg:px-8">
           {[
-            { title: 'Trading Systems and Research', articles: allArticles.filter(article => tradingArticles.has(article.id)) },
-            { title: 'Data & Software Engineering', articles: allArticles.filter(article => !tradingArticles.has(article.id)) },
+            { title: 'Trading Systems and Research', articles: allArticles },
           ].map(({ title, articles }) => (
             <section key={title} className="mb-12">
               <h2 className="mb-6 text-2xl font-bold text-white">{title}</h2>
@@ -185,7 +188,7 @@ export default function Blog() {
                     
                     <div className="p-6">
                       <div className="flex items-center gap-4 text-sm text-gray-400 mb-3">
-                        <span>{new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                        <span>{new Date(date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</span>
                         <span>•</span>
                         <span>{author}</span>
                       </div>
