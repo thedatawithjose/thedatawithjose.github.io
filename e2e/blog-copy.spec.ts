@@ -3,16 +3,16 @@ import { expect, test } from '@playwright/test';
 const description = 'Technical articles on quantitative research, trading system development, backtesting, and financial data engineering.';
 const tradingCards = [
   {
-    slug: 'quantification-data-engineering',
-    excerpt: 'Exploring how systematic trading principles such as data integrity, explicit performance requirements, and failure-aware design can improve financial and business data workflows.',
+    slug: 'look-ahead-bias-backtesting',
+    excerpt: 'Look-ahead bias is the most common reason a backtest beats live trading. Seven concrete ways it sneaks into Python backtests, with code, and a simple test that catches most of them.',
   },
   {
-    slug: 'crypto-trading-algorithms',
-    excerpt: 'Exploring how Python, systematic strategy rules, and market data processing can be combined to design automated cryptocurrency trading workflows.',
+    slug: 'backtest-data-integrity',
+    excerpt: 'A backtest is only as good as its data. The checks I run on historical OHLCV data before trusting any result: missing bars, bad ticks, duplicates, timezones and sessions.',
   },
   {
-    slug: 'real-time-trading-systems',
-    excerpt: 'Exploring how Python and WebSockets can support real-time market data ingestion, message handling, and trading system architecture.',
+    slug: 'walk-forward-analysis-python',
+    excerpt: "Walk-forward analysis tests whether a strategy's optimisation process works on unseen data. How it works, how to implement it in Python, and how to read the results without fooling yourself.",
   },
 ];
 
@@ -27,7 +27,7 @@ test('blog index presents the revised hero and engineering section copy', async 
       'Risk & Execution Systems',
     ].map((copy) => expect.soft(main.getByText(copy, { exact: true })).toBeVisible()),
     expect.soft(main.getByText('Quant Research', { exact: true })).toHaveCount(0),
-    expect.soft(main.getByRole('heading', { level: 2, name: 'Data & Software Engineering', exact: true })).toBeVisible(),
+    expect.soft(main.getByRole('heading', { level: 2, name: 'Data & Software Engineering', exact: true })).toHaveCount(0),
   ]);
 });
 
@@ -61,12 +61,11 @@ test('the first three cards retain their links and match the BlogPosting excerpt
     }));
   }));
 
-  await expect(cards.nth(3).getByText("The data engineering role has fundamentally transformed. It's no longer about mastering every tool in the modern data stack—it's about delivering business value, ensuring governance, and building strategic partnerships across the organization.", { exact: true })).toBeVisible();
 });
 
 test('article detail retains its original excerpt and social description', async ({ page }) => {
-  const excerpt = 'Applying the principles of data integrity, measurable latency requirements and operational reliability to financial and business data systems.';
-  await page.goto('/blog/quantification-data-engineering/');
+  const excerpt = 'Look-ahead bias is the most common reason a backtest beats live trading. Seven concrete ways it sneaks into Python backtests, with code, and a simple test that catches most of them.';
+  await page.goto('/blog/look-ahead-bias-backtesting/');
   await expect(page.getByRole('main').getByText(excerpt, { exact: true })).toBeVisible();
   await expect(page.locator('meta[property="og:description"]')).toHaveAttribute('content', excerpt);
 });

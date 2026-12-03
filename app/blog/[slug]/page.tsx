@@ -15,7 +15,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const fullUrl = `https://ajtradingsystems.com/blog/${slug}/`;
   
   return {
-    title: `${articleData.title} | ${siteConfig.author} - Quantitative Developer`,
+    title: `${articleData.title} | ${siteConfig.name}`,
     description: articleData.excerpt,
     alternates: { canonical: fullUrl },
     openGraph: {
@@ -134,7 +134,7 @@ export default async function ArticlePage({ params }: { params: Promise<{ slug: 
               <div className="flex items-center gap-3">
                 <div className="flex items-center space-x-2 bg-white/5 backdrop-blur-md rounded-full px-4 py-2 border border-white/10 text-sm">
                   <div className="w-2 h-2 bg-[#00BFA5] rounded-full"></div>
-                  <span className="text-gray-300">{new Date(articleData.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</span>
+                  <span className="text-gray-300">{new Date(articleData.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric', timeZone: 'UTC' })}</span>
                 </div>
                 
                 <div className="flex items-center space-x-2 bg-white/5 backdrop-blur-md rounded-full px-4 py-2 border border-white/10 text-sm">
