@@ -21,7 +21,7 @@ export default function ServicesSection() {
                     </p>
                 </m.div>
 
-                {/* Hero Project Card - Mean Reversion OU Research */}
+                {/* Hero Project Card - Quant Block */}
                 <m.div
                     className="mb-12"
                     initial={{ opacity: 0, y: 30 }}
@@ -29,7 +29,7 @@ export default function ServicesSection() {
                     transition={{ duration: 0.6 }}
                     whileHover={{ y: -8 }}
                 >
-                    <Link href="/portfolio/mean-reversion-ou">
+                    <Link href="/portfolio/quant-block/">
                         <div className="group relative bg-gradient-to-br from-[#0D1B30] via-[#0A1526] to-[#071020] backdrop-blur-xl p-4 sm:p-6 md:p-8 lg:p-12 rounded-xl sm:rounded-2xl md:rounded-[2rem] shadow-2xl hover:shadow-[0_20px_60px_-15px_rgba(0,229,160,0.3)] transition-all duration-500 border-2 border-[#1E2D45] hover:border-[#00E5A0]/40 overflow-hidden cursor-pointer">
                             {/* Animated Background Gradient */}
                             <div className="absolute inset-0 bg-gradient-to-br from-[#42A5F5]/10 via-[#00E5A0]/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
@@ -46,13 +46,13 @@ export default function ServicesSection() {
                                         <div>
                                             <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-[#00E5A0]/15 via-[#00C98C]/10 to-[#42A5F5]/15 rounded-full border border-[#00E5A0]/30 mb-5 group-hover:border-[#00E5A0]/50 transition-all duration-300 shadow-sm">
                                                 <div className="w-2 h-2 bg-[#00E5A0] rounded-full animate-pulse"></div>
-                                                <span className="text-xs font-bold bg-gradient-to-r from-[#00E5A0] to-[#42A5F5] bg-clip-text text-transparent tracking-wide uppercase terminal-badge">Research Prototype | Historical Backtesting</span>
+                                                <span className="text-xs font-bold bg-gradient-to-r from-[#00E5A0] to-[#42A5F5] bg-clip-text text-transparent tracking-wide uppercase terminal-badge">Backtest Validation | AI-Assisted Development</span>
                                             </div>
                                             <h3 className="text-2xl md:text-3xl lg:text-4xl font-bold text-white mb-4 group-hover:bg-gradient-to-r group-hover:from-[#00E5A0] group-hover:to-[#42A5F5] group-hover:bg-clip-text group-hover:text-transparent transition-all duration-500 leading-tight">
-                                                Mean Reversion OU Research
+                                                Quant Block: Guardrails for AI-Built Strategies
                                             </h3>
                                             <p className="text-base md:text-lg text-gray-300 leading-relaxed mb-6 max-w-3xl">
-                                                Statistical mean-reversion research using the Ornstein-Uhlenbeck process, historical prices and simulated trading signals. The public repository illustrates research rather than verified live execution.
+                                                AI agents can write a backtest in minutes, and also a strategy that quietly reads future data. This harness catches that with code: in its demo, one leaky line turns a random walk into a fake +1,723% return, and the causality check rejects it.
                                             </p>
                                         </div>
                                     </div>
@@ -63,39 +63,39 @@ export default function ServicesSection() {
                                             <div className="w-10 h-10 bg-gradient-to-br from-[#00E5A0] to-[#42A5F5] rounded-xl flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform duration-300">
                                                 <i className="fas fa-project-diagram text-[#050B14] text-sm"></i>
                                             </div>
-                                            Model → Signals → Backtest
+                                            Check → Gate → Evidence
                                         </h4>
                                         <div className="space-y-4">
                                             <div className="flex items-start group/item hover:translate-x-2 transition-transform duration-300">
                                                 <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#00C98C] rounded-lg flex items-center justify-center mt-0.5 mr-4 flex-shrink-0 shadow-md group-hover/item:shadow-lg group-hover/item:scale-110 transition-all duration-300">
                                                     <i className="fas fa-flask text-[#050B14] text-xs"></i>
                                                 </div>
-                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Research pipeline:</strong> OU parameter estimation on historical market data</p>
+                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Causality check:</strong> past decisions must not change when future bars change</p>
                                             </div>
                                             <div className="flex items-start group/item hover:translate-x-2 transition-transform duration-300">
                                                 <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#00C98C] rounded-lg flex items-center justify-center mt-0.5 mr-4 flex-shrink-0 shadow-md group-hover/item:shadow-lg group-hover/item:scale-110 transition-all duration-300">
                                                     <i className="fas fa-rocket text-[#050B14] text-xs"></i>
                                                 </div>
-                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Backtesting:</strong> Historical simulation of long and short trades</p>
+                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">One-shot holdout:</strong> the final out-of-sample test cannot be retried until it wins</p>
                                             </div>
                                             <div className="flex items-start group/item hover:translate-x-2 transition-transform duration-300">
                                                 <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#00C98C] rounded-lg flex items-center justify-center mt-0.5 mr-4 flex-shrink-0 shadow-md group-hover/item:shadow-lg group-hover/item:scale-110 transition-all duration-300">
                                                     <i className="fas fa-shield-alt text-[#050B14] text-xs"></i>
                                                 </div>
-                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Demo notebook:</strong> Tracks simulated trades and portfolio value</p>
+                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Cost stress:</strong> the engine reruns at 2x and 3x costs instead of subtracting a guess</p>
                                             </div>
                                             <div className="flex items-start group/item hover:translate-x-2 transition-transform duration-300">
                                                 <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#00C98C] rounded-lg flex items-center justify-center mt-0.5 mr-4 flex-shrink-0 shadow-md group-hover/item:shadow-lg group-hover/item:scale-110 transition-all duration-300">
                                                     <i className="fas fa-chart-line text-[#050B14] text-xs"></i>
                                                 </div>
-                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Monitoring:</strong> Performance visualizations for reviewing simulated trades</p>
+                                                <p className="text-gray-300 leading-relaxed"><strong className="text-white">Fail-closed gate:</strong> a change is blocked when a critical check fails</p>
                                             </div>
                                         </div>
                                     </div>
 
                                     {/* Tech Stack */}
                                     <div className="flex flex-wrap gap-3 mb-4">
-                                        {['Python', 'NumPy', 'pandas', 'SciPy', 'Matplotlib'].map((tech, index) => (
+                                        {['Python', 'Standard library', 'SQLite', 'unittest'].map((tech, index) => (
                                             <m.span
                                                 key={tech}
                                                 className="px-4 py-2 bg-gradient-to-r from-[#00E5A0]/10 to-[#42A5F5]/10 hover:from-[#00E5A0]/20 hover:to-[#42A5F5]/20 text-[#00E5A0] rounded-full text-sm font-semibold border border-[#00E5A0]/20 hover:border-[#00E5A0]/40 transition-all duration-300 hover:scale-105 hover:shadow-md cursor-default"
@@ -129,19 +129,19 @@ export default function ServicesSection() {
                                                     <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#26C6DA] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm">
                                                         <i className="fas fa-check text-[#050B14] text-xs"></i>
                                                     </div>
-                                                    <span className="text-sm text-gray-300 leading-relaxed font-medium">Mean reversion on OU process</span>
+                                                    <span className="text-sm text-gray-300 leading-relaxed font-medium">Look-ahead bias detection</span>
                                                 </div>
                                                 <div className="flex items-start group/feature hover:translate-x-1 transition-transform duration-300">
                                                     <div className="w-6 h-6 bg-gradient-to-br from-[#42A5F5] to-[#2196F3] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm">
                                                         <i className="fas fa-check text-[#050B14] text-xs"></i>
                                                     </div>
-                                                    <span className="text-sm text-gray-300 leading-relaxed font-medium">Maximum likelihood estimation</span>
+                                                    <span className="text-sm text-gray-300 leading-relaxed font-medium">Tamper-evident audit log</span>
                                                 </div>
                                                 <div className="flex items-start group/feature hover:translate-x-1 transition-transform duration-300">
                                                     <div className="w-6 h-6 bg-gradient-to-br from-[#42A5F5] to-[#2196F3] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm">
                                                         <i className="fas fa-check text-[#050B14] text-xs"></i>
                                                     </div>
-                                                    <span className="text-sm text-gray-300 leading-relaxed font-medium">Simulated long and short trades</span>
+                                                    <span className="text-sm text-gray-300 leading-relaxed font-medium">83 automated tests</span>
                                                 </div>
                                             </div>
 
@@ -149,12 +149,12 @@ export default function ServicesSection() {
                                             <div className="mt-8 pt-6 border-t-2 border-[#1E2D45]/50">
                                                 <div className="grid grid-cols-2 gap-3 sm:gap-4">
                                                     <div className="text-center p-3 sm:p-4 bg-gradient-to-br from-[#00E5A0]/10 to-transparent rounded-2xl group-hover:scale-105 transition-transform duration-300">
-                                                        <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#00E5A0] to-[#00C98C] bg-clip-text text-transparent mb-2 font-mono">Historical</div>
-                                                        <div className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Backtest</div>
+                                                        <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#00E5A0] to-[#00C98C] bg-clip-text text-transparent mb-2 font-mono">+1,723%</div>
+                                                        <div className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Fake return caught</div>
                                                     </div>
                                                     <div className="text-center p-3 sm:p-4 bg-gradient-to-br from-[#42A5F5]/10 to-transparent rounded-2xl group-hover:scale-105 transition-transform duration-300">
-                                                        <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#42A5F5] to-[#2196F3] bg-clip-text text-transparent mb-2 font-mono">Notebook</div>
-                                                        <div className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Public demo</div>
+                                                        <div className="text-xl sm:text-2xl font-bold bg-gradient-to-r from-[#42A5F5] to-[#2196F3] bg-clip-text text-transparent mb-2 font-mono">FAIL</div>
+                                                        <div className="text-xs font-semibold text-gray-400 uppercase tracking-wide">Causality check</div>
                                                     </div>
                                                 </div>
                                             </div>
@@ -185,7 +185,7 @@ export default function ServicesSection() {
                         transition={{ delay: 0.1, duration: 0.6 }}
                         whileHover={{ y: -8, scale: 1.02 }}
                     >
-                        <Link href="/portfolio/financial-data-pipeline">
+                        <Link href="/portfolio/financial-data-pipeline/">
                             <div className="group relative bg-[#0D1B30]/80 backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl md:rounded-[2rem] shadow-xl hover:shadow-[0_20px_50px_-15px_rgba(66,165,245,0.3)] transition-all duration-500 border-2 border-[#1E2D45] hover:border-[#42A5F5]/40 overflow-hidden cursor-pointer h-full">
                                 {/* Animated Background */}
                                 <div className="absolute inset-0 bg-gradient-to-br from-[#42A5F5]/10 via-transparent to-[#00E5A0]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
@@ -251,14 +251,14 @@ export default function ServicesSection() {
                         </Link>
                     </m.div>
 
-                    {/* Card 2 - Moving Average Crossover Backtest */}
+                    {/* Card 2 - Mean Reversion OU */}
                     <m.div
                         initial={{ opacity: 0, y: 30 }}
                         whileInView={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.2, duration: 0.6 }}
                         whileHover={{ y: -8, scale: 1.02 }}
                     >
-                        <Link href="/portfolio/moving-average-bot">
+                        <Link href="/portfolio/mean-reversion-ou/">
                             <div className="group relative bg-[#0D1B30]/80 backdrop-blur-xl p-4 sm:p-6 md:p-8 rounded-xl sm:rounded-2xl md:rounded-[2rem] shadow-xl hover:shadow-[0_20px_50px_-15px_rgba(0,229,160,0.3)] transition-all duration-500 border-2 border-[#1E2D45] hover:border-[#00E5A0]/40 overflow-hidden cursor-pointer h-full">
                                 {/* Animated Background */}
                                 <div className="absolute inset-0 bg-gradient-to-br from-[#00E5A0]/10 via-transparent to-[#26C6DA]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
@@ -277,15 +277,15 @@ export default function ServicesSection() {
                                 <div className="relative z-10">
                                     <div className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-[#00E5A0]/15 to-[#26C6DA]/10 rounded-full border border-[#00E5A0]/30 mb-4 group-hover:border-[#00E5A0]/50 transition-all duration-300">
                                         <div className="w-2 h-2 bg-[#00E5A0] rounded-full animate-pulse"></div>
-                                        <span className="text-xs font-bold bg-gradient-to-r from-[#00E5A0] to-[#26C6DA] bg-clip-text text-transparent tracking-wide uppercase terminal-badge">Historical Strategy Research</span>
+                                        <span className="text-xs font-bold bg-gradient-to-r from-[#00E5A0] to-[#26C6DA] bg-clip-text text-transparent tracking-wide uppercase terminal-badge">Walk-Forward Strategy Research</span>
                                     </div>
 
                                     <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 group-hover:bg-gradient-to-r group-hover:from-[#00E5A0] group-hover:to-[#26C6DA] group-hover:bg-clip-text group-hover:text-transparent transition-all duration-500 leading-tight">
-                                        Moving Average Crossover Backtest
+                                        Mean Reversion OU Backtest
                                     </h3>
 
                                     <p className="text-gray-300 mb-6 leading-relaxed">
-                                        A baseline strategy research project demonstrating explicit crossover rules, simulated trading and historical risk-return evaluation.
+                                        An Ornstein-Uhlenbeck mean-reversion rule refitted at every close on past data only, with next-day fills and costs. On simulated data it finds the edge when one exists and does not invent one on random walks.
                                     </p>
 
                                     {/* Features */}
@@ -294,19 +294,19 @@ export default function ServicesSection() {
                                             <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#26C6DA] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm group-hover/item:shadow-md group-hover/item:scale-110 transition-all duration-300">
                                                 <i className="fas fa-check text-[#050B14] text-xs"></i>
                                             </div>
-                                            <span className="text-sm text-gray-300 font-medium">Python, pandas, historical data</span>
+                                            <span className="text-sm text-gray-300 font-medium">Trailing-window fit, no look-ahead</span>
                                         </div>
                                         <div className="flex items-start group/item hover:translate-x-1 transition-transform duration-300">
                                             <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#26C6DA] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm group-hover/item:shadow-md group-hover/item:scale-110 transition-all duration-300">
                                                 <i className="fas fa-check text-[#050B14] text-xs"></i>
                                             </div>
-                                            <span className="text-sm text-gray-300 font-medium">9- and 21-period moving averages</span>
+                                            <span className="text-sm text-gray-300 font-medium">Next-day fills and 5 bps costs</span>
                                         </div>
                                         <div className="flex items-start group/item hover:translate-x-1 transition-transform duration-300">
                                             <div className="w-6 h-6 bg-gradient-to-br from-[#00E5A0] to-[#26C6DA] rounded-lg flex items-center justify-center mt-0.5 mr-3 flex-shrink-0 shadow-sm group-hover/item:shadow-md group-hover/item:scale-110 transition-all duration-300">
                                                 <i className="fas fa-check text-[#050B14] text-xs"></i>
                                             </div>
-                                            <span className="text-sm text-gray-300 font-medium">Return, volatility and drawdown metrics</span>
+                                            <span className="text-sm text-gray-300 font-medium">Compared against buy and hold</span>
                                         </div>
                                     </div>
 
