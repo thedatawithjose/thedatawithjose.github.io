@@ -181,11 +181,11 @@ export const projects: Project[] = [
     category: 'risk',
     type: 'Portfolio Risk',
     description:
-      'Risk analytics for a USD 10M long-only portfolio of US stocks and ETFs, built to a client brief: data pipeline, data-quality reports and validated target weights, with the risk engine next.',
+      'Practice project built to a simulated client brief: risk analytics for a long-only portfolio of US stocks and ETFs, with a data pipeline, data-quality reports and validated target weights, and the risk engine next.',
     technologies: ['Python', 'Polars', 'Parquet', 'yfinance', 'pytest', 'mypy', 'GitHub Actions'],
     metrics: {
-      Portfolio: 'USD 10M, 10 assets',
-      Milestones: '2 of 7 done',
+      Scope: 'US stocks + ETFs',
+      Delivery: 'By milestones',
       Workflow: 'PR + CI',
       Formulas: 'Hand-checked',
     },
@@ -197,22 +197,22 @@ export const projects: Project[] = [
     caseStudy: {
       subtitle: 'Portfolio Risk • Data Quality • Client Delivery',
       highlights: [
-        { value: '2 / 7', label: 'Milestones completed' },
-        { value: '13', label: 'Automated tests' },
+        { value: 'Brief', label: 'Milestones with acceptance criteria' },
+        { value: 'Tests', label: 'Every formula checked by hand' },
         { value: 'CI', label: 'Lint, types and tests on every PR' },
       ],
       objective:
-        'An investment firm reviews portfolio risk by hand in spreadsheets. The goal is a tested, reproducible Python pipeline that produces the same analysis on demand.',
+        'Practice case: a simulated client brief describes an investment committee that reviews portfolio risk by hand in spreadsheets. The goal is a tested, reproducible Python pipeline that produces the same analysis on demand.',
       methodIntro:
-        'The project follows a client brief with seven milestones and acceptance criteria; every change goes through a pull request and CI.',
+        'The project follows the brief milestone by milestone, each with acceptance criteria; every change goes through a pull request and CI.',
       method: [
         'Daily prices adjusted for splits and dividends, stored as Parquet',
-        'Data-quality reports per ticker: missing days, invalid prices and moves above 50%',
+        'Data-quality reports per ticker: missing days, invalid prices and abnormal moves',
         'Client target weights loaded and rejected when columns, tickers or totals are invalid',
         'Every formula checked against a small example calculated by hand',
       ],
       results:
-        'Milestones 1 and 2 are complete. Next on the roadmap: positions and market value, volatility, correlation, drawdown, VaR/CVaR and risk contribution, a rebalancing backtest, Monte Carlo and historical stress tests.',
+        'The data pipeline and the target-weight validation are complete. Next on the roadmap: positions and market value, volatility, correlation, drawdown, VaR/CVaR and risk contribution, a rebalancing backtest, Monte Carlo and historical stress tests.',
       resultNote: 'Work in progress: status is tracked milestone by milestone in the repository',
       limitations: [
         'Risk metrics are not implemented yet',
