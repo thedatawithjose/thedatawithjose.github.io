@@ -181,11 +181,11 @@ export const projects: Project[] = [
     category: 'risk',
     type: 'Portfolio Risk',
     description:
-      'Practice project built to a simulated client brief: risk analytics for a long-only portfolio of US stocks and ETFs, with a data pipeline, data-quality reports and validated target weights, and the risk engine next.',
+      'Risk analytics engine for a client portfolio of US stocks with Treasury and gold ETFs as diversification. Done: clean data and validated target weights. In progress: portfolio risk, rebalancing rules and stress tests.',
     technologies: ['Python', 'Polars', 'Parquet', 'yfinance', 'pytest', 'mypy', 'GitHub Actions'],
     metrics: {
-      Scope: 'US stocks + ETFs',
-      Delivery: 'By milestones',
+      Portfolio: 'Stocks + Treasuries + gold',
+      Rebalancing: 'Calendar vs drift',
       Workflow: 'PR + CI',
       Formulas: 'Hand-checked',
     },
@@ -197,19 +197,21 @@ export const projects: Project[] = [
     caseStudy: {
       subtitle: 'Portfolio Risk • Data Quality • Client Delivery',
       highlights: [
-        { value: 'Brief', label: 'Milestones with acceptance criteria' },
-        { value: 'Tests', label: 'Every formula checked by hand' },
+        { value: 'Risk', label: 'Volatility, drawdown, VaR/CVaR, risk contribution' },
+        { value: 'Rebalance', label: 'Never, monthly or on weight drift, net of costs' },
         { value: 'CI', label: 'Lint, types and tests on every PR' },
       ],
       objective:
-        'Practice case: a simulated client brief describes an investment committee that reviews portfolio risk by hand in spreadsheets. The goal is a tested, reproducible Python pipeline that produces the same analysis on demand.',
+        'The client\'s investment committee reviewed portfolio risk by hand in spreadsheets. The goal is a tested, reproducible engine that shows what the portfolio holds, how much risk it carries, whether to rebalance, and how it behaves in adverse markets.',
       methodIntro:
-        'The project follows the brief milestone by milestone, each with acceptance criteria; every change goes through a pull request and CI.',
+        'Work follows the client brief milestone by milestone, each with acceptance criteria; every change goes through a pull request and CI.',
       method: [
         'Daily prices adjusted for splits and dividends, stored as Parquet',
         'Data-quality reports per ticker: missing days, invalid prices and abnormal moves',
         'Client target weights loaded and rejected when columns, tickers or totals are invalid',
         'Every formula checked against a small example calculated by hand',
+        'Next — diversification: Treasury and gold ETFs alongside equities, with risk contribution per position',
+        'Next — rebalancing compared three ways (never, monthly, on weight drift), including transaction costs',
       ],
       results:
         'The data pipeline and the target-weight validation are complete. Next on the roadmap: positions and market value, volatility, correlation, drawdown, VaR/CVaR and risk contribution, a rebalancing backtest, Monte Carlo and historical stress tests.',
