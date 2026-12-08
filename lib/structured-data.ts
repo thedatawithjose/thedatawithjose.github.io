@@ -1,4 +1,5 @@
 import { siteConfig } from './seo';
+import { projects, projectPath } from './projects';
 
 const personId = `${siteConfig.url}/#person`;
 
@@ -91,26 +92,17 @@ export function generatePortfolioSchema() {
       '@id': personId,
       name: siteConfig.author
     },
-    description: 'Portfolio of quantitative development projects for historical backtesting and financial data ingestion.',
+    description: 'Portfolio of quantitative development projects: backtest validation, strategy research, portfolio risk and financial data engineering.',
     url: `${siteConfig.url}/portfolio`,
-    workExample: [
-      {
-        '@type': 'SoftwareApplication',
-        name: 'Mean Reversion OU Research',
-        url: `${siteConfig.url}/portfolio/mean-reversion-ou/`,
-        description: 'In-sample historical backtest and demo notebook for Ornstein–Uhlenbeck mean-reversion signals.',
-        applicationCategory: 'Financial Technology',
-        programmingLanguage: 'Python'
-      },
-      {
-        '@type': 'SoftwareApplication',
-        name: 'Financial Data Pipeline',
-        url: `${siteConfig.url}/portfolio/financial-data-pipeline/`,
-        description: 'Bybit spot data extraction, validation and optional PostgreSQL storage.',
-        applicationCategory: 'Financial Technology',
-        programmingLanguage: ['Python', 'SQL']
-      }
-    ]
+    workExample: projects.map((project) => ({
+      '@type': 'SoftwareApplication',
+      name: project.title,
+      url: `${siteConfig.url}${projectPath(project.slug)}`,
+      description: project.seoDescription,
+      applicationCategory: 'Financial Technology',
+      programmingLanguage: 'Python',
+      codeRepository: project.github,
+    }))
   };
 }
 

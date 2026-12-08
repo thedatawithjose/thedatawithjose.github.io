@@ -112,7 +112,7 @@ test('has a skip target and no horizontal overflow at the four audit widths', as
 test('publishes the Blog preview, canonical CV bytes and a single main per sitemap route', async ({ request }) => {
   const sitemap = await request.get('/sitemap.xml');
   const routes = [...(await sitemap.text()).matchAll(/<loc>([^<]+)<\/loc>/g)].map(match => new URL(match[1]).pathname);
-  expect(routes).toHaveLength(23);
+  expect(routes).toHaveLength(24);
   for (const route of routes) {
     const response = await request.get(route);
     expect(response.ok(), route).toBe(true);
@@ -148,9 +148,9 @@ test('renders legible computed colors on the Pipeline results', async ({ page })
   await page.goto('/portfolio/financial-data-pipeline/');
   await page.getByRole('button', { name: 'Reject All' }).click();
   for (const label of [
-    'Modular extraction, validation, transformation and storage',
-    'Automated quality checks with comprehensive validation',
-    'Modular architecture supporting multiple data sources',
+    'Checks required fields, converts timestamps to UTC and rejects invalid datasets',
+    'Chronological train/test split: the test set is always later than the training set',
+    'Bybit rate limits apply to long histories on small timeframes',
   ]) {
     const contrast = await page.getByText(label, { exact: true }).evaluate(element => {
       const canvas = document.createElement('canvas');

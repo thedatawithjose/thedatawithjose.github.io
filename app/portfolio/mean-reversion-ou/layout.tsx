@@ -1,10 +1,13 @@
 import type { ReactNode } from 'react';
 import { generateMetadata } from '@/lib/seo';
+import { getProject, projectPath } from '@/lib/projects';
+
+const project = getProject('mean-reversion-ou');
 
 export const metadata = generateMetadata({
-  title: "Mean Reversion — Ornstein-Uhlenbeck",
-  description: "Quantitative mean-reversion strategy project.",
-  canonical: "/portfolio/mean-reversion-ou/",
+  title: project.title,
+  description: project.seoDescription,
+  canonical: projectPath(project.slug),
 });
 
 export default function Layout({ children }: { children: ReactNode }) {
