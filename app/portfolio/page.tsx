@@ -7,117 +7,33 @@ import Header from '../../components/Header';
 import Footer from '../../components/Footer';
 import StructuredData from '../../components/StructuredData';
 import { generatePortfolioSchema } from '../../lib/structured-data';
+import { projects as projectList, projectPath } from '../../lib/projects';
 
 export default function Portfolio() {
   const [filter, setFilter] = useState('all');
   const [selectedProject, setSelectedProject] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
 
-  // Portfolio statistics
-
-  // Enhanced project data with more details
-  const projects = [
-  {
-    "id": 1,
-    "title": "Mean Reversion OU Research",
-    "category": "trading",
-    "type": "Quantitative Research",
-    "description": "Ornstein–Uhlenbeck parameter estimation, rule-based signals and a historical backtest with a demo notebook.",
-    "technologies": [
-      "Python",
-      "Pandas",
-      "NumPy",
-      "SciPy",
-      "Matplotlib",
-      "yfinance"
-    ],
-    "metrics": {
-      "Model": "Ornstein–Uhlenbeck",
-      "Estimation": "Maximum likelihood",
-      "Evaluation": "Historical backtest",
-      "Artifact": "Demo notebook"
-    },
-    "image": "https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800&h=600&fit=crop",
-    "link": "/portfolio/mean-reversion-ou/",
-    "featured": true,
-    "impact": "Demonstrates statistical modeling and reproducible strategy research."
-  },
-  {
-    "id": 2,
-    "title": "EDGAR SEC Parser",
-    "category": "data-engineering",
-    "type": "Research & Data",
-    "description": "Batch ingestion and normalization of SEC filings with specialized SGML and XBRL parsers, failure isolation and PostgreSQL storage.",
-    "technologies": [
-      "Python",
-      "PostgreSQL",
-      "SQLAlchemy",
-      "pytest"
-    ],
-    "metrics": {
-      "Formats": "SGML / XBRL",
-      "Processing": "Batch",
-      "Storage": "PostgreSQL",
-      "Design": "Failure isolation"
-    },
-    "image": "https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?w=800&h=600&fit=crop",
-    "link": "/portfolio/edgar-sec-parser/",
-    "featured": true,
-    "impact": "Demonstrates traceable data ingestion and handling of malformed financial documents."
-  },
-  {
-    "id": 3,
-    "title": "Financial Data Pipeline",
-    "category": "data-engineering",
-    "type": "Research & Data",
-    "description": "Modular ETL for Bybit spot crypto data with OHLCV validation, data splitting and optional database storage.",
-    "technologies": [
-      "Python",
-      "Pandas",
-      "PostgreSQL",
-      "TimescaleDB",
-      "pytest"
-    ],
-    "metrics": {
-      "Workflow": "ETL",
-      "Data": "OHLCV",
-      "Storage": "PostgreSQL / files",
-      "Quality": "Validation checks"
-    },
-    "image": "https://images.unsplash.com/photo-1639322537228-f710d846310a?w=800&h=600&fit=crop",
-    "link": "/portfolio/financial-data-pipeline/",
-    "featured": true,
-    "impact": "Demonstrates data quality controls and repeatable research data workflows."
-  },
-  {
-    "id": 4,
-    "title": "Moving Average Crossover Backtest",
-    "category": "trading",
-    "type": "Strategy Research",
-    "description": "A Python research project using 9- and 21-period moving averages by default, with historical data, simulated trades and risk-return metrics.",
-    "technologies": [
-      "Python",
-      "Pandas",
-      "yfinance",
-      "Matplotlib"
-    ],
-    "metrics": {
-      "Signals": "SMA 9 / 21",
-      "Data": "Historical",
-      "Evaluation": "Backtest",
-      "Metrics": "Return / drawdown"
-    },
-    "image": "https://images.unsplash.com/photo-1642790106117-e829e14a795f?w=800&h=600&fit=crop",
-    "link": "/portfolio/moving-average-bot/",
-    "featured": false,
-    "impact": "Demonstrates a modular baseline for testing systematic rules."
-  }
-];
+  // Same project list as the case-study pages, sitemap and structured data.
+  const projects = projectList.map((project, index) => ({
+    id: index + 1,
+    title: project.title,
+    category: project.category,
+    type: project.type,
+    description: project.description,
+    technologies: project.technologies,
+    metrics: project.metrics,
+    image: project.image,
+    link: projectPath(project.slug),
+    featured: true,
+    impact: project.impact,
+  }));
 
   const categories = [
     { id: 'all', name: 'All Projects', count: projects.length, color: 'gray' },
     { id: 'data-engineering', name: 'Research & Data', count: projects.filter(p => p.category === 'data-engineering').length, color: 'green' },
-    { id: 'trading', name: 'Algorithmic Trading', count: projects.filter(p => p.category === 'trading').length, color: 'purple' }
+    { id: 'trading', name: 'Algorithmic Trading', count: projects.filter(p => p.category === 'trading').length, color: 'purple' },
+    { id: 'risk', name: 'Portfolio Risk', count: projects.filter(p => p.category === 'risk').length, color: 'blue' }
   ];
 
   const featuredProjects = projects.filter(project => project.featured);
