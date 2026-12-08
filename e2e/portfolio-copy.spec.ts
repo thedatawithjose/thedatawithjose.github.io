@@ -29,12 +29,15 @@ test('hero describes quantitative development and limits portfolio claims', asyn
   ]);
 });
 
-test('featured section presents the same three projects with revised topic tags', async ({ page }) => {
+test('featured section presents the five projects with revised topic tags', async ({ page }) => {
   const featured = page.locator('#featured-projects');
   const intro = featured.getByRole('heading', { level: 2 }).locator('..');
   const cards = featured.getByRole('heading', { level: 3 });
-  await expect(cards).toHaveText(['Mean Reversion OU Research', 'EDGAR SEC Parser', 'Financial Data Pipeline']);
-  for (const [index, slug] of ['mean-reversion-ou', 'edgar-sec-parser', 'financial-data-pipeline'].entries()) {
+  await expect(cards).toHaveText([
+    'Quant Block: Guardrails for AI-Built Strategies', 'Mean Reversion OU: Walk-Forward Backtest', 'EDGAR SEC Parser',
+    'Portfolio Risk Analytics Engine', 'Financial Data Pipeline',
+  ]);
+  for (const [index, slug] of ['quant-block', 'mean-reversion-ou', 'edgar-sec-parser', 'inver-insular', 'financial-data-pipeline'].entries()) {
     await expect(featured.getByRole('link', { name: 'Explore Project →' }).nth(index)).toHaveAttribute('href', `/portfolio/${slug}/`);
   }
   await expect(page.getByRole('heading', { name: 'All Projects', exact: true })).toBeHidden();
@@ -55,7 +58,7 @@ test('technical focus presents four ordered cards with their own ordered badges'
   const cardHeadings = focus.getByRole('heading', { level: 3 });
   const featured = main.locator('#featured-projects');
   const featuredMetadata = [
-    'Python', 'NumPy', 'SciPy', 'Historical backtest', 'PostgreSQL', 'SQLAlchemy', 'ETL', 'Failure isolation', 'Validation checks',
+    'Python', 'Pandas', 'PostgreSQL', 'SQLAlchemy', 'Trailing 252 days', 'Next-day fill', 'Retry queue', 'Chronological',
   ];
   const cards = [
     { title: 'Quantitative Research', badges: ['Python', 'NumPy', 'SciPy', 'Statistical Modeling'] },
@@ -71,7 +74,7 @@ test('technical focus presents four ordered cards with their own ordered badges'
     ...cards.map(({ badges }, index) =>
       expect.soft(cardHeadings.nth(index).locator('..').locator('h3 + div > div:visible')).toHaveText(badges)),
     ...featuredMetadata.map((text) => expect.soft(copy(featured, text).first()).toBeVisible()),
-    ...['Maximum likelihood', 'TimescaleDB'].map((text) => expect.soft(copy(featured, text)).toBeVisible()),
+    ...['Opened once', 'Parquet + metadata'].map((text) => expect.soft(copy(featured, text)).toBeVisible()),
   ]);
 });
 

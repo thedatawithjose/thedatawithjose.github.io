@@ -6,7 +6,7 @@ async function declineOptionalCookies(page: import('@playwright/test').Page) {
   await expect(reject).not.toBeVisible();
   expect(await page.evaluate(() => JSON.parse(localStorage.getItem('cookie-preferences') || '{}').analytics)).toBe(false);
 }
-const routes = ['/', '/about/', '/services/', '/portfolio/', '/contact/', '/blog/', '/portfolio/edgar-sec-parser/', '/portfolio/financial-data-pipeline/', '/portfolio/mean-reversion-ou/', '/portfolio/moving-average-bot/', '/privacy-policy/', '/terms-of-service/', '/tools/strategy-validation/'];
+const routes = ['/', '/about/', '/services/', '/portfolio/', '/contact/', '/blog/', '/portfolio/quant-block/', '/portfolio/mean-reversion-ou/', '/portfolio/edgar-sec-parser/', '/portfolio/inver-insular/', '/portfolio/financial-data-pipeline/', '/portfolio/moving-average-bot/', '/privacy-policy/', '/terms-of-service/', '/tools/strategy-validation/'];
 for (const route of routes) {
   test('route and render ' + route, async ({page}) => {
     const errors: string[] = [];
