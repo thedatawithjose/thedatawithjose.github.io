@@ -176,7 +176,7 @@ export const projects: Project[] = [
     },
   },
   {
-    slug: 'inver-insular',
+    slug: 'portfolio-risk-engine',
     title: 'Portfolio Risk Analytics Engine',
     category: 'risk',
     type: 'Portfolio Risk',
@@ -191,7 +191,7 @@ export const projects: Project[] = [
     },
     image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=600&fit=crop',
     impact: 'Replacing spreadsheet risk reviews with a tested, reproducible pipeline.',
-    github: `${GITHUB}/inver-insular`,
+    github: `${GITHUB}/portfolio-risk-engine`,
     seoDescription:
       'Portfolio risk analytics engine for a long-only USD portfolio: data pipeline, quality checks and risk roadmap.',
     caseStudy: {
