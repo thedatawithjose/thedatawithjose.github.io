@@ -37,7 +37,7 @@ test('featured section presents the five projects with revised topic tags', asyn
     'Quant Block: Guardrails for AI-Built Strategies', 'Mean Reversion OU: Walk-Forward Backtest', 'EDGAR SEC Parser',
     'Portfolio Risk Analytics Engine', 'Financial Data Pipeline',
   ]);
-  for (const [index, slug] of ['quant-block', 'mean-reversion-ou', 'edgar-sec-parser', 'inver-insular', 'financial-data-pipeline'].entries()) {
+  for (const [index, slug] of ['quant-block', 'mean-reversion-ou', 'edgar-sec-parser', 'portfolio-risk-engine', 'financial-data-pipeline'].entries()) {
     await expect(featured.getByRole('link', { name: 'Explore Project →' }).nth(index)).toHaveAttribute('href', `/portfolio/${slug}/`);
   }
   await expect(page.getByRole('heading', { name: 'All Projects', exact: true })).toBeHidden();
